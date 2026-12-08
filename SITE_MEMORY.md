@@ -1,5 +1,5 @@
 # VEYRATH WEB — PROJECT MEMORY
-Updated: 2026-12-04
+Updated: 2026-12-09
 
 ## Purpose
 Official Veyrath companion website at https://veyrath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
@@ -29,6 +29,14 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Do not rewrite Git history or delete build artifacts without owner approval and a backup. Prefer keeping generated game exports out of the web source repo and publishing game builds as release assets / external download artifacts.
 - Current page has references to assets under site/assets; preserve them unless replacements are verified.
 
+## Public copy rules
+- Public copy describes Veyrath I as a single-player 3D action-adventure RPG following Alp; never claim character/class selection, dual daggers, or a selectable warrior roster.
+- Describe combat as a development focus around sword and bow; do not present unverified mechanics as released features.
+- Public story synopsis may mention the confirmed family-history core: mother founded the alliance after the Winter of Three Roads and died protecting civilians at the Narrow Pass; father survived as second-in-command; Bars Han later united armies under the Single Command. Do not invent personal names or unconfirmed chronology.
+- World design may be described as one continent, nine main regions and one central Ulukayın. Do not invent the names or descriptions of the five regions that are not yet designed. Sakin Oba is a separate prologue area, not one of the nine regions.
+- Do not publish internal development issues, pipeline/CI details, model import/visibility bugs, DEV editor tools, save keys, or unfinished implementation notes. Do not reveal the three endings or the sequel concept.
+- Clearly distinguish concept/interface artwork from gameplay screenshots. No public APK/Windows download links until a verified official release exists. No browser PLAY button or browser-play flow.
+
 ## Change log
 - 2026-12-04: Aligned the combat overview in both languages with the planned sword, bow, shield and magic set, including combos, dodges and parries; removed the unsupported dual-dagger claim.
 
@@ -38,3 +46,5 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - 2026-12-04: Added mythology/lore and story sections; added a Turkish/English switcher and refreshed the visual palette toward obsidian, bronze, silver and steppe green. Fixed the missing locale script include and support-link translation. Deployment/live visual verification still pending.
 - 2026-12-04: Audited 10 recent game-publish commits; each introduced a distinct ~65.1 MiB PCK blob. Updated the game workflow to stop pushing browser exports into this website repository. Historical blobs remain in Git history; no history rewrite or destructive cleanup was performed.
 - 2026-12-04: Reviewed the current site source with the App Check checklist and responsive/browser QA guidance. Fixed the tablet-width navigation overflow risk by collapsing navigation through 900px, gave the language switch a 44px minimum touch height, and disabled the animated hero background plus header backdrop filtering on tablet/mobile to reduce GPU and battery cost. Source-level checks are being rerun; live browser screenshot verification remains unavailable because the public pages.dev URL could not be opened in the inspection session.
+
+- 2026-12-09: Reworked public Turkish/English copy to remove unsupported class selection, dual-dagger and “three powers” claims; added the confirmed Alp family/alliance/Single Command story premise, one-continent/nine-region/one-Ulukayın world design, and a single-player clarification. Kept the sequel, endings, DEV tools and internal technical status out of public copy. Download section now clearly states that no public official build has been released; no fabricated links or dates were added.
