@@ -37,6 +37,12 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Do not publish internal development issues, pipeline/CI details, model import/visibility bugs, DEV editor tools, save keys, or unfinished implementation notes. Do not reveal the three endings or the sequel concept.
 - Clearly distinguish concept/interface artwork from gameplay screenshots. No public APK/Windows download links until a verified official release exists. No browser PLAY button or browser-play flow.
 
+## Visual design rules
+- Website art direction: premium ash-steppe dark fantasy, with obsidian/charcoal, antique bronze, muted ivory, weathered stone and restrained steppe-green accents.
+- Use an original Veyrath world-seal inspired by Turkic tamga geometry; do not present invented marks as authentic historical tamgas.
+- Keep hero composition cinematic and left-aligned on desktop, legible on mobile; retain lightweight CSS/vector effects and reduced-motion support.
+- Preserve existing site structure, verified copy, TR/EN support, mobile navigation, download/release behavior, accessibility and Pages output path. Never add browser-play functionality.
+
 ## Change log
 - 2026-12-04: Aligned the combat overview in both languages with the planned sword, bow, shield and magic set, including combos, dodges and parries; removed the unsupported dual-dagger claim.
 
@@ -48,3 +54,5 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - 2026-12-04: Reviewed the current site source with the App Check checklist and responsive/browser QA guidance. Fixed the tablet-width navigation overflow risk by collapsing navigation through 900px, gave the language switch a 44px minimum touch height, and disabled the animated hero background plus header backdrop filtering on tablet/mobile to reduce GPU and battery cost. Source-level checks are being rerun; live browser screenshot verification remains unavailable because the public pages.dev URL could not be opened in the inspection session.
 
 - 2026-12-09: Reworked public Turkish/English copy to remove unsupported class selection, dual-dagger and “three powers” claims; added the confirmed Alp family/alliance/Single Command story premise, one-continent/nine-region/one-Ulukayın world design, and a single-player clarification. Kept the sequel, endings, DEV tools and internal technical status out of public copy. Download section now clearly states that no public official build has been released; no fabricated links or dates were added.
+
+- 2026-12-09: Added a dedicated premium visual layer (`veyrath-ascension.css`) and original Veyrath world-seal vector. Updated the site toward a cinematic ash-steppe / obsidian / antique-bronze identity with a left-aligned hero, refined navigation, richer cards, mythic motifs, story/download/gallery polish and responsive/reduced-motion rules. No lore or release claims added; existing content, bilingual system and download behavior preserved.
