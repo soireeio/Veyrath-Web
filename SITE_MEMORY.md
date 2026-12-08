@@ -44,6 +44,7 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Preserve existing site structure, verified copy, TR/EN support, mobile navigation, download/release behavior, accessibility and Pages output path. Never add browser-play functionality.
 
 ## Change log
+- 2026-12-09: Replaced the public story synopsis with a short atmospheric teaser in Turkish and English. Removed named characters, family history, political factions, chronology and plot explanations from the story section; kept four brief paragraphs that create curiosity without revealing the narrative. No other site sections or release behavior changed.
 - 2026-12-09: Rebuilt the homepage visual hierarchy with the Ashen Atlas art direction: a dedicated Ulukayın vector hero illustration, stronger editorial typography, a cinematic left-aligned title composition, a compact world-design stat band, and consistent premium panel treatments. Added Turkish/English localization for all new labels. Preserved the confirmed one-continent / nine-main-region / one-Ulukayın world facts, official download-only behavior, responsive navigation, accessibility, and reduced-motion support. No browser PLAY flow or unverified release links added.
 
 - 2026-12-04: Aligned the combat overview in both languages with the planned sword, bow, shield and magic set, including combos, dodges and parries; removed the unsupported dual-dagger claim.
