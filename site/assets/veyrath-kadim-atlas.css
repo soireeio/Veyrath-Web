@@ -201,3 +201,77 @@ footer{padding:38px 0;background:#040709;border-top:1px solid #c7a36c54}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Brand lockup + balanced, denser composition */
+header .head{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:13px;flex:0 0 auto;min-width:230px;text-decoration:none}
+.brand-mark{display:block;width:42px;height:48px;flex:0 0 42px;background:url("./veyrath-ulukayin.svg") center/contain no-repeat;filter:drop-shadow(0 0 9px #d9b77e35);opacity:.92}
+.brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 0 6px 13px;border-left:1px solid #c7a36c70}
+.brand-name{font-family:var(--vk-serif);font-size:1.78rem;font-weight:700;line-height:.95;letter-spacing:.19em;padding-left:.19em;color:#f1dfbd;text-shadow:0 2px 15px #000b;white-space:nowrap}
+.brand-caption{font-size:.48rem;line-height:1.2;letter-spacing:.28em;padding-left:.28em;color:#c7a36c;white-space:nowrap}
+.hero{min-height:min(760px,calc(100svh - 88px))}
+.hero-inner{align-items:center;text-align:center;max-width:1080px;padding:clamp(78px,10vh,116px) 0 78px}
+.hero-inner:before{right:50%;top:48%;transform:translate(50%,-50%);width:min(43vw,480px);opacity:.24;filter:drop-shadow(0 0 48px #d5ae6a20)}
+.hero-inner:after{margin:28px auto 0;width:min(460px,72%)}
+.hero .eyebrow{justify-content:center}
+.hero h1{font-size:clamp(4.8rem,10.5vw,9.2rem);letter-spacing:.16em;margin:28px 0 20px;padding-left:.16em}
+.hero-sub{letter-spacing:.42em}
+.hero p{max-width:620px;margin:22px auto 0}
+.hero-actions{justify-content:center}
+.hero-meta{justify-content:center;max-width:760px;width:100%;margin:28px auto 0}
+.v2-worldline-inner{min-height:122px}
+section.content{padding:clamp(62px,6.4vw,88px) 0}
+.section-head{margin-bottom:38px}
+.section-head h2{font-size:clamp(2.5rem,4.8vw,4.25rem);margin:15px 0 17px}
+#about .panel{min-height:220px;padding:28px 26px}
+.myth-card{min-height:360px;padding:28px}
+.character-card,.lore-card{min-height:0}
+#story .story-prose{padding:42px 42px 34px}
+#community .panel{min-height:185px}
+#faq .faq-item summary{min-height:60px}
+footer{padding:28px 0}
+@media(max-width:1050px){
+ .brand{min-width:190px;gap:10px}
+ .brand-mark{width:36px;height:42px;flex-basis:36px}
+ .brand-name{font-size:1.55rem}
+ .brand-caption{font-size:.43rem}
+ .nav{gap:9px}
+ .nav a{font-size:.54rem}
+}
+@media(max-width:900px){
+ .hero{min-height:680px}
+ .hero-inner{padding:82px 0 68px}
+ .hero-inner:before{width:min(58vw,430px);opacity:.2;right:50%}
+ .hero h1{font-size:clamp(4.2rem,11vw,7rem)}
+ .v2-worldline-inner{min-height:116px}
+ section.content{padding:64px 0}
+}
+@media(max-width:700px){
+ header{height:70px;min-height:70px}
+ header .head{height:70px;min-height:70px;gap:10px}
+ .brand{min-width:0;gap:8px}
+ .brand-mark{width:30px;height:38px;flex-basis:30px}
+ .brand-lockup{padding:4px 0 4px 9px;gap:3px}
+ .brand-name{font-size:1.32rem;letter-spacing:.14em;padding-left:.14em}
+ .brand-caption{font-size:.39rem;letter-spacing:.16em;padding-left:.16em}
+ .hero{min-height:610px}
+ .hero-inner{padding:76px 0 58px}
+ .hero-inner:before{width:82vw;opacity:.16}
+ .hero h1{font-size:clamp(3.35rem,14vw,5rem);letter-spacing:.1em;padding-left:.1em;margin:25px 0 18px}
+ .hero-sub{font-size:.68rem;letter-spacing:.23em}
+ .hero p{margin-top:18px;font-size:.98rem;line-height:1.75}
+ .hero-actions{margin-top:25px}
+ .hero-meta{margin-top:22px}
+ section.content{padding:54px 0}
+ .section-head{margin-bottom:28px}
+ .section-head h2{font-size:clamp(2.25rem,9vw,3.1rem)}
+ .myth-card{min-height:290px}
+ #story .story-prose{padding:34px 22px 28px}
+}
+@media(max-width:390px){
+ .brand-mark{width:25px;height:34px;flex-basis:25px}
+ .brand-name{font-size:1.16rem}
+ .brand-caption{font-size:.34rem}
+ .hero h1{font-size:3.05rem}
+}
