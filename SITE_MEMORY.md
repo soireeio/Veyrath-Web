@@ -62,3 +62,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - 2026-12-09: Reworked public Turkish/English copy to remove unsupported class selection, dual-dagger and “three powers” claims; added the confirmed Alp family/alliance/Single Command story premise, one-continent/nine-region/one-Ulukayın world design, and a single-player clarification. Kept the sequel, endings, DEV tools and internal technical status out of public copy. Download section now clearly states that no public official build has been released; no fabricated links or dates were added.
 
 - 2026-12-09: Added a dedicated premium visual layer (`veyrath-ascension.css`) and original Veyrath world-seal vector. Updated the site toward a cinematic ash-steppe / obsidian / antique-bronze identity with a left-aligned hero, refined navigation, richer cards, mythic motifs, story/download/gallery polish and responsive/reduced-motion rules. No lore or release claims added; existing content, bilingual system and download behavior preserved.
+
+
+## 2026-12-13 — KOKVARA OATH marka geçişi
+- Kullanıcı onayıyla sitenin görünen marka metinleri KOKVARA OATH olarak güncellendi. `site/index.html` içindeki başlık, SEO/Open Graph açıklamaları, yapılandırılmış veri, navigasyon, dünya/karakter/bestiary metinleri, medya açıklamaları, SSS ve footer; `site/assets/site-i18n.js` içindeki Türkçe ve İngilizce karşılıkları yenilendi.
+- GitHub kaynak repo adı `Veyrath-Web`, oyun repo adı ve teknik asset/CSS dosya adları korundu. Pages'in varsayılan `pages.dev` alt alan adı GitHub kaynak kodundan değiştirilemez; Cloudflare Pages proje adı/alan adı ayrıca güncellenmeden canonical URL eski adresi göstermeye devam eder. Bu nedenle mevcut yayındaki adresi bozmamak için canonical/og:url ve auth redirect adresi bu committe değiştirilmedi.
+- Site yayın ayarı `./site` olarak korundu. Site commit'i `[skip ci]`; canlı deploy ve görsel tarayıcı QA henüz doğrulanmadı.
