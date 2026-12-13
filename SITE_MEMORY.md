@@ -1,5 +1,5 @@
 # KOKVARA OATH WEB — PROJECT MEMORY
-Updated: 2026-12-09
+Updated: 2026-12-13
 
 ## Purpose
 Official KOKVARA OATH companion website at https://kokvara-oath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
@@ -91,3 +91,12 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Yeni deneyim betiği kaydırma ilerleme çizgisi, yukarı dön kontrolü, görünür alana giriş animasyonları, aktif bölüm navigasyonu, atlas seçimleri ve düşük maliyetli masaüstü parallax/ışık tepkileri sağlar.
 - Dokunmatik cihazlarda hover/parallax etkileri devre dışı; prefers-reduced-motion desteği korunur. Var olan menü, galeri lightbox, TR/EN sistemi ve resmî release feed akışı değiştirilmedi.
 - İndirme bağlantısı, oynanış videosu, fragman veya yayımlanmış sürüm varmış gibi gösterilmez. Bu commit kaynak güncellemesidir; Cloudflare yayını ve gerçek cihaz ekran görüntüsü henüz doğrulanmamıştır.
+
+
+## 2026-12-13 — Görsel kimlik ve arayüz yeniden düzenlemesi
+- Resmî oyun sitelerinin (God of War Ragnarök, The Witcher 3, Ghost of Tsushima) anlatı hiyerarşisi, bölge keşif sunumu, karakter/özellik ayrımı ve görsel ritmi referans alınarak site yeniden ele alındı; doğrudan kopya tasarım yapılmadı.
+- Hero başlığı arkasındaki eski kapı/halka kompozisyonu kaldırıldı; metin alanı solda temiz bırakılan, Ulukayın silüetini sağda kullanan yeni özel SVG bozkır sahnesi eklendi.
+- Kart aileleri birbirinden ayrıştırıldı: oyun özellikleri, mitolojik figürler, karakterler ve kadim anlatılar için ayrı yoğunluk ve yüzey dili tanımlandı. Butonlar ortak ölçü, kenar, hover ve basma davranışına çekildi.
+- Dokuz bölge atlası dengeli iki kolonlu kompozisyona alındı; dar ekranlarda hem görsel hem seçim paneli yatayda ortalandı. Bölge seçicilerinde dokuz öğeli düzen ve dokunma hedefleri korundu.
+- Türkçe/İngilizce metinde “Seçimlerin” başlığı “Kararların etkisi” olarak netleştirildi. Yayın/indirme iddiaları, TR/EN davranışı, release API, erişilebilirlik ve reduced-motion desteği korunuyor.
+- Kaynak değişiklikleri [skip ci] ile kaydedilecek. Gerçek tarayıcı ekran görüntüsü ve cihaz QA aracı bu oturumda mevcut olmadığından görsel doğrulama yapılmış sayılmıyor; canlı Cloudflare yayını ayrıca kontrol edilmeli.
