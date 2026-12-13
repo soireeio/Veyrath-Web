@@ -115,3 +115,16 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Hero artık gerçekten `kokvara-hero-landscape.svg` dosyasını kullanıyor. SVG, asimetrik dalları, gövde dokusu, toprağa yayılan kökleri, katmanlı bozkır sırtları ve ufuk ışığıyla özgün Ulukayın sahnesi olarak yeniden çizildi. Eski `veyrath-menu-backdrop.svg` hero arka planından çıkarıldı; teknik dosya adı korunabilir.
 - Mobil yerleşim, 44px+ etkileşim hedefleri, mevcut TR/EN, release feed, menü, lightbox, atlas seçimi ve reduced-motion davranışı korunacak şekilde tasarlandı. Kaynak commitleri [skip ci]; manuel workflow/pipeline başlatılmadı.
 - Kaynak değişikliği tamamlandı; gerçek tarayıcı ekran görüntüsü/cihaz görsel QA henüz yapılmadı ve Cloudflare canlı dağıtımı ayrıca doğrulanmalı.
+
+
+## 2026-12-13 — Ulukayın, medya galerisi ve topluluk alanı düzeltmeleri
+- Hero başlığının arkasındaki eski illüstrasyon kaldırıldı; KOKVARA OATH adı artık yapay ağaç/kapı görseli üstünde değil, sade ve kontrollü karanlık zemin üzerinde duruyor.
+- Dünya atlasındaki böcek/şema hissi veren geometrik çizim kaldırıldı. Kaynaklarda anlatılan dokuz ana dallı Ulukayın fikrinden hareketle tek gövdeli, dokuz belirgin ana dallı ve toprağın altına yayılan köklü özgün SVG (site/assets/ulukayin-nine-branches.svg) eklendi. Dokuz seçim noktası artık sayılarla değil, dalların uçlarındaki sembollerle gösteriliyor; seçim metni de numaralı bölge başlıkları kullanmıyor.
+- Atlas seçim panelinin yüzeyi, hizası ve dal seçim düğmeleri yenilendi. TR/EN metinleri ve etkileşimli seçim davranışı korundu.
+- “Bozkırdan izler” galerisindeki yapay ağaç görseli kaldırıldı. Üç eşit ve dolu panel kullanılıyor: Orta Asya bozkırına ait gerçek fotoğraf referansı, özgün taş/bronzu ana menü sahnesi (kokvara-main-menu-stage.svg) ve tek ana karakter Alp'i gösteren sahne konsepti (kokvara-alp-stage.svg). Bu görseller oynanış ekran görüntüsü olarak sunulmuyor.
+- Gök, yeryüzü ve yeraltı mitoloji kartlarına Unsplash fotoğrafları eklendi; her fotoğrafta fotoğrafçı ve kaynak sayfası bağlantısı bulunuyor. Fotoğraflar dekoratif/temsili referanslardır, oyunun gerçek ortam görüntüsü değildir.
+- Sosyal medya harf rozetleri kaldırıldı; Instagram, TikTok, X ve Threads için Simple Icons CDN üzerinden gerçek marka işaretleri eklendi. Resmî hesap URL'leri ve kullanıcı adları korundu.
+- Yardım merkezi kartı iki somut bilgi rotasına dönüştürüldü: SSS ve resmî sürüm/indirme kayıtları. Destek kanalı henüz açılmadığı bilgisi korunuyor.
+- Galeri, mitoloji fotoğrafları, sosyal medya ve destek kartları için yeni responsive sanat yönetimi katmanı site/assets/kokvara-oath-detail.css eklendi. Mobil tek sütun düzeni, 44px+ dokunma hedefleri ve reduced-motion desteği korundu.
+- HTML head içindeki bozuk literal backslash-n stylesheet ayıracı düzeltildi. Kaynak seviyesinde kontroller: dokuz ana dal, üç mitoloji fotoğrafı, üç galeri paneli, dört sosyal marka ikonu, iki destek rotası, numarasız atlas seçimleri ve gerekli dosya referansları doğrulandı.
+- Tüm değişiklik commit'leri [skip ci] ile kaydedildi. Cloudflare Pages yayını tetiklenmedi; gerçek tarayıcı ekran görüntüsü/cihaz QA bu oturumda kullanılamadığından canlı görsel doğrulama yapılmış sayılmıyor.
