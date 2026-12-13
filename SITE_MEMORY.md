@@ -100,3 +100,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Dokuz bölge atlası dengeli iki kolonlu kompozisyona alındı; dar ekranlarda hem görsel hem seçim paneli yatayda ortalandı. Bölge seçicilerinde dokuz öğeli düzen ve dokunma hedefleri korundu.
 - Türkçe/İngilizce metinde “Seçimlerin” başlığı “Kararların etkisi” olarak netleştirildi. Yayın/indirme iddiaları, TR/EN davranışı, release API, erişilebilirlik ve reduced-motion desteği korunuyor.
 - Kaynak değişiklikleri [skip ci] ile kaydedilecek. Gerçek tarayıcı ekran görüntüsü ve cihaz QA aracı bu oturumda mevcut olmadığından görsel doğrulama yapılmış sayılmıyor; canlı Cloudflare yayını ayrıca kontrol edilmeli.
+
+
+## 2026-12-13 — Resmî sosyal medya bağlantıları
+- Kullanıcının verdiği hesaplar siteye eklendi: Instagram https://www.instagram.com/ochrefoundry/ (paylaşılan takip parametresi çıkarıldı), TikTok https://www.tiktok.com/@soire_e0 ve X https://x.com/OchreFoundryDev.
+- Topluluk/destek bölümündeki eski “sosyal kanal henüz yayımlanmadı” metni kaldırıldı; resmî sosyal medya kartı ve erişilebilir dış bağlantılar eklendi. Aynı üç hesap footer alanında da sunuluyor.
+- Türkçe/İngilizce topluluk metinleri güncellendi. Bağlantılar yeni sekmede açılır ve noopener/noreferrer kullanır. YouTube, Discord veya Facebook hesabı uydurulmadı.
+- Kaynak commit'i [skip ci] ile kaydedildi; manuel workflow/pipeline başlatılmadı. Canlı yayın ve gerçek cihaz görsel QA ayrıca doğrulanmalı.
