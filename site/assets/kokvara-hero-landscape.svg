@@ -1,34 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>KOKVARA OATH — Ulukayın ve bozkır</title>
 <defs>
- <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#080d10"/><stop offset=".48" stop-color="#17201d"/><stop offset="1" stop-color="#090f0e"/></linearGradient>
- <radialGradient id="dusk"><stop stop-color="#c19a68" stop-opacity=".24"/><stop offset="1" stop-color="#c19a68" stop-opacity="0"/></radialGradient>
- <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34413a"/><stop offset="1" stop-color="#111a16"/></linearGradient>
- <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#202b24"/><stop offset="1" stop-color="#080d0c"/></linearGradient>
- <linearGradient id="trunk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6a477" stop-opacity=".72"/><stop offset="1" stop-color="#7e6547" stop-opacity=".15"/></linearGradient>
- <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
- <pattern id="stars" width="190" height="140" patternUnits="userSpaceOnUse"><circle cx="24" cy="28" r="1" fill="#e7d6b5" opacity=".45"/><circle cx="132" cy="74" r=".8" fill="#e7d6b5" opacity=".3"/><circle cx="76" cy="118" r=".7" fill="#e7d6b5" opacity=".26"/></pattern>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101918"/><stop offset=".48" stop-color="#29332b"/><stop offset="1" stop-color="#111815"/></linearGradient>
+ <radialGradient id="dusk"><stop stop-color="#c7a77a" stop-opacity=".3"/><stop offset="1" stop-color="#c7a77a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#4a5143"/><stop offset="1" stop-color="#1b241d"/></linearGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#30392d"/><stop offset="1" stop-color="#0b100d"/></linearGradient>
+ <linearGradient id="bark" x2="1" y2=".15"><stop stop-color="#514938"/><stop offset=".48" stop-color="#b19a70"/><stop offset="1" stop-color="#4d4937"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#c4b18a" stop-opacity="0"/><stop offset=".55" stop-color="#c4b18a" stop-opacity=".13"/><stop offset="1" stop-color="#c4b18a" stop-opacity="0"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="36"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="19"/><feColorMatrix values=".35 0 0 0 .25 .35 0 0 0 .22 .35 0 0 0 .18 0 0 0 .12 0"/></filter>
 </defs>
 <rect width="1920" height="1080" fill="url(#sky)"/>
-<rect width="1920" height="650" fill="url(#stars)"/>
-<ellipse cx="1450" cy="410" rx="460" ry="250" fill="url(#dusk)" filter="url(#blur)"/>
-<path d="M0 660 180 560 360 610 560 470 760 620 970 500 1160 620 1370 450 1540 590 1730 500 1920 590V1080H0Z" fill="url(#far)"/>
-<path d="M0 760 220 660 420 730 640 610 820 760 1030 640 1220 750 1430 610 1630 750 1810 640 1920 700V1080H0Z" fill="#17221c"/>
-<path d="M0 840Q260 735 520 820T1050 820T1580 790T1920 820V1080H0Z" fill="url(#near)"/>
-<path d="M0 920Q280 830 600 905T1210 900T1920 870V1080H0Z" fill="#080d0c"/>
-<g opacity=".58" stroke="#7e8a75" stroke-width="3" fill="none">
- <path d="M1180 820Q1200 710 1190 620M1190 680Q1100 640 1050 575M1190 665Q1270 600 1320 540M1188 720Q1080 705 1000 650M1192 710Q1310 680 1380 620"/>
- <path d="M1050 575l-28-42m28 42 48-7m222-70 28-40m-28 40-50 4M1000 650l-40-20m40 20 42-2m338-28 40-26m-40 26-43-2" stroke-width="2"/>
+<ellipse cx="1420" cy="390" rx="500" ry="280" fill="url(#dusk)" filter="url(#soft)"/>
+<circle cx="1435" cy="352" r="72" fill="#cbb48c" opacity=".12"/>
+<circle cx="1435" cy="352" r="49" fill="#d9c39b" opacity=".1"/>
+<path d="M0 630 175 555 320 590 500 490 675 585 850 475 1035 590 1195 490 1360 570 1535 450 1715 555 1920 470V1080H0Z" fill="url(#ridge)"/>
+<path d="M0 720 185 655 355 700 540 620 730 715 920 620 1110 705 1320 610 1505 690 1710 590 1920 670V1080H0Z" fill="#202b23"/>
+<path d="M0 820Q260 720 520 800T1030 790T1510 780T1920 740V1080H0Z" fill="url(#earth)"/>
+<path d="M0 910Q300 815 600 900T1220 875T1920 845V1080H0Z" fill="#0b100d"/>
+<path d="M0 755Q260 710 490 760T960 760T1450 725T1920 740" fill="none" stroke="#8c8b6e" stroke-opacity=".16" stroke-width="3"/>
+<!-- distant stands of steppe trees -->
+<g fill="#111a14" opacity=".82">
+ <path d="M250 770l15-100 17 100zM235 720l29-72 28 72zM276 760l12-78 16 78z"/>
+ <path d="M520 760l14-95 17 95zM501 710l32-72 30 72zM550 745l13-69 19 69z"/>
+ <path d="M1650 750l17-110 18 110zM1625 704l42-82 39 82zM1690 740l14-80 20 80z"/>
+ <path d="M1790 755l14-92 18 92zM1770 710l34-70 33 70z"/>
 </g>
-<g fill="#0a100d">
- <path d="M1120 850Q1165 790 1170 700Q1180 615 1205 540Q1228 635 1220 720Q1220 800 1260 850Z"/>
- <path d="M1197 615Q1100 550 1030 555Q1080 515 1150 550M1200 595Q1270 500 1360 490Q1300 555 1215 640M1178 655Q1080 615 990 625Q1070 590 1178 655M1210 660Q1310 600 1400 620Q1320 650 1210 690"/>
+<!-- Ulukayın: asymmetrical, old, wind-shaped crown -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <g stroke="#111712" stroke-width="34" opacity=".85">
+  <path d="M1248 850C1200 744 1220 641 1253 546C1282 457 1267 362 1300 264"/>
+  <path d="M1247 610C1142 546 1065 472 1005 375C954 292 882 258 808 235"/>
+  <path d="M1258 556C1372 485 1450 398 1490 304C1520 231 1602 194 1685 180"/>
+  <path d="M1244 670C1114 645 1015 603 922 534C840 472 762 463 680 474"/>
+  <path d="M1261 650C1401 620 1500 555 1585 480C1662 412 1754 402 1835 424"/>
+ </g>
+ <g stroke="url(#bark)" stroke-width="20">
+  <path d="M1248 850C1200 744 1220 641 1253 546C1282 457 1267 362 1300 264"/>
+  <path d="M1247 610C1142 546 1065 472 1005 375C954 292 882 258 808 235"/>
+  <path d="M1258 556C1372 485 1450 398 1490 304C1520 231 1602 194 1685 180"/>
+  <path d="M1244 670C1114 645 1015 603 922 534C840 472 762 463 680 474"/>
+  <path d="M1261 650C1401 620 1500 555 1585 480C1662 412 1754 402 1835 424"/>
+ </g>
+ <g stroke="#8e805e" stroke-width="7" opacity=".8">
+  <path d="M1218 688C1170 633 1148 573 1132 505M1254 550C1307 475 1327 404 1325 331M1057 470C1004 430 955 375 925 319M1450 402C1510 356 1546 292 1555 245M1005 600C948 580 896 548 855 507M1510 552C1582 518 1642 476 1688 430"/>
+ </g>
 </g>
-<g fill="none" stroke="url(#trunk)" stroke-linecap="round" stroke-linejoin="round">
- <path stroke-width="9" d="M1194 835Q1175 730 1194 620Q1210 520 1198 425"/>
- <path stroke-width="5" d="M1196 630Q1115 580 1065 490M1198 610Q1270 540 1325 450M1190 700Q1090 675 1015 615M1200 690Q1300 660 1380 590M1198 520Q1165 450 1198 375"/>
- <path stroke-width="3" d="M1065 490l-40-30m40 30 48-6m212-34 40-31m-40 31-45 2m-265 163-38-10m38 10 38-2m337-53 39-18m-39 18-42-3"/>
+<!-- finely branching twigs -->
+<g fill="none" stroke="#9c8c67" stroke-width="5" stroke-linecap="round" opacity=".8">
+ <path d="M1005 375l-52-78-62-33m62 33-9-78m-136 56-59-62-66-16m66 16-15-67m386 102 47-86 55-36m-55 36 11-77m284 65 62-58 76-17m-76 17 19-68"/>
+ <path d="M922 534l-74-26-65 8m65-8-34-54m-135 20-64-25-65 12m65-12-25-45m960 76 75-31 71 8m-71-8 30-54m140-15 66-34 71 3m-71-3 28-53"/>
 </g>
-<g fill="#c9ad7f" opacity=".46"><circle cx="1198" cy="375" r="4"/><circle cx="1065" cy="490" r="3"/><circle cx="1325" cy="450" r="3"/></g>
-<g fill="#d1b07c" opacity=".38"><circle cx="420" cy="814" r="2"/><circle cx="475" cy="790" r="1.5"/><circle cx="1510" cy="824" r="2"/><circle cx="1560" cy="800" r="1.5"/></g>
-<rect width="1920" height="1080" fill="url(#sky)" opacity=".08"/>
+<!-- roots exposed above the ground, spreading toward the nine lands -->
+<g fill="none" stroke="#8b7855" stroke-linecap="round" opacity=".76">
+ <path stroke-width="17" d="M1245 815C1150 830 1085 874 1000 920S825 987 730 1000M1250 820C1350 835 1420 880 1515 925S1690 984 1815 1000M1246 820C1210 888 1170 942 1100 1010M1250 820C1300 885 1345 950 1395 1020"/>
+ <path stroke-width="7" d="M1000 920l-65-8-58 26m58-26-22-45m602 58 70-4 57 30m-57-30 28-43m-458 132-58-12-42 24m42-24-9-37m250 40 56-10 38 22"/>
+</g>
+<!-- tiny abandoned stone markers give scale without turning the scene into a set -->
+<g fill="#68705d" opacity=".52">
+ <path d="M1540 822l12-48 14 48zM1567 822l8-33 10 33zM470 840l10-39 13 39z"/>
+</g>
+<g fill="none" stroke="#a58b62" stroke-opacity=".36" stroke-width="2">
+ <path d="M1540 822l12-48 14 48M470 840l10-39 13 39"/>
+</g>
+<rect width="1920" height="1080" fill="url(#mist)"/>
+<rect width="1920" height="1080" filter="url(#grain)" opacity=".16"/>
+<rect width="1920" height="1080" fill="#050908" opacity=".14"/>
 </svg>
