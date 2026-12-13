@@ -75,3 +75,11 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - `site/index.html` içindeki canonical, Open Graph URL/görsel adresleri ve VideoGame yapılandırılmış veri URL'si yeni domaine geçirildi.
 - `site/sitemap.xml` ve `site/robots.txt` yeni domaine geçirildi. Eski `veyrath.pages.dev` Pages projesi kullanıcı tarafından silindi.
 - Kaynak commit'i `[skip ci]` ile kaydediliyor; Cloudflare Pages Git entegrasyonu `main` dalındaki commit'i otomatik deploy edecek. Canlı deployment doğrulaması commit sonrasında ayrıca yapılacak.
+
+
+## 2026-12-13 — Görsel tema sadeleştirme ve KOKVARA OATH kimliği
+- Ana sayfanın önceki görünümü, inline CSS ve dokuz ayrı görsel katmanın aynı bileşenleri tekrar tekrar ezmesi nedeniyle tutarsızlaşmıştı. Tek bir düzenli tasarım dosyasına (site/assets/kokvara-oath-theme.css) geçildi; eski katmanlar HTML'den çıkarıldı.
+- Yeni görsel yön: editoryal ve sinematik bozkır karanlık-fantastik estetiği; obsidyen/charcoal zemin, ölçülü eskitilmiş bronz, kemik beyazı ve sınırlı bozkır yeşili. Büyük merkezlenmiş tipografi, aşırı parıltı, yoğun çerçeve ve her bölümü aynı karta çeviren görünüm azaltıldı. Masaüstünde sola hizalı hero, daha net tipografik hiyerarşi, daha kontrollü boşluk ve mobil menü düzeni kuruldu.
+- Eski fotoğraf 1796033156062.jpg artık ana sayfa, galeri veya sosyal paylaşım görselinde kullanılmıyor. VeyRath yazılı eski logo/favikon kullanılmıyor; favicon olarak metinsiz dünya mührü SVG'si ayarlandı. Galeri konsept sahnesi, dünya mührü ve sahne tasarımıyla güncellendi. Görünen marka yalnızca KOKVARA OATH.
+- İndirme/release JS akışı, TR/EN metin sistemi, erişilebilir menü ve lightbox davranışı, bölüm kimlikleri, SEO canonical ve Cloudflare Pages site/ çıkış yolu korundu. Oynanış/indirme iddiası eklenmedi.
+- Kaynak seviyesinde düzenleme yapıldı; canlı tarayıcı ekran görüntüsü ve gerçek cihaz görsel QA bu ortamda alınamadı. Yayın ve mobil görünüm ayrıca doğrulanmalı.
