@@ -27,7 +27,7 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 .scroll-progress{position:fixed;z-index:80;top:0;left:0;width:100%;height:2px;background:rgba(226,189,131,.1);pointer-events:none}
 .scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#7e6548,#e2bd83,#f1dfbd);box-shadow:0 0 12px rgba(226,189,131,.55);transform-origin:left}
 .hero{min-height:min(860px,calc(100svh - 84px));min-height:max(680px,min(91svh,900px));border-bottom:1px solid rgba(226,189,131,.24);background:#080c0e}
-.hero:before{background-image:linear-gradient(90deg,rgba(4,7,9,.96) 0%,rgba(4,7,9,.83) 30%,rgba(4,7,9,.35) 66%,rgba(4,7,9,.12) 100%),linear-gradient(0deg,#080b0d 0%,transparent 34%,rgba(8,11,13,.08) 100%),url("./veyrath-menu-backdrop.svg");background-position:center,center,calc(50% + var(--hero-shift-x,0px)) calc(52% + var(--hero-shift-y,0px));background-size:cover,cover,cover;opacity:1;transform:scale(1.035);animation:heroDrift 28s ease-in-out infinite alternate}
+.hero:before{background-image:linear-gradient(90deg,rgba(4,7,9,.96) 0%,rgba(4,7,9,.83) 30%,rgba(4,7,9,.35) 66%,rgba(4,7,9,.12) 100%),linear-gradient(0deg,#080b0d 0%,transparent 34%,rgba(8,11,13,.08) 100%),url("./kokvara-hero-background.png");background-position:center,center,calc(50% + var(--hero-shift-x,0px)) calc(52% + var(--hero-shift-y,0px));background-size:cover,cover,cover;opacity:1;transform:scale(1.035);animation:heroDrift 28s ease-in-out infinite alternate}
 .hero:after{background:radial-gradient(ellipse at 72% 42%,transparent 0%,rgba(7,11,12,.08) 35%,rgba(7,11,12,.6) 100%),linear-gradient(90deg,transparent 55%,rgba(8,11,12,.14))}
 .hero-inner{width:min(1260px,calc(100% - 72px));padding:clamp(92px,14vh,150px) 0 100px}
 .hero-inner:before{right:5%;width:min(39vw,470px);opacity:.23;filter:drop-shadow(0 0 34px rgba(189,134,83,.2));animation:sealBreath 8s ease-in-out infinite}
@@ -199,7 +199,7 @@ header:after{display:none}
 
 .hero{min-height:min(790px,calc(100svh - 78px));min-height:max(650px,min(88svh,820px));background:#080d0e;border-bottom:1px solid rgba(205,169,119,.2)}
 .hero:before{
- background-image:linear-gradient(90deg,rgba(5,9,10,.97) 0%,rgba(5,9,10,.88) 32%,rgba(5,9,10,.38) 67%,rgba(5,9,10,.2) 100%),linear-gradient(0deg,#080b0c 0%,transparent 31%,rgba(8,11,12,.12) 100%),url("./kokvara-hero-landscape.svg");
+ background-image:linear-gradient(90deg,rgba(5,9,10,.97) 0%,rgba(5,9,10,.88) 32%,rgba(5,9,10,.38) 67%,rgba(5,9,10,.2) 100%),linear-gradient(0deg,#080b0c 0%,transparent 31%,rgba(8,11,12,.12) 100%),url("./kokvara-hero-background.png");
  background-position:center,center,center 54%;background-size:cover,cover,cover;opacity:1;transform:none;animation:none
 }
 .hero:after{background:linear-gradient(90deg,transparent 45%,rgba(6,10,10,.08)),linear-gradient(0deg,rgba(5,9,10,.32),transparent 35%)}
