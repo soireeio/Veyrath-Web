@@ -75,7 +75,7 @@
   font-family:Georgia,serif;
   font-size:1.05rem;
   box-shadow:0 4px 14px rgba(0,0,0,.4);
-  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+  transform:translate(-50%,-50%);\n  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
 }
 .atlas-node:hover,.atlas-node[aria-pressed=true]{
   transform:translate(-50%,-50%) scale(1.13);
