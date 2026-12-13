@@ -109,3 +109,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Kaynak commit'i [skip ci] ile kaydedildi; manuel workflow/pipeline başlatılmadı. Canlı yayın ve gerçek cihaz görsel QA ayrıca doğrulanmalı.
 
 - Threads hesabı kullanıcı tarafından sağlandı ve topluluk kartı ile footer bağlantılarına eklendi: https://www.threads.com/@ochrefoundry.
+
+\n\n## 2026-12-13 — Özgün sanat yönetimi ve Ulukayın sahnesi
+- Kullanıcı geri bildirimi üzerine üst üste eklenmiş parlak/animasyonlu tema katmanları yerine tek bir son sanat yönetimi dosyası eklendi: `site/assets/kokvara-oath-art-direction.css`. Hero, dünya bilgi şeridi, mitoloji/karakter/lore, hikâye, indirme, medya, SSS, sosyal alanlar ve atlas için ayrı yüzey davranışları tanımlandı; ortak kart şablonu, cam efekti, aşırı gölge/parıltı ve buton parlama animasyonu azaltıldı.
+- Hero artık gerçekten `kokvara-hero-landscape.svg` dosyasını kullanıyor. SVG, asimetrik dalları, gövde dokusu, toprağa yayılan kökleri, katmanlı bozkır sırtları ve ufuk ışığıyla özgün Ulukayın sahnesi olarak yeniden çizildi. Eski `veyrath-menu-backdrop.svg` hero arka planından çıkarıldı; teknik dosya adı korunabilir.
+- Mobil yerleşim, 44px+ etkileşim hedefleri, mevcut TR/EN, release feed, menü, lightbox, atlas seçimi ve reduced-motion davranışı korunacak şekilde tasarlandı. Kaynak commitleri [skip ci]; manuel workflow/pipeline başlatılmadı.
+- Kaynak değişikliği tamamlandı; gerçek tarayıcı ekran görüntüsü/cihaz görsel QA henüz yapılmadı ve Cloudflare canlı dağıtımı ayrıca doğrulanmalı.
