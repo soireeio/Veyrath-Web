@@ -29,7 +29,7 @@ header:after{display:none}
 
 /* Hero: a quiet title against a specific, illustrated landscape. */
 .hero{min-height:min(820px,calc(100svh - 76px));min-height:max(650px,min(88svh,850px));background:#0a100e;border-bottom:1px solid var(--ko-rule)}
-.hero:before{inset:0;background-image:linear-gradient(90deg,rgba(6,10,9,.97) 0%,rgba(6,10,9,.88) 28%,rgba(6,10,9,.45) 53%,rgba(6,10,9,.12) 100%),linear-gradient(0deg,#090d0c 0%,transparent 22%,rgba(7,11,10,.05) 100%),url("./kokvara-hero-landscape.svg");background-position:center,center,center 54%;background-size:cover,cover,cover;opacity:1;transform:none;animation:none}
+.hero:before{inset:0;background-image:linear-gradient(90deg,rgba(6,10,9,.97) 0%,rgba(6,10,9,.88) 28%,rgba(6,10,9,.45) 53%,rgba(6,10,9,.12) 100%),linear-gradient(0deg,#090d0c 0%,transparent 22%,rgba(7,11,10,.05) 100%),url("./kokvara-hero-background.png");background-position:center,center,center 54%;background-size:cover,cover,cover;opacity:1;transform:none;animation:none}
 .hero:after{background:linear-gradient(90deg,rgba(4,8,7,.12),transparent 55%),linear-gradient(0deg,rgba(4,8,7,.25),transparent 45%);opacity:1}
 .hero-inner{padding:clamp(90px,13vh,138px) 0 88px}
 .hero-inner:before{display:none}
