@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kokvara-oath.pages.dev/">
 <link rel="stylesheet" href="./assets/kokvara-oath-theme.css">
+<link rel="stylesheet" href="./assets/kokvara-oath-experience.css">
 <meta property="og:url" content="https://kokvara-oath.pages.dev/">
 <meta property="og:image" content="https://kokvara-oath.pages.dev/assets/veyrath-menu-backdrop.svg">
 <meta property="og:image:alt" content="KOKVARA OATH bozkır dünyasının konsept sahnesi">
@@ -24,14 +25,72 @@
 <title>KOKVARA OATH — Bozkırın Yeminleri | Resmî Site</title>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a class="skip-link" href="#main-content">İçeriğe geç</a>
 <header><div class="wrap head">
 <a class="brand" href="#main-content" aria-label="KOKVARA OATH ana sayfa"><span class="brand-mark" aria-hidden="true"></span><span class="brand-lockup"><span class="brand-name">KOKVARA OATH</span><span class="brand-caption">BOZKIRIN YEMİNLERİ</span></span></a>
-<button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button><nav class="nav" id="primary-nav" aria-label="Ana gezinme"><a href="#about">OYUN HAKKINDA</a><a href="#downloads">İNDİRME</a><a href="#updates">GÜNCELLEMELER</a><a href="#media">MEDYA</a><a href="#bestiary">MİTOLOJİ</a><a href="#faq">SSS</a><a href="#community">DESTEK</a><a class="nav-download" href="#downloads">İNDİRME MERKEZİ</a></nav>
+<button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button><nav class="nav" id="primary-nav" aria-label="Ana gezinme"><a href="#world-atlas">DÜNYA</a><a href="#about">OYUN HAKKINDA</a><a href="#downloads">İNDİRME</a><a href="#updates">GÜNCELLEMELER</a><a href="#media">MEDYA</a><a href="#bestiary">MİTOLOJİ</a><a href="#faq">SSS</a><a href="#community">DESTEK</a><a class="nav-download" href="#downloads">İNDİRME MERKEZİ</a></nav>
 </div></header>
 <main id="main-content" tabindex="-1">
-<section class="hero"><div class="wrap hero-inner"><div class="eyebrow">Türk mitolojisinden ilhamla</div><h1>KOKVARA OATH</h1><div class="hero-sub">BOZKIRIN YEMİNLERİ</div><p>Bazı izler toprağın altında kalır. Bazılarıysa seni bulur.</p><div class="hero-actions"><a class="btn primary" href="#downloads">İNDİRME MERKEZİ <span aria-hidden="true">↗</span></a><a class="btn" href="#about">DÜNYAYI KEŞFET</a></div><div class="hero-meta"><span>Tek oyunculu macera</span><span>Türk mitolojisinden ilham</span><span>PC · Android</span></div></div></section>
+<section class="hero"><div class="wrap hero-inner"><div class="eyebrow">Türk mitolojisinden ilhamla</div><h1>KOKVARA OATH</h1><div class="hero-sub">BOZKIRIN YEMİNLERİ</div><p>Bazı izler toprağın altında kalır. Bazılarıysa seni bulur.</p><div class="hero-actions"><a class="btn primary" href="#downloads">İNDİRME MERKEZİ <span aria-hidden="true">↗</span></a><a class="btn" href="#about">DÜNYAYI KEŞFET</a></div><div class="hero-meta"><span>Tek oyunculu macera</span><span>Türk mitolojisinden ilham</span><span>PC · Android</span></div><a class="hero-scroll" href="#world-atlas">DÜNYAYA BAK</a></div></section>
 <section class="v2-worldline" aria-label="KOKVARA OATH dünya tasarımı"><div class="wrap v2-worldline-inner"><div class="v2-worldline-lead"><small>DÜNYANIN KADİM DÜZENİ</small><strong>Bir kıta. Birbirine bağlı kaderler.</strong></div><div class="v2-world-stat"><b>01</b><span>TEK KITA</span></div><div class="v2-world-stat"><b>09</b><span>ANA BÖLGE</span></div><div class="v2-world-stat"><b>01</b><span>MERKEZDE ULUKAYIN</span></div></div></section>
+
+<section class="content" id="world-atlas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">DÜNYANIN KÖKLERİ</div>
+      <h2>Dokuz bölge. Tek kadim bağ.</h2>
+      <p>Tek kıtanın dokuz ana bölgesi, merkezde yükselen Ulukayın’ın kökleriyle birbirine bağlanır. Atlas, bu dünya düzeninin kavramsal bir görünümüdür.</p>
+    </div>
+    <div class="atlas-layout">
+      <div class="atlas-visual" role="group" aria-label="Ulukayın merkezinde dokuz bölgeyi gösteren kavramsal dünya şeması">
+        <svg class="atlas-svg" viewBox="0 0 600 600" aria-hidden="true">
+          <circle class="orbit" cx="300" cy="300" r="245"/>
+          <circle class="orbit" cx="300" cy="300" r="185" stroke-dasharray="2 9"/>
+          <g class="root-lines">
+            <path d="M300 300 Q300 185 300 70"/><path d="M300 300 Q390 210 465 105"/>
+            <path d="M300 300 Q430 280 535 235"/><path d="M300 300 Q430 360 500 455"/>
+            <path d="M300 300 Q360 440 345 535"/><path d="M300 300 Q240 440 165 535"/>
+            <path d="M300 300 Q160 390 65 420"/><path d="M300 300 Q155 260 65 205"/>
+            <path d="M300 300 Q220 165 165 95"/>
+          </g>
+          <g class="tree-trunk">
+            <path d="M300 365 C284 325 294 275 300 235 C306 275 316 325 300 365"/>
+            <path d="M300 260 C260 220 230 215 195 220 M300 260 C340 220 370 215 405 220"/>
+            <path d="M300 285 C260 255 235 260 210 285 M300 285 C340 255 365 260 390 285"/>
+            <path d="M300 235 C280 200 280 165 300 130 C320 165 320 200 300 235"/>
+            <path d="M300 365 C260 405 230 445 205 490 M300 365 C340 405 370 445 395 490 M300 365 V520"/>
+          </g>
+          <g class="tree-crown">
+            <path d="M300 125 L282 155 L300 180 L318 155 Z"/>
+            <path d="M195 220 L168 190 L164 240 Z M405 220 L432 190 L436 240 Z"/>
+            <path d="M210 285 L174 276 L190 316 Z M390 285 L426 276 L410 316 Z"/>
+          </g>
+        </svg>
+        <div class="atlas-center"><strong>ULUKAYIN<small>MERKEZ</small></strong></div>
+        <button class="atlas-node" data-region="1" type="button" aria-label="Bölge 01" aria-pressed="true">01</button>
+        <button class="atlas-node" data-region="2" type="button" aria-label="Bölge 02" aria-pressed="false">02</button>
+        <button class="atlas-node" data-region="3" type="button" aria-label="Bölge 03" aria-pressed="false">03</button>
+        <button class="atlas-node" data-region="4" type="button" aria-label="Bölge 04" aria-pressed="false">04</button>
+        <button class="atlas-node" data-region="5" type="button" aria-label="Bölge 05" aria-pressed="false">05</button>
+        <button class="atlas-node" data-region="6" type="button" aria-label="Bölge 06" aria-pressed="false">06</button>
+        <button class="atlas-node" data-region="7" type="button" aria-label="Bölge 07" aria-pressed="false">07</button>
+        <button class="atlas-node" data-region="8" type="button" aria-label="Bölge 08" aria-pressed="false">08</button>
+        <button class="atlas-node" data-region="9" type="button" aria-label="Bölge 09" aria-pressed="false">09</button>
+        <div class="atlas-caption">KAVRAMSAL DÜNYA ŞEMASI • COĞRAFİ HARİTA DEĞİLDİR</div>
+      </div>
+      <div class="atlas-detail" aria-live="polite">
+        <div class="atlas-overline">ATLASTAN BİR NOKTA SEÇ</div>
+        <h3 id="atlas-selection-title">BÖLGE 01</h3>
+        <p id="atlas-selection-text">Bu bölgenin adı ve ayrıntılı coğrafyası henüz açıklanmadı. Dünyadaki yeri yolculuk sırasında keşfedilecek.</p>
+        <div class="atlas-index" aria-label="Dokuz bölge seçimi">
+          <button type="button" data-region="1" aria-pressed="true">BÖLGE 01</button><button type="button" data-region="2" aria-pressed="false">BÖLGE 02</button><button type="button" data-region="3" aria-pressed="false">BÖLGE 03</button><button type="button" data-region="4" aria-pressed="false">BÖLGE 04</button><button type="button" data-region="5" aria-pressed="false">BÖLGE 05</button><button type="button" data-region="6" aria-pressed="false">BÖLGE 06</button><button type="button" data-region="7" aria-pressed="false">BÖLGE 07</button><button type="button" data-region="8" aria-pressed="false">BÖLGE 08</button><button type="button" data-region="9" aria-pressed="false">BÖLGE 09</button>
+        </div>
+        <p class="atlas-disclaimer">Bölge adları ve coğrafi ayrıntılar kesinleşmeden yayımlanmamıştır. Bu şema yalnızca tek kıta, dokuz ana bölge ve merkezî Ulukayın ilişkisini gösterir.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="content" id="about"><div class="wrap"><div class="section-head"><div class="section-kicker">KOKVARA OATH evreni</div><h2>Bir yeminle başlayan yolculuk.</h2><p>KOKVARA OATH, Türk mitolojisinden ve Orta Asya bozkır kültüründen ilham alan tek oyunculu bir 3D aksiyon-macera RPG projesidir. Hikâye, farklı kahraman sınıfları seçmek yerine Alp adlı tek bir karakterin yolculuğunu takip eder.</p></div><div class="grid three">
 <article class="panel"><div class="symbol" aria-hidden="true">01</div><h3>Kılıç ve yay</h3><p>Savaş tasarımının odağında kılıç ve yay bulunur. Yakın dövüş, mesafe yönetimi ve doğru zamanlama üzerine kurulu sistem geliştirilmektedir.</p></article>
 <article class="panel"><div class="symbol" aria-hidden="true">02</div><h3>Kadim bağlar</h3><p>İnsanların, toplulukların ve dünyanın eski düzeninin birbiriyle ilişkisi; hikâyenin temel çatışmasını oluşturur.</p></article>
@@ -122,4 +181,5 @@ lightbox?.addEventListener("keydown",e=>{if(e.key==="Tab"){const close=lightbox.
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
 </script>
 <script src="./assets/site-i18n.js" defer></script>
+<script src="./assets/site-experience.js" defer></script>
 </body></html>
