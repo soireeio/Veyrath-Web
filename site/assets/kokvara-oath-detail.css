@@ -75,7 +75,8 @@
   font-family:Georgia,serif;
   font-size:1.05rem;
   box-shadow:0 4px 14px rgba(0,0,0,.4);
-  transform:translate(-50%,-50%);\n  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+  transform:translate(-50%,-50%);
+  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
 }
 .atlas-node:hover,.atlas-node[aria-pressed=true]{
   transform:translate(-50%,-50%) scale(1.13);
@@ -273,7 +274,8 @@
   color:#e4c99e;
 }
 .social-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.social-mark svg .solid{fill:currentColor;stroke:none}\n.social-mark img{display:block;width:20px;height:20px;object-fit:contain}
+.social-mark svg .solid{fill:currentColor;stroke:none}
+.social-mark img{display:block;width:20px;height:20px;object-fit:contain}
 .social-copy{min-width:0;display:grid;gap:3px}
 .social-copy strong{font-size:.83rem;font-weight:600}
 .social-copy small{overflow:hidden;text-overflow:ellipsis;color:#9e9e92;font-size:.64rem;white-space:nowrap}
@@ -330,4 +332,120 @@
 }
 @media(prefers-reduced-motion:reduce){
   .myth-photo img,#media .gallery img,.social-links a,.support-route{transition:none}
+}
+
+/* Canonical Ulukayin: one trunk, nine roots below the ground. */
+.atlas-visual{
+  aspect-ratio:1/1;
+  min-height:0;
+  border:1px solid rgba(205,169,119,.22);
+  background:linear-gradient(180deg,#111a15 0%,#1c241d 65%,#1b1712 65%,#0b0e0c 100%);
+  box-shadow:inset 0 0 55px rgba(0,0,0,.34);
+}
+.atlas-visual:before{display:none}
+.atlas-tree-art{inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+.atlas-center,.atlas-node{display:none!important}
+.atlas-caption{
+  left:0;right:0;bottom:0;
+  padding:12px 8px;
+  background:linear-gradient(0deg,rgba(7,11,9,.94),rgba(7,11,9,.08));
+  color:#c6a477;
+  font-size:.55rem;
+  letter-spacing:.2em;
+}
+.atlas-caption span{padding:0 7px;color:#716047}
+.atlas-detail{
+  padding:clamp(22px,3vw,34px);
+  border:1px solid rgba(205,169,119,.23);
+  background:linear-gradient(155deg,#172019,#0d1411 72%);
+}
+.atlas-detail h3{margin:10px 0 12px;font:500 clamp(1.7rem,2.5vw,2.25rem)/1.1 Georgia,serif;color:#eee2ce}
+.atlas-detail>p{font-size:.82rem;line-height:1.8;color:#b7b3a7}
+.atlas-index{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin:22px 0 0;
+}
+.atlas-index button{
+  min-width:0;
+  min-height:76px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  padding:11px 12px;
+  border:1px solid rgba(205,169,119,.2);
+  background:rgba(5,10,8,.48);
+  color:#e7dcc9;
+  text-align:left;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.atlas-index button strong{
+  font:500 .88rem/1.25 Georgia,serif;
+  color:#e8ddca;
+}
+.atlas-index button small{
+  font-size:.58rem;
+  line-height:1.35;
+  color:#9d9a8d;
+}
+.atlas-index button:hover,.atlas-index button[aria-pressed=true]{
+  border-color:rgba(213,177,125,.72);
+  background:rgba(169,121,78,.13);
+  transform:translateY(-2px);
+}
+.atlas-index button[aria-pressed=true] strong{color:#e7c995}
+.atlas-disclaimer{
+  margin-top:20px!important;
+  padding-top:15px;
+  border-top:1px solid rgba(205,169,119,.16);
+  color:#9e9b90!important;
+  font-size:.72rem!important;
+}
+
+/* The steppe photo slot is deliberately a clear coming-soon notice. */
+#media .gallery-coming-soon{
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding:25px;
+  border:1px solid rgba(205,169,119,.24);
+  background:
+    linear-gradient(145deg,rgba(23,32,26,.96),rgba(9,14,12,.98)),
+    repeating-linear-gradient(135deg,transparent 0 22px,rgba(205,169,119,.035) 23px 24px);
+}
+.coming-soon-kicker{font-size:.54rem;letter-spacing:.2em;color:#c4a477}
+.coming-soon-rule{width:38px;height:1px;margin:17px 0;background:#a98254}
+#media .gallery-coming-soon h3{margin:0 0 8px;font:500 clamp(1.5rem,2.2vw,2rem)/1.12 Georgia,serif;color:#e9decc}
+#media .gallery-coming-soon p{max-width:280px;margin:0;color:#aaa79c;font-size:.82rem;line-height:1.7}
+.coming-soon-state{margin-top:22px;padding-top:12px;border-top:1px solid rgba(205,169,119,.2);width:100%;font-size:.55rem;letter-spacing:.17em;color:#c29b6c}
+#media .gallery figure{min-height:300px;aspect-ratio:4/3}
+#media .gallery img{min-height:300px;object-fit:cover}
+#media .gallery figcaption{font-size:.62rem;letter-spacing:.1em}
+.gallery-source-note{max-width:850px}
+
+/* Image credits remain readable without competing with the mythology cards. */
+.myth-photo figcaption{max-width:calc(100% - 24px);font-size:.54rem;line-height:1.4;letter-spacing:0}
+.myth-photo figcaption a{display:inline-block}
+
+@media(max-width:900px){
+  .atlas-layout{grid-template-columns:1fr}
+  .atlas-visual{width:min(100%,560px);margin-inline:auto}
+  .atlas-detail{width:100%}
+}
+@media(max-width:700px){
+  .atlas-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .atlas-index button{min-height:70px;padding:10px}
+  .atlas-index button strong{font-size:.82rem}
+  .atlas-index button small{font-size:.56rem}
+  #media .gallery{grid-template-columns:1fr}
+  #media .gallery-coming-soon,#media .gallery figure{min-height:230px;aspect-ratio:16/9}
+  #media .gallery img{min-height:230px}
+}
+@media(prefers-reduced-motion:reduce){
+  .atlas-index button{transition:none}
 }
