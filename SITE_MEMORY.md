@@ -146,3 +146,11 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Verified the file signature: the payload is PNG (starts with the PNG signature), despite its original `.webp` filename. Used the truthful `.png` extension on the website to avoid MIME/decoder mismatch; did not modify or delete the original game-repository file.
 - Added the image as the final hero background layer with a strong left-side dark gradient to preserve KOKVARA OATH title legibility, plus a mobile crop adjustment. Existing typography and content remain unchanged.
 - Source commit uses `[skip ci]`; no Cloudflare Pages deployment or GitHub Actions workflow was triggered. Browser screenshot/device visual QA remains unverified in this environment.
+
+
+## 2026-12-14 — Ulukayın atlasında fotoğraf ve kök seçimi
+- “DÜNYANIN KÖKLERİ” atlasındaki eski özgün SVG ağaç görseli kaldırıldı; Türk dünya ağacı/Ulukayın olarak yayımlanmış modern görsel referansı eklendi (Khan’s Den, X gönderisi: https://x.com/EmreKhansDen/status/1915866146403979727). Görsel kaynağı açık bağlantıyla belirtiliyor.
+- Fotoğrafın alt bölümüne dokuz ayrı SVG kök ışık yolu bindirildi. Atlasın dokuz bölgesinden biri seçildiğinde yalnızca eşleşen kök sıcak bronz ışıkla parlar ve yumuşak nabız animasyonu gösterir; diğer kökler sönük kalır.
+- Mevcut bölge isimleri/açıklamaları, TR/EN metin sistemi, erişilebilir bölge düğmeleri ve Sakin Oba ayrımı korundu. Kök seçimi mevcut atlas seçim olayına bağlandı; yeni bölge veya coğrafya uydurulmadı.
+- CSS mobil kırılımlar ve prefers-reduced-motion için düzenlendi. Kaynak commitleri [skip ci]; GitHub Actions/Cloudflare Pages manuel workflow başlatılmadı.
+- Kaynak kodu güncellendi. Bu oturumda tarayıcı ekran görüntüsü alma aracı bulunmadığından canlı görsel QA yapılmış sayılmıyor; görselin dış kaynaktan yüklenmesi ve kök hizaları yayın üzerinde ayrıca kontrol edilmeli.
