@@ -146,14 +146,14 @@
   background:#101713;
 }
 .myth-card:before{
-  z-index:0;
+  z-index:1;
   opacity:1;
   background:linear-gradient(180deg,rgba(7,12,10,.02) 0%,rgba(7,12,10,.08) 34%,#101713 67%,#101713 100%)!important;
 }
 .myth-card:after{z-index:0;display:block}
 .myth-photo{
   position:absolute;
-  z-index:-1;
+  z-index:0;
   inset:0 0 32%;
   margin:0;
   overflow:hidden;
