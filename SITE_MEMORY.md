@@ -1,8 +1,8 @@
-# VEYRATH WEB — PROJECT MEMORY
+# KOKVARA OATH WEB — PROJECT MEMORY
 Updated: 2026-12-09
 
 ## Purpose
-Official Veyrath companion website at https://veyrath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
+Official KOKVARA OATH companion website at https://kokvara-oath.pages.dev. This is an information, release and download portal, NOT a browser-playable game.
 Never add a PLAY button, browser game launcher or browser gameplay flow.
 
 ## Design direction
@@ -30,7 +30,7 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Current page has references to assets under site/assets; preserve them unless replacements are verified.
 
 ## Public copy rules
-- Public copy describes Veyrath I as a single-player 3D action-adventure RPG following Alp; never claim character/class selection, dual daggers, or a selectable warrior roster.
+- Public copy describes KOKVARA OATH as a single-player 3D action-adventure RPG following Alp; never claim character/class selection, dual daggers, or a selectable warrior roster.
 - Describe combat as a development focus around sword and bow; do not present unverified mechanics as released features.
 - Public story synopsis may mention the confirmed family-history core: mother founded the alliance after the Winter of Three Roads and died protecting civilians at the Narrow Pass; father survived as second-in-command; Bars Han later united armies under the Single Command. Do not invent personal names or unconfirmed chronology.
 - World design may be described as one continent, nine main regions and one central Ulukayın. Do not invent the names or descriptions of the five regions that are not yet designed. Sakin Oba is a separate prologue area, not one of the nine regions.
@@ -39,7 +39,7 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 
 ## Visual design rules
 - Website art direction: premium ash-steppe dark fantasy, with obsidian/charcoal, antique bronze, muted ivory, weathered stone and restrained steppe-green accents.
-- Use an original Veyrath world-seal inspired by Turkic tamga geometry; do not present invented marks as authentic historical tamgas.
+- Use the original KOKVARA OATH world-seal inspired by Turkic tamga geometry; do not present invented marks as authentic historical tamgas.
 - Keep hero composition cinematic and left-aligned on desktop, legible on mobile; retain lightweight CSS/vector effects and reduced-motion support.
 - Preserve existing site structure, verified copy, TR/EN support, mobile navigation, download/release behavior, accessibility and Pages output path. Never add browser-play functionality.
 
@@ -68,3 +68,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Kullanıcı onayıyla sitenin görünen marka metinleri KOKVARA OATH olarak güncellendi. `site/index.html` içindeki başlık, SEO/Open Graph açıklamaları, yapılandırılmış veri, navigasyon, dünya/karakter/bestiary metinleri, medya açıklamaları, SSS ve footer; `site/assets/site-i18n.js` içindeki Türkçe ve İngilizce karşılıkları yenilendi.
 - GitHub kaynak repo adı `Veyrath-Web`, oyun repo adı ve teknik asset/CSS dosya adları korundu. Pages'in varsayılan `pages.dev` alt alan adı GitHub kaynak kodundan değiştirilemez; Cloudflare Pages proje adı/alan adı ayrıca güncellenmeden canonical URL eski adresi göstermeye devam eder. Bu nedenle mevcut yayındaki adresi bozmamak için canonical/og:url ve auth redirect adresi bu committe değiştirilmedi.
 - Site yayın ayarı `./site` olarak korundu. Site commit'i `[skip ci]`; canlı deploy ve görsel tarayıcı QA henüz doğrulanmadı.
+
+
+## 2026-12-13 — KOKVARA OATH yeni Pages alan adı ve SEO geçişi
+- Yeni Cloudflare Pages projesi `kokvara-oath` oluşturuldu; doğrulanmış resmî adres `https://kokvara-oath.pages.dev/`.
+- `site/index.html` içindeki canonical, Open Graph URL/görsel adresleri ve VideoGame yapılandırılmış veri URL'si yeni domaine geçirildi.
+- `site/sitemap.xml` ve `site/robots.txt` yeni domaine geçirildi. Eski `veyrath.pages.dev` Pages projesi kullanıcı tarafından silindi.
+- Kaynak commit'i `[skip ci]` ile kaydediliyor; Cloudflare Pages Git entegrasyonu `main` dalındaki commit'i otomatik deploy edecek. Canlı deployment doğrulaması commit sonrasında ayrıca yapılacak.

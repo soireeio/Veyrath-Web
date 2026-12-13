@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://veyrath.pages.dev/sitemap.xml
+Sitemap: https://kokvara-oath.pages.dev/sitemap.xml
