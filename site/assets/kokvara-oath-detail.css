@@ -325,3 +325,19 @@
 @media(prefers-reduced-motion:reduce){
   .atlas-index button{transition:none}
 }
+
+
+/* Keep the real-world reference photographs visible, with credits above the blend. */
+.myth-card:before,.myth-card:after{display:none!important}
+.myth-photo{z-index:0}
+.myth-photo img{position:relative;z-index:0}
+.myth-photo:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(180deg,rgba(7,12,10,.05) 0%,rgba(7,12,10,.08) 54%,#101713 100%);
+  pointer-events:none;
+}
+.myth-photo figcaption{z-index:2}
+.myth-card .eyeline,.myth-card h3,.myth-card p{position:relative;z-index:2}
