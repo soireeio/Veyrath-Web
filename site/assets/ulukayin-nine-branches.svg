@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+<title id="title">Ulukayın — dokuz dallı dünya ağacı</title>
+<desc id="desc">Tek gövdeden yükselen dokuz ana dal, göğe uzanan taç ve kıtanın altına yayılan derin kökler.</desc>
+<defs>
+ <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5a3925"/><stop offset=".45" stop-color="#c0925c"/><stop offset=".72" stop-color="#795238"/><stop offset="1" stop-color="#3b2b21"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a9b68"/><stop offset=".55" stop-color="#596c4c"/><stop offset="1" stop-color="#293e32"/></linearGradient>
+ <linearGradient id="root" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a77b4d"/><stop offset="1" stop-color="#493529"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+ <g id="leaflet" fill="url(#leaf)" stroke="#b6a078" stroke-opacity=".28" stroke-width="1.2">
+  <path d="M0 0 C-18-26 -15-48 4-59 C23-36 20-15 0 0Z"/>
+  <path d="M0 0 C18-24 38-27 48-10 C34 12 13 15 0 0Z"/>
+ </g>
+</defs>
+<ellipse cx="450" cy="400" rx="300" ry="300" fill="#b38a58" opacity=".07" filter="url(#soft)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Nine principal boughs -->
+ <g stroke="url(#bark)" stroke-width="25">
+  <path d="M450 600 C405 492 388 387 390 270 C388 206 355 130 300 70"/>
+  <path d="M438 520 C365 430 285 350 215 250 C174 190 140 135 115 92"/>
+  <path d="M430 460 C350 380 290 285 260 190 C245 135 220 95 190 55"/>
+  <path d="M450 410 C450 300 450 195 450 65"/>
+  <path d="M470 460 C550 370 610 280 640 190 C660 130 685 95 715 55"/>
+  <path d="M462 520 C535 430 615 350 685 250 C725 190 760 135 785 92"/>
+  <path d="M480 600 C525 500 560 400 570 300 C580 225 620 145 675 70"/>
+  <path d="M430 625 C335 585 245 535 165 455 C120 410 85 360 65 305"/>
+  <path d="M470 625 C565 585 655 535 735 455 C780 410 815 360 835 305"/>
+ </g>
+ <!-- trunk -->
+ <path d="M405 745 C420 670 415 590 425 510 C434 435 438 360 450 285 C462 360 466 435 475 510 C485 590 480 670 495 745 C470 760 430 760 405 745Z" fill="url(#bark)" stroke="#d2aa76" stroke-opacity=".6" stroke-width="3"/>
+ <!-- trunk grain -->
+ <g stroke="#e0bd88" stroke-opacity=".35" stroke-width="3">
+  <path d="M438 728 C455 630 438 545 454 450 C466 365 450 300 455 240"/>
+  <path d="M465 735 C447 650 470 560 455 490"/>
+  <path d="M421 650 C441 610 426 550 439 510"/>
+  <path d="M450 690 C465 655 454 625 470 600"/>
+ </g>
+ <!-- exposed root system -->
+ <g stroke="url(#root)" stroke-linecap="round" fill="none">
+  <path stroke-width="28" d="M420 725 C355 755 300 790 210 810 C150 824 95 835 45 865"/>
+  <path stroke-width="24" d="M435 738 C390 790 360 830 330 875"/>
+  <path stroke-width="27" d="M470 735 C535 770 600 795 680 810 C750 825 805 845 855 870"/>
+  <path stroke-width="22" d="M485 725 C530 775 555 820 580 875"/>
+  <path stroke-width="18" d="M450 745 C450 800 445 835 445 885"/>
+  <path stroke-width="13" d="M270 795 C245 780 210 770 175 765 M680 810 C710 780 745 770 780 760 M355 830 C310 840 275 855 245 880 M555 820 C610 835 635 855 660 880"/>
+ </g>
+ <!-- branch bark texture -->
+ <g stroke="#e0bd88" stroke-opacity=".42" stroke-width="3" fill="none">
+  <path d="M450 270 C420 205 365 135 300 70 M450 285 C475 195 570 105 675 70"/>
+  <path d="M430 390 C360 330 300 250 260 190 M470 390 C540 330 600 250 640 190"/>
+  <path d="M430 470 C330 410 220 300 115 92 M470 470 C570 410 680 300 785 92"/>
+ </g>
+</g>
+<!-- leaf clusters, placed along the nine boughs -->
+<g opacity=".98">
+ <g transform="translate(300 70) scale(1.25)"><use href="#leaflet" x="-35" y="0"/><use href="#leaflet" x="15" y="-10"/><use href="#leaflet" x="-5" y="-38"/><use href="#leaflet" x="35" y="22"/></g>
+ <g transform="translate(115 92) scale(1.25)"><use href="#leaflet" x="-25" y="0"/><use href="#leaflet" x="15" y="-20"/><use href="#leaflet" x="28" y="15"/></g>
+ <g transform="translate(190 55) scale(1.18)"><use href="#leaflet" x="-25" y="0"/><use href="#leaflet" x="15" y="-22"/><use href="#leaflet" x="32" y="18"/></g>
+ <g transform="translate(450 65) scale(1.3)"><use href="#leaflet" x="-35" y="8"/><use href="#leaflet" x="10" y="-12"/><use href="#leaflet" x="-8" y="-40"/><use href="#leaflet" x="38" y="18"/></g>
+ <g transform="translate(715 55) scale(1.18)"><use href="#leaflet" x="-30" y="0"/><use href="#leaflet" x="10" y="-20"/><use href="#leaflet" x="32" y="18"/></g>
+ <g transform="translate(785 92) scale(1.25)"><use href="#leaflet" x="-25" y="0"/><use href="#leaflet" x="15" y="-20"/><use href="#leaflet" x="30" y="18"/></g>
+ <g transform="translate(675 70) scale(1.2)"><use href="#leaflet" x="-25" y="0"/><use href="#leaflet" x="15" y="-20"/><use href="#leaflet" x="32" y="18"/></g>
+ <g transform="translate(65 305) scale(1.15)"><use href="#leaflet" x="-20" y="0"/><use href="#leaflet" x="12" y="-22"/><use href="#leaflet" x="30" y="14"/></g>
+ <g transform="translate(835 305) scale(1.15)"><use href="#leaflet" x="-20" y="0"/><use href="#leaflet" x="12" y="-22"/><use href="#leaflet" x="30" y="14"/></g>
+</g>
+<g fill="#d4b27b" opacity=".75"><circle cx="300" cy="70" r="5"/><circle cx="115" cy="92" r="5"/><circle cx="190" cy="55" r="5"/><circle cx="450" cy="65" r="5"/><circle cx="715" cy="55" r="5"/><circle cx="785" cy="92" r="5"/><circle cx="675" cy="70" r="5"/><circle cx="65" cy="305" r="5"/><circle cx="835" cy="305" r="5"/></g>
+</svg>
