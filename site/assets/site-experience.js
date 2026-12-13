@@ -78,12 +78,11 @@
   const atlasTitle = doc.querySelector("#atlas-selection-title");
   const atlasText = doc.querySelector("#atlas-selection-text");
   const setRegion = value => {
-    const number = String(value).padStart(2, "0");
     const isEn = locale() === "en";
-    if (atlasTitle) atlasTitle.textContent = isEn ? "REGION " + number : "BÖLGE " + number;
+    if (atlasTitle) atlasTitle.textContent = isEn ? "ROOT CONNECTION" : "KÖK BAĞI";
     if (atlasText) atlasText.textContent = isEn
-      ? "This region's name and detailed geography have not been officially revealed. Its place in the world will be explored through the journey."
-      : "Bu bölgenin adı ve ayrıntılı coğrafyası henüz açıklanmadı. Dünyadaki yeri yolculuk sırasında keşfedilecek.";
+      ? "This bough reaches from Ulukayın toward one of the continent's nine main regions. Its final name and geography will be revealed as the world takes shape."
+      : "Bu dal, Ulukayın’dan kıtanın dokuz ana bölgesinden birine uzanır. Bölgenin adı ve coğrafyası dünya tasarımı kesinleştikçe açıklanacak.";
     atlasButtons.forEach(button => {
       const active = Number(button.dataset.region) === Number(value);
       button.setAttribute("aria-pressed", String(active));
