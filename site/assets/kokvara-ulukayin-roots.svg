@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+<title id="title">Ulukayın — dokuz köklü tek dünya ağacı</title>
+<desc id="desc">Kıtanın merkezinde yükselen tek yaşlı kayın; doğal taç, kalın gövde ve toprağın altında dokuz ana köke ayrılan kök sistemi.</desc>
+<defs>
+ <linearGradient id="bark" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#241b15"/><stop offset=".22" stop-color="#6c4b31"/><stop offset=".46" stop-color="#b18a5c"/><stop offset=".68" stop-color="#65452f"/><stop offset="1" stop-color="#211a15"/></linearGradient>
+ <linearGradient id="barkLight" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d0a978" stop-opacity="0"/><stop offset=".5" stop-color="#e0bd8c" stop-opacity=".55"/><stop offset="1" stop-color="#d0a978" stop-opacity="0"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#77815d"/><stop offset=".55" stop-color="#40523d"/><stop offset="1" stop-color="#202e25"/></linearGradient>
+ <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4a078"/><stop offset="1" stop-color="#3c513c"/></linearGradient>
+ <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33281e"/><stop offset=".4" stop-color="#1e1a16"/><stop offset="1" stop-color="#0b0e0c"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .14 0"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <g id="leafCluster">
+  <path d="M0 0 C-42-58 -24-110 18-126 C56-82 43-34 0 0Z" fill="url(#leaf)"/>
+  <path d="M0 0 C35-65 88-77 111-40 C93 10 38 27 0 0Z" fill="url(#leafLight)"/>
+  <path d="M0 0 C-10-82 18-124 55-137 C79-87 47-35 0 0Z" fill="url(#leaf)"/>
+  <path d="M0 0 C-73-22 -104-67 -82-106 C-28-102 4-55 0 0Z" fill="#354a36"/>
+  <path d="M0 0 L18-126 M0 0 L111-40 M0 0 L-82-106" fill="none" stroke="#c3b58a" stroke-opacity=".23" stroke-width="3"/>
+ </g>
+</defs>
+<rect width="1000" height="1000" fill="#101713"/>
+<ellipse cx="510" cy="330" rx="390" ry="290" fill="#9b835d" opacity=".08" filter="url(#soft)"/>
+<path d="M0 565 90 490 170 530 265 440 345 515 430 458 520 512 625 430 710 500 820 455 1000 535V1000H0Z" fill="#1a2520"/>
+<path d="M0 630Q155 570 300 610T580 590T1000 615V1000H0Z" fill="#253027"/>
+<path d="M0 704Q150 680 300 702T600 696T1000 705V1000H0Z" fill="url(#soil)"/>
+<path d="M0 704Q150 680 300 702T600 696T1000 705" fill="none" stroke="#9b7952" stroke-opacity=".52" stroke-width="5"/>
+<path d="M0 724Q150 701 300 722T600 716T1000 725" fill="none" stroke="#d1ae7b" stroke-opacity=".12" stroke-width="2"/>
+<!-- Irregular, living crown; the ninefold structure belongs to the roots below. -->
+<g opacity=".98">
+ <path d="M500 340 C430 250 350 245 300 286 C250 195 140 218 126 302 C40 282 8 370 74 426 C8 472 74 555 172 538 C205 625 310 615 356 554 C418 620 490 570 505 510 C575 588 672 574 701 512 C797 566 890 512 875 430 C970 402 941 309 855 292 C844 204 737 182 682 247 C619 166 512 205 500 340Z" fill="#1d2b22"/>
+ <path d="M500 330 C426 235 365 270 348 330 C267 245 191 280 205 355 C114 334 75 411 148 460 C105 523 202 570 264 520 C300 602 399 568 420 510 C475 565 539 535 551 476 C617 555 699 528 710 465 C803 520 869 462 823 400 C896 347 839 278 773 315 C741 235 658 240 627 315 C578 255 517 268 500 330Z" fill="url(#leaf)"/>
+ <g opacity=".72">
+  <use href="#leafCluster" transform="translate(190 390) rotate(-28) scale(.78)"/>
+  <use href="#leafCluster" transform="translate(330 310) rotate(-48) scale(.92)"/>
+  <use href="#leafCluster" transform="translate(470 260) rotate(-12) scale(.86)"/>
+  <use href="#leafCluster" transform="translate(620 292) rotate(24) scale(.9)"/>
+  <use href="#leafCluster" transform="translate(790 365) rotate(48) scale(.82)"/>
+  <use href="#leafCluster" transform="translate(275 485) rotate(-8) scale(.74)"/>
+  <use href="#leafCluster" transform="translate(690 485) rotate(28) scale(.72)"/>
+ </g>
+</g>
+<path d="M414 725 C430 654 402 591 416 530 C430 467 398 410 421 342 C437 295 455 267 473 226 C489 278 516 317 529 366 C550 434 523 489 545 548 C567 615 548 670 583 725 C541 748 458 752 414 725Z" fill="url(#bark)" stroke="#c39a68" stroke-opacity=".48" stroke-width="5"/>
+<g fill="none" stroke="url(#bark)" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="42" d="M455 435 C385 400 342 354 304 294"/>
+ <path stroke-width="35" d="M510 414 C577 370 627 326 670 270"/>
+ <path stroke-width="30" d="M432 500 C352 480 289 446 229 396"/>
+ <path stroke-width="28" d="M535 505 C614 474 677 430 737 376"/>
+ <path stroke-width="24" d="M476 340 C458 290 454 250 465 210"/>
+</g>
+<g fill="none" stroke="#e0bd8c" stroke-opacity=".32" stroke-width="4" stroke-linecap="round">
+ <path d="M444 710 C466 642 438 578 455 515 C472 450 448 395 474 324"/>
+ <path d="M485 722 C505 655 483 600 500 543 C516 492 494 445 509 390"/>
+ <path d="M425 635 C446 608 433 574 446 548 M523 664 C541 635 520 607 535 581"/>
+ <path d="M448 470 C465 446 455 420 469 396 M501 340 C490 318 502 296 495 277"/>
+ <path d="M435 580 Q462 560 484 578 Q466 602 441 600"/>
+</g>
+<path d="M438 710 C458 650 450 590 465 525 C480 460 465 400 488 330" fill="none" stroke="url(#barkLight)" stroke-width="12" opacity=".5"/>
+<!-- Nine principal roots, each with a distinct route beneath the land. -->
+<g fill="none" stroke="url(#bark)" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="36" d="M435 711 C370 730 320 752 250 778 C190 800 118 815 35 856"/>
+ <path stroke-width="31" d="M448 724 C402 765 370 800 332 858 C311 888 293 925 270 976"/>
+ <path stroke-width="29" d="M462 730 C430 778 420 825 407 876 C398 912 390 946 375 982"/>
+ <path stroke-width="27" d="M480 736 C472 792 470 842 475 892 C478 927 480 956 485 992"/>
+ <path stroke-width="30" d="M500 734 C524 784 550 826 570 876 C588 922 603 952 626 984"/>
+ <path stroke-width="28" d="M520 728 C570 764 612 794 664 825 C717 856 760 889 812 932"/>
+ <path stroke-width="34" d="M540 716 C607 736 663 755 728 774 C803 797 875 822 967 860"/>
+ <path stroke-width="25" d="M425 720 C350 746 286 755 220 748 C158 742 106 741 52 760"/>
+ <path stroke-width="26" d="M552 715 C626 741 696 742 760 730 C827 716 892 719 958 738"/>
+</g>
+<g fill="none" stroke="#896344" stroke-opacity=".8" stroke-linecap="round">
+ <path stroke-width="9" d="M250 778 C225 770 199 760 170 741 M250 778 C215 803 192 830 174 860 M332 858 C307 842 287 833 260 831 M407 876 C380 864 356 863 332 870 M475 892 C452 868 433 850 413 840 M570 876 C594 857 616 850 641 848 M664 825 C691 815 716 803 739 780 M812 932 C840 908 860 888 873 858 M967 860 C941 844 925 828 911 808 M760 730 C788 708 813 690 842 675 M220 748 C194 724 177 705 165 685"/>
+ <path stroke-width="5" d="M174 860l-30 20 M260 831l-32 8 M332 870l-28 25 M413 840l-20-26 M641 848l34 18 M739 780l35-12 M873 858l28 22 M911 808l24-26 M165 685l-20-27"/>
+</g>
+<g fill="none" stroke="#c19a6c" stroke-opacity=".22" stroke-width="3">
+ <path d="M35 856Q90 835 118 815 M270 976Q296 930 311 888 M375 982Q390 946 398 912 M485 992Q480 956 478 927 M626 984Q603 952 588 922 M812 932Q760 889 717 856 M967 860Q875 822 803 797 M52 760Q106 741 158 742 M958 738Q892 719 827 716"/>
+</g>
+<g fill="#62503a" opacity=".65"><path d="M80 704l25-14 29 13-10 10H88Z"/><path d="M870 706l19-12 24 10-8 11h-27Z"/><path d="M220 706l14-9 20 8-7 8h-20Z"/></g>
+<g fill="none" stroke="#748064" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M118 710q-18-34-14-51m14 51q3-30 21-44m-21 44q-2-23-24-31M855 711q-12-29-8-45m8 45q9-26 26-35m-26 35q-4-18-23-26"/></g>
+<rect width="1000" height="1000" filter="url(#grain)" opacity=".18"/>
+</svg>
