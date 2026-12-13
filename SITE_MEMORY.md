@@ -83,3 +83,11 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Eski fotoğraf 1796033156062.jpg artık ana sayfa, galeri veya sosyal paylaşım görselinde kullanılmıyor. VeyRath yazılı eski logo/favikon kullanılmıyor; favicon olarak metinsiz dünya mührü SVG'si ayarlandı. Galeri konsept sahnesi, dünya mührü ve sahne tasarımıyla güncellendi. Görünen marka yalnızca KOKVARA OATH.
 - İndirme/release JS akışı, TR/EN metin sistemi, erişilebilir menü ve lightbox davranışı, bölüm kimlikleri, SEO canonical ve Cloudflare Pages site/ çıkış yolu korundu. Oynanış/indirme iddiası eklenmedi.
 - Kaynak seviyesinde düzenleme yapıldı; canlı tarayıcı ekran görüntüsü ve gerçek cihaz görsel QA bu ortamda alınamadı. Yayın ve mobil görünüm ayrıca doğrulanmalı.
+
+
+## 2026-12-13 — Kapsamlı sinematik site deneyimi
+- Mevcut tema katmanının üzerine ayrı bir deneyim CSS dosyası eklendi; mevcut sayfa yapısı ve doğrulanmış metinler korunarak renk kontrastı, tipografik ölçek, hero kompozisyonu, kart derinliği, buton geri bildirimleri, bölüm ayrışması ve mobil düzen güçlendirildi.
+- Yeni Ulukayın atlas bölümü, tek kıta / dokuz ana bölge / merkezî Ulukayın ilişkisini coğrafi harita iddiasında bulunmadan kavramsal şema olarak gösterir. Dokuz düğüm etkileşimlidir; henüz açıklanmamış bölge adları veya coğrafi ayrıntılar uydurulmaz.
+- Yeni deneyim betiği kaydırma ilerleme çizgisi, yukarı dön kontrolü, görünür alana giriş animasyonları, aktif bölüm navigasyonu, atlas seçimleri ve düşük maliyetli masaüstü parallax/ışık tepkileri sağlar.
+- Dokunmatik cihazlarda hover/parallax etkileri devre dışı; prefers-reduced-motion desteği korunur. Var olan menü, galeri lightbox, TR/EN sistemi ve resmî release feed akışı değiştirilmedi.
+- İndirme bağlantısı, oynanış videosu, fragman veya yayımlanmış sürüm varmış gibi gösterilmez. Bu commit kaynak güncellemesidir; Cloudflare yayını ve gerçek cihaz ekran görüntüsü henüz doğrulanmamıştır.
