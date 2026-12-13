@@ -107,3 +107,5 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Topluluk/destek bölümündeki eski “sosyal kanal henüz yayımlanmadı” metni kaldırıldı; resmî sosyal medya kartı ve erişilebilir dış bağlantılar eklendi. Aynı üç hesap footer alanında da sunuluyor.
 - Türkçe/İngilizce topluluk metinleri güncellendi. Bağlantılar yeni sekmede açılır ve noopener/noreferrer kullanır. YouTube, Discord veya Facebook hesabı uydurulmadı.
 - Kaynak commit'i [skip ci] ile kaydedildi; manuel workflow/pipeline başlatılmadı. Canlı yayın ve gerçek cihaz görsel QA ayrıca doğrulanmalı.
+
+- Threads hesabı kullanıcı tarafından sağlandı ve topluluk kartı ile footer bağlantılarına eklendi: https://www.threads.com/@ochrefoundry.
