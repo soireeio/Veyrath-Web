@@ -139,3 +139,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Removed obsolete branch-node CSS and fixed literal backslash-n sequences in the detail stylesheet. Source audit confirmed nine root paths, no old branch art referenced by the atlas, three sourced myth images, a coming-soon steppe photo slot, two revised concept images, and bilingual region descriptions.
 - Commits were saved with [skip ci]. No Cloudflare Pages deployment, GitHub Actions workflow, APK build or public release was triggered. Real browser screenshot/device QA was not available in this session, so visual browser QA remains unverified.
 - Final photo-layering correction: the three mythology reference photographs now sit above the card surface with a controlled lower fade, and photographer/license captions remain above the image blend. Source verified; browser-rendered screenshot QA remains unavailable.
+
+
+## 2026-12-13 — KOKVARA OATH hero background integration
+- Located the owner-provided artwork at `soireeio/Veyrath/assets/kokvara-hero-background.webp` in the game repository and copied its bytes into the website repository under `site/assets/kokvara-hero-background.png`.
+- Verified the file signature: the payload is PNG (starts with the PNG signature), despite its original `.webp` filename. Used the truthful `.png` extension on the website to avoid MIME/decoder mismatch; did not modify or delete the original game-repository file.
+- Added the image as the final hero background layer with a strong left-side dark gradient to preserve KOKVARA OATH title legibility, plus a mobile crop adjustment. Existing typography and content remain unchanged.
+- Source commit uses `[skip ci]`; no Cloudflare Pages deployment or GitHub Actions workflow was triggered. Browser screenshot/device visual QA remains unverified in this environment.
