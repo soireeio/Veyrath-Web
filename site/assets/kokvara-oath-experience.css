@@ -432,3 +432,19 @@ footer{background:#070a0b;border-top:1px solid rgba(205,169,119,.2)}
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .has-motion .reveal-item{opacity:1;transform:none}
 }
+
+
+/* Official social channels */
+#community .social-panel{min-width:0}
+.social-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.social-links a{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 12px;border:1px solid rgba(226,189,131,.24);background:rgba(5,10,9,.42);color:#eadcc6;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.social-links a:hover,.social-links a:focus-visible{border-color:rgba(226,189,131,.72);background:rgba(189,134,83,.1);transform:translateY(-2px)}
+.social-links a:focus-visible,.footer-social a:focus-visible{outline:2px solid #e2bd83;outline-offset:3px}
+.social-mark{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(226,189,131,.42);border-radius:50%;color:#e2bd83;font-size:.66rem;font-weight:700;letter-spacing:.02em}
+.social-links a>span:nth-child(2){font-size:.82rem;font-weight:600}
+.social-arrow{margin-left:auto;color:#c99d68}
+.footer-social{display:flex;align-items:center;gap:18px}
+.footer-social a{min-height:44px;display:inline-flex;align-items:center;color:#c9b99f;text-decoration:none;font-size:.76rem;letter-spacing:.08em;transition:color .2s}
+.footer-social a:hover{color:#f1e1c7}
+@media(max-width:700px){.social-links{grid-template-columns:1fr}.social-links a{min-height:50px}.footer-social{gap:14px;flex-wrap:wrap}.foot{gap:12px}}
+@media(prefers-reduced-motion:reduce){.social-links a{transition:none}}
