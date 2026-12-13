@@ -35,7 +35,7 @@ header{position:sticky;top:0;z-index:50;height:82px;background:rgba(7,11,12,.94)
 .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,9,10,.96) 0%,rgba(5,9,10,.84) 34%,rgba(5,9,10,.36) 72%,rgba(5,9,10,.42) 100%),linear-gradient(0deg,#080b0d 0%,transparent 28%,rgba(8,11,13,.12) 100%),url("./kokvara-hero-background.png") center 52%/cover no-repeat;opacity:.9}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 48%,transparent 0%,rgba(7,11,12,.10) 48%,rgba(7,11,12,.66) 100%)}
 .hero-inner{position:relative;width:min(var(--content),calc(100% - 64px));margin-inline:auto;padding:clamp(82px,12vh,132px) 0 92px;text-align:left}
-.hero-inner:before{content:"";position:absolute;z-index:-1;right:2%;top:50%;width:min(36vw,420px);aspect-ratio:1;transform:translateY(-50%);background:url("./veyrath-world-seal.svg") center/contain no-repeat;opacity:.17;filter:sepia(.2)}
+.hero-inner:before{content:"";position:absolute;z-index:-1;right:2%;top:50%;width:min(36vw,420px);aspect-ratio:1;transform:translateY(-50%);background:url("./kokvara-ulukayin-roots.svg") center/contain no-repeat;opacity:.17;filter:sepia(.2)}
 .eyebrow,.section-kicker{display:flex;align-items:center;gap:13px;color:var(--bronze2);font-size:.63rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
 .eyebrow:before,.section-kicker:before{content:"";width:34px;height:1px;background:var(--bronze)}
 .hero h1{max-width:900px;margin:28px 0 16px;padding:0;color:#f1e8d9;font:600 clamp(4.3rem,9.2vw,8.4rem)/.88 var(--serif);letter-spacing:.075em;text-shadow:0 6px 30px rgba(0,0,0,.58)}
