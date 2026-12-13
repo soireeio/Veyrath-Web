@@ -1,35 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
-<title id="t">Alp — karakter sahne konsepti</title><desc id="d">Bozkır ufkuna bakan tek bir genç savaşçı silüeti; omzunda yay, belinde kılıç. Bu bir sahne konseptidir, oynanış görüntüsü değildir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Alp — karakter sahne konsepti</title><desc id="d">Alp, koyu deri ve katmanlı bozkır savaşçı giysileriyle, yayı sırtında ve kılıcı belinde, sisli geçitlere bakar. Tek ana karakter; oyun içi ekran görüntüsü değildir.</desc>
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a1a"/><stop offset=".5" stop-color="#465044"/><stop offset="1" stop-color="#ad865a"/></linearGradient>
- <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#3b4438"/><stop offset="1" stop-color="#171e18"/></linearGradient>
- <linearGradient id="cloak" x2="1" y2="1"><stop stop-color="#303b32"/><stop offset=".55" stop-color="#111815"/><stop offset="1" stop-color="#070b09"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#e1bd83" stop-opacity=".55"/><stop offset="1" stop-color="#e1bd83" stop-opacity="0"/></radialGradient>
- <filter id="haze"><feGaussianBlur stdDeviation="25"/></filter>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#121a19"/><stop offset=".52" stop-color="#536052"/><stop offset="1" stop-color="#b08a5d"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#596052"/><stop offset="1" stop-color="#222b24"/></linearGradient>
+ <linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#495044"/><stop offset=".48" stop-color="#202720"/><stop offset="1" stop-color="#0c110e"/></linearGradient>
+ <linearGradient id="leather" x2="1" y2="0"><stop stop-color="#241d17"/><stop offset=".48" stop-color="#715039"/><stop offset="1" stop-color="#211b16"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2="0"><stop stop-color="#414642"/><stop offset=".5" stop-color="#b1a58a"/><stop offset="1" stop-color="#343b36"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#e2bd83" stop-opacity=".52"/><stop offset="1" stop-color="#e2bd83" stop-opacity="0"/></radialGradient>
+ <filter id="mist"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .13 0"/></filter>
 </defs>
-<rect width="1200" height="900" fill="url(#sky)"/>
-<circle cx="800" cy="320" r="210" fill="url(#sun)" filter="url(#haze)"/>
-<path d="M0 510 145 420 260 455 390 365 530 455 650 380 790 450 930 350 1080 430 1200 380V900H0Z" fill="#303c32"/>
-<path d="M0 590Q170 520 330 565T650 550T940 545T1200 560V900H0Z" fill="url(#ridge)"/>
-<path d="M0 700Q260 615 470 675T860 660T1200 680V900H0Z" fill="#171f19"/>
-<path d="M0 820Q260 730 520 800T960 770T1200 810V900H0Z" fill="#0c120f"/>
-<g fill="none" stroke="#c09a69" stroke-opacity=".25" stroke-width="4"><path d="M0 710Q250 650 450 705T850 695T1200 710"/><path d="M0 780Q280 715 520 770T920 750T1200 770"/></g>
-<!-- solitary warrior silhouette -->
-<g transform="translate(590 330)">
- <path d="M-22 145 C-55 185 -72 280 -95 430 L-28 446 L15 310 L38 448 L105 430 C80 280 62 190 25 145Z" fill="url(#cloak)" stroke="#b58b5c" stroke-opacity=".34" stroke-width="4"/>
- <path d="M-36 145 Q-10 125 28 145 L58 215 L-55 215Z" fill="#26332a" stroke="#b58b5c" stroke-opacity=".4" stroke-width="3"/>
- <path d="M-18 112 Q-15 70 14 68 Q48 76 42 120 L27 158 L-18 152Z" fill="#171d19" stroke="#b58b5c" stroke-opacity=".35" stroke-width="3"/>
- <path d="M-23 82 Q-5 38 37 58 L56 82 L34 92 L-20 96Z" fill="#0b100d"/>
- <path d="M-10 160 L-50 255 L-28 275 L18 190 M35 160 L70 245 L50 270 L8 190" fill="#202a22" stroke="#b58b5c" stroke-opacity=".35" stroke-width="4"/>
- <path d="M-92 428 L-112 505 L-38 505 L-25 445 M40 445 L52 505 L122 505 L103 428" fill="#0b100d"/>
- <!-- bow on back -->
- <path d="M-54 105 Q-135 210 -80 340 Q-42 280 -54 105Z" fill="none" stroke="#c49a66" stroke-width="8"/>
- <path d="M-54 105 Q-88 220 -80 340" fill="none" stroke="#d5c29f" stroke-width="2"/>
- <!-- sword at hip -->
- <path d="M56 235 L118 360" stroke="#c7c3b6" stroke-width="7" stroke-linecap="round"/>
- <path d="M38 246 L77 226" stroke="#a9794e" stroke-width="10" stroke-linecap="round"/>
- <path d="M110 353 L129 389" stroke="#e1d6bf" stroke-width="3"/>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1170" cy="310" r="250" fill="url(#sun)" filter="url(#mist)"/>
+<path d="M0 520 145 420 275 466 425 330 575 466 720 360 850 472 1000 345 1130 450 1280 310 1450 438 1600 360V900H0Z" fill="#344239"/>
+<path d="M0 590 185 520 340 560 505 462 660 560 815 470 980 560 1140 460 1300 540 1460 470 1600 520V900H0Z" fill="url(#mount)"/>
+<path d="M0 710Q240 625 460 684T900 660T1270 680T1600 650V900H0Z" fill="#1b241d"/>
+<path d="M0 830Q300 740 590 800T1100 775T1600 795V900H0Z" fill="#101713"/>
+<path d="M0 900V820L170 765 330 815 470 790 600 900Z M1100 900 1260 800 1420 790 1600 845V900Z" fill="#242820"/>
+<g fill="none" stroke="#9b865e" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+ <path d="M190 830q-16-58 2-98m-2 98q18-40 44-55m-44 55q-28-26-49-31 M1330 820q-12-50 4-84m-4 84q17-35 41-47"/>
 </g>
-<g fill="#d2b07a" opacity=".48"><circle cx="210" cy="250" r="2"/><circle cx="330" cy="205" r="2"/><circle cx="960" cy="245" r="2"/><circle cx="1040" cy="310" r="2"/></g>
-<path d="M0 865Q300 810 600 850T1200 845" fill="none" stroke="#b38a58" stroke-opacity=".32" stroke-width="3"/>
+<!-- Alp: a single young steppe warrior, restrained and grounded -->
+<g transform="translate(720 250)">
+ <path d="M-115 120 C-210 240 -180 420 -105 520 C-65 400 -68 240 -115 120Z" fill="none" stroke="#9c744b" stroke-width="12"/>
+ <path d="M-115 120Q-160 315-105 520" fill="none" stroke="#d4bd94" stroke-width="3"/>
+ <path d="M-90 160l-20 180 M-70 175l-12 170 M-52 188l-5 150" stroke="#c6b99b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-122 175l-28-115 M-92 180l-7-128 M-62 192l20-108" stroke="#8f6b43" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-88 155Q-48 105 35 130Q95 135 128 204L80 275Q0 240-110 286L-142 220Z" fill="#3c4035" stroke="#958364" stroke-opacity=".42" stroke-width="5"/>
+ <path d="M-100 180q36-35 70-16m-54 43q42-30 86-14m-69 45q48-24 94-5" fill="none" stroke="#8e896e" stroke-opacity=".4" stroke-width="7"/>
+ <path d="M-18 72Q-10 4 50 8Q110 22 104 102L82 162L5 158Z" fill="#a77d5c"/>
+ <path d="M-24 62Q-8-12 67-10Q131 4 126 77L103 95Q89 35 42 43Q10 54-5 104L-30 102Z" fill="#171714"/>
+ <path d="M95 75Q130 120 105 180L75 215L83 130Z" fill="#171714"/>
+ <path d="M-7 102Q-14 160 22 179L62 177L85 135L62 95Z" fill="#91694e"/>
+ <path d="M-96 185Q-34 148 73 164Q128 194 139 302L104 465L-117 460L-145 302Q-138 214-96 185Z" fill="url(#cloth)" stroke="#9a7952" stroke-width="6"/>
+ <path d="M-100 204Q-12 177 85 200L103 265Q-10 241-116 273Z" fill="url(#leather)" stroke="#a47b4e" stroke-width="4"/>
+ <g fill="url(#metal)" stroke="#171d18" stroke-width="3">
+  <path d="M-105 258l49-10 7 28-50 12Z M-48 247l48-4 5 29-48 6Z M9 245l47 7-3 29-48-5Z M64 257l39 15-9 28-38-12Z"/>
+  <path d="M-117 297l48-7 5 29-49 9Z M-61 289l48-3 4 30-48 4Z M-5 289l48 5-2 30-48-5Z M50 299l48 12-8 28-46-11Z"/>
+  <path d="M-121 339l48-7 4 30-49 8Z M-64 333l49-2 2 30-47 2Z M-8 333l46 5-3 29-45-4Z M47 341l45 10-7 28-43-9Z"/>
+  <path d="M-112 382l45-7 4 28-45 8Z M-59 378l44-2 2 29-44 2Z M-6 378l43 5-3 28-42-5Z M45 387l42 9-7 27-40-8Z"/>
+ </g>
+ <path d="M-125 458Q0 480 112 454L116 490Q-4 515-128 490Z" fill="#4c3425" stroke="#ad8556" stroke-width="5"/>
+ <path d="M-30 464l42 0 0 28-42 0Z" fill="url(#metal)" stroke="#d1b17b" stroke-width="3"/>
+ <path d="M-105 218L80 445" stroke="#8e6c47" stroke-width="16"/>
+ <path d="M-105 218L80 445" stroke="#d0b17f" stroke-opacity=".38" stroke-width="3"/>
+ <path d="M-132 278Q-180 430-154 690L-98 720L-20 520L52 720L143 688Q151 465 114 286Q47 330-45 300Z" fill="url(#cloth)" stroke="#766447" stroke-width="5"/>
+ <path d="M-125 330Q-88 435-98 670 M110 326Q75 462 117 672" fill="none" stroke="#899078" stroke-opacity=".25" stroke-width="8"/>
+ <path d="M-105 480L-84 700L-62 800L-5 800L12 700L25 500Z" fill="#171c17" stroke="#8d6a45" stroke-width="5"/>
+ <path d="M35 496L62 700L100 800L157 800L143 690L118 470Z" fill="#171c17" stroke="#8d6a45" stroke-width="5"/>
+ <path d="M-76 790l-7 48-82 15-4 23 150 0 16-28-11-58 M104 790l12 48 75 17 4 22-148 0-15-28 10-58" fill="#111612" stroke="#7f6243" stroke-width="5"/>
+ <path d="M125 390L230 580" stroke="#b7b6a8" stroke-width="12" stroke-linecap="round"/>
+ <path d="M109 396L156 369" stroke="#a77a4d" stroke-width="15" stroke-linecap="round"/>
+ <path d="M217 565l30 43" stroke="#d7d0bd" stroke-width="5"/>
+</g>
+<g fill="#dfbf8a" opacity=".35"><circle cx="300" cy="210" r="3"/><circle cx="430" cy="275" r="2"/><circle cx="1260" cy="190" r="3"/><circle cx="1390" cy="260" r="2"/></g>
+<rect width="1600" height="900" filter="url(#grain)" opacity=".15"/>
 </svg>
