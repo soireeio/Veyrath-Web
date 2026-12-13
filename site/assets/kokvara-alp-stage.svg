@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
+<title id="t">Alp — karakter sahne konsepti</title><desc id="d">Bozkır ufkuna bakan tek bir genç savaşçı silüeti; omzunda yay, belinde kılıç. Bu bir sahne konseptidir, oynanış görüntüsü değildir.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a1a"/><stop offset=".5" stop-color="#465044"/><stop offset="1" stop-color="#ad865a"/></linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#3b4438"/><stop offset="1" stop-color="#171e18"/></linearGradient>
+ <linearGradient id="cloak" x2="1" y2="1"><stop stop-color="#303b32"/><stop offset=".55" stop-color="#111815"/><stop offset="1" stop-color="#070b09"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#e1bd83" stop-opacity=".55"/><stop offset="1" stop-color="#e1bd83" stop-opacity="0"/></radialGradient>
+ <filter id="haze"><feGaussianBlur stdDeviation="25"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="800" cy="320" r="210" fill="url(#sun)" filter="url(#haze)"/>
+<path d="M0 510 145 420 260 455 390 365 530 455 650 380 790 450 930 350 1080 430 1200 380V900H0Z" fill="#303c32"/>
+<path d="M0 590Q170 520 330 565T650 550T940 545T1200 560V900H0Z" fill="url(#ridge)"/>
+<path d="M0 700Q260 615 470 675T860 660T1200 680V900H0Z" fill="#171f19"/>
+<path d="M0 820Q260 730 520 800T960 770T1200 810V900H0Z" fill="#0c120f"/>
+<g fill="none" stroke="#c09a69" stroke-opacity=".25" stroke-width="4"><path d="M0 710Q250 650 450 705T850 695T1200 710"/><path d="M0 780Q280 715 520 770T920 750T1200 770"/></g>
+<!-- solitary warrior silhouette -->
+<g transform="translate(590 330)">
+ <path d="M-22 145 C-55 185 -72 280 -95 430 L-28 446 L15 310 L38 448 L105 430 C80 280 62 190 25 145Z" fill="url(#cloak)" stroke="#b58b5c" stroke-opacity=".34" stroke-width="4"/>
+ <path d="M-36 145 Q-10 125 28 145 L58 215 L-55 215Z" fill="#26332a" stroke="#b58b5c" stroke-opacity=".4" stroke-width="3"/>
+ <path d="M-18 112 Q-15 70 14 68 Q48 76 42 120 L27 158 L-18 152Z" fill="#171d19" stroke="#b58b5c" stroke-opacity=".35" stroke-width="3"/>
+ <path d="M-23 82 Q-5 38 37 58 L56 82 L34 92 L-20 96Z" fill="#0b100d"/>
+ <path d="M-10 160 L-50 255 L-28 275 L18 190 M35 160 L70 245 L50 270 L8 190" fill="#202a22" stroke="#b58b5c" stroke-opacity=".35" stroke-width="4"/>
+ <path d="M-92 428 L-112 505 L-38 505 L-25 445 M40 445 L52 505 L122 505 L103 428" fill="#0b100d"/>
+ <!-- bow on back -->
+ <path d="M-54 105 Q-135 210 -80 340 Q-42 280 -54 105Z" fill="none" stroke="#c49a66" stroke-width="8"/>
+ <path d="M-54 105 Q-88 220 -80 340" fill="none" stroke="#d5c29f" stroke-width="2"/>
+ <!-- sword at hip -->
+ <path d="M56 235 L118 360" stroke="#c7c3b6" stroke-width="7" stroke-linecap="round"/>
+ <path d="M38 246 L77 226" stroke="#a9794e" stroke-width="10" stroke-linecap="round"/>
+ <path d="M110 353 L129 389" stroke="#e1d6bf" stroke-width="3"/>
+</g>
+<g fill="#d2b07a" opacity=".48"><circle cx="210" cy="250" r="2"/><circle cx="330" cy="205" r="2"/><circle cx="960" cy="245" r="2"/><circle cx="1040" cy="310" r="2"/></g>
+<path d="M0 865Q300 810 600 850T1200 845" fill="none" stroke="#b38a58" stroke-opacity=".32" stroke-width="3"/>
+</svg>
