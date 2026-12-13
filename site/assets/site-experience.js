@@ -77,14 +77,38 @@
   const atlasButtons = [...doc.querySelectorAll("[data-region]")];
   const atlasTitle = doc.querySelector("#atlas-selection-title");
   const atlasText = doc.querySelector("#atlas-selection-text");
+  const regionCopy = {
+    tr: [
+      { title: "Kül Bozkırı", text: "Kıtanın güneybatı yaklaşımındaki açık bozkır; kül rengi taşlıklar, otlaklar ve eski göç yolları. İttifakın parçalanmasının ve Tek Buyruk'un sahadaki izlerinin görüldüğü ilk ana bölge." },
+      { title: "Ak Dağlar", text: "Kıtanın kuzeyindeki yüksek dağ geçitleri, kar çizgisi, kaynak suları ve yaylalar. Bu bölgenin temel gerilimi geçit hakkı ve sert coğrafyada yaşamın sürdürülmesidir." },
+      { title: "Kara Irmak", text: "Kıtanın doğu ve güneydoğu vadisinde uzanan büyük su yolu; nehir kıvrımları, sazlıklar, koyu orman cepleri ve taş köprüler. Yerel yaşamın merkezinde suya erişim ve nehir kıyısı yerleşimleri bulunur." },
+      { title: "Ulukayın", text: "Kıtanın coğrafi merkezindeki tek dev dünya ağacı ve çevresindeki merkezî havza. Dokuz ana kökün tamamı buradan yeraltına uzanarak dokuz bölgeyle bağ kurar." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." },
+      { title: "Bölge tasarımı sürüyor", text: "Bu bölgenin adı, coğrafyası, halkı ve ana hikâyedeki yeri henüz proje sahibi tarafından onaylanmadı. Bu yüzden geçici bir biyom veya mitolojik kimlik yayımlanmıyor." }
+    ],
+    en: [
+      { title: "Ash Steppe", text: "Open steppe on the continent's southwestern approach, marked by ash-coloured stone, pastureland and old migration routes. The first major region where the fractured alliance and the Single Command's reach become visible." },
+      { title: "White Mountains", text: "High northern passes, the snow line, spring waters and upland pastures. The region's central tension concerns passage rights and sustaining life in a severe mountain environment." },
+      { title: "Black River", text: "A great watercourse through the eastern and southeastern valley: river bends, reed beds, dark forest pockets and stone bridges. Access to water and riverside settlements shape local life." },
+      { title: "Ulukayin", text: "The single colossal world tree and its central basin at the continent's geographic heart. All nine principal roots extend underground from here and connect to the nine regions." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." },
+      { title: "Region in design", text: "This region's name, geography, people and role in the main story have not yet been approved by the project owner. No provisional biome or mythic identity is being published." }
+    ]
+  };
   const setRegion = value => {
-    const isEn = locale() === "en";
-    if (atlasTitle) atlasTitle.textContent = isEn ? "ROOT CONNECTION" : "KÖK BAĞI";
-    if (atlasText) atlasText.textContent = isEn
-      ? "This bough reaches from Ulukayın toward one of the continent's nine main regions. Its final name and geography will be revealed as the world takes shape."
-      : "Bu dal, Ulukayın’dan kıtanın dokuz ana bölgesinden birine uzanır. Bölgenin adı ve coğrafyası dünya tasarımı kesinleştikçe açıklanacak.";
+    const language = locale() === "en" ? "en" : "tr";
+    const selected = Math.max(1, Math.min(9, Number(value) || 1));
+    const entry = regionCopy[language][selected - 1];
+    if (atlasTitle) atlasTitle.textContent = entry.title;
+    if (atlasText) atlasText.textContent = entry.text;
     atlasButtons.forEach(button => {
-      const active = Number(button.dataset.region) === Number(value);
+      const active = Number(button.dataset.region) === selected;
       button.setAttribute("aria-pressed", String(active));
     });
   };
