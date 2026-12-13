@@ -356,3 +356,26 @@
 @media(max-width:700px){
   .hero:before{background-position:58% center}
 }
+
+
+/* Ulukayin photograph with nine independently illuminated region roots. */
+.atlas-visual{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1/1;min-height:0;background:#101713}
+.atlas-visual .atlas-tree-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.88;filter:saturate(.72) brightness(.78)}
+.atlas-root-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.atlas-root-lines path{stroke:rgba(198,157,103,.12);stroke-width:8;opacity:.26;transition:opacity .35s ease,stroke .35s ease,stroke-width .35s ease}
+.atlas-root-lines path.is-active{stroke:#f2c987;stroke-width:12;opacity:1;filter:url(#atlas-root-glow);animation:atlasRootPulse 2.8s ease-in-out infinite}
+.atlas-root-lines path.is-active:after{content:none}
+.atlas-caption{position:absolute;left:20px;right:20px;bottom:36px;z-index:2;text-shadow:0 2px 12px #000}
+.atlas-art-credit{position:absolute;z-index:3;right:14px;bottom:10px;color:#d5c5a8;font-size:.58rem;line-height:1.4;text-decoration:none;opacity:.82}
+.atlas-art-credit:hover{color:#f1d49f;text-decoration:underline}
+@keyframes atlasRootPulse{0%,100%{opacity:.78;stroke-width:10}50%{opacity:1;stroke-width:15}}
+@media(max-width:700px){
+ .atlas-visual{width:100%;aspect-ratio:1/1;min-height:0}
+ .atlas-root-lines path{stroke-width:7}
+ .atlas-root-lines path.is-active{stroke-width:11}
+ .atlas-caption{bottom:38px;font-size:.58rem}
+ .atlas-art-credit{font-size:.52rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .atlas-root-lines path,.atlas-root-lines path.is-active{animation:none;transition:none}
+}
