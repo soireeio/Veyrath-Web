@@ -273,7 +273,7 @@
   color:#e4c99e;
 }
 .social-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.social-mark svg .solid{fill:currentColor;stroke:none}
+.social-mark svg .solid{fill:currentColor;stroke:none}\n.social-mark img{display:block;width:20px;height:20px;object-fit:contain}
 .social-copy{min-width:0;display:grid;gap:3px}
 .social-copy strong{font-size:.83rem;font-weight:600}
 .social-copy small{overflow:hidden;text-overflow:ellipsis;color:#9e9e92;font-size:.64rem;white-space:nowrap}
