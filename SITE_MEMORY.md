@@ -154,3 +154,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Mevcut bölge isimleri/açıklamaları, TR/EN metin sistemi, erişilebilir bölge düğmeleri ve Sakin Oba ayrımı korundu. Kök seçimi mevcut atlas seçim olayına bağlandı; yeni bölge veya coğrafya uydurulmadı.
 - CSS mobil kırılımlar ve prefers-reduced-motion için düzenlendi. Kaynak commitleri [skip ci]; GitHub Actions/Cloudflare Pages manuel workflow başlatılmadı.
 - Kaynak kodu güncellendi. Bu oturumda tarayıcı ekran görüntüsü alma aracı bulunmadığından canlı görsel QA yapılmış sayılmıyor; görselin dış kaynaktan yüklenmesi ve kök hizaları yayın üzerinde ayrıca kontrol edilmeli.
+
+
+## 2026-12-14 — Site yatay taşma düzeltmesi
+- Kullanıcının masaüstünde sağ kenarda siyah boşluk ve mobilde tek bir kartın viewport dışına taşması raporu üzerine CSS viewport containment düzeltmesi eklendi.
+- `html`/`body` genişliği viewport ile sınırlandı ve yatay taşmayı sayfa düzeyinde `overflow-x: clip` ile engellendi (scroll container oluşturan `hidden` tercih edilmedi).
+- Mobil kırılımda atlas, kart/grid, sosyal bağlantı, geçmiş, roadmap ve galeri grid çocuklarına `min-width:0`/`max-width:100%` uygulandı; uzun metinlerin kutuyu genişletmesi engellendi.
+- Yalnızca CSS ve SITE_MEMORY.md değişti. Commitler [skip ci]; GitHub Actions/Cloudflare Pages deploy başlatılmadı. Tarayıcı screenshot/gerçek cihaz QA aracı bu oturumda mevcut değil; canlı görünüm teyidi yapılmadı.
