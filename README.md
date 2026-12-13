@@ -1,6 +1,6 @@
-# Veyrath — Resmî Oyun Sitesi
+# KOKVARA OATH — Resmî Oyun Sitesi
 
-Bu depo Veyrath'ın resmî tanıtım, indirme ve güncelleme merkezini içerir.
+Bu depo KOKVARA OATH'ın resmî tanıtım, indirme ve güncelleme merkezini içerir.
 
 ## Yayın
 
