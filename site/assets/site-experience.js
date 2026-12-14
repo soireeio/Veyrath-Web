@@ -111,10 +111,6 @@
       const active = Number(button.dataset.region) === selected;
       button.setAttribute("aria-pressed", String(active));
     });
-    doc.querySelectorAll("[data-atlas-root]").forEach(root => {
-      const active = Number(root.dataset.atlasRoot) === selected;
-      root.classList.toggle("is-active", active);
-    });
   };
   atlasButtons.forEach(button => button.addEventListener("click", () => setRegion(button.dataset.region)));
   if (atlasButtons.length) setRegion(1);
