@@ -161,3 +161,9 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - `html`/`body` genişliği viewport ile sınırlandı ve yatay taşmayı sayfa düzeyinde `overflow-x: clip` ile engellendi (scroll container oluşturan `hidden` tercih edilmedi).
 - Mobil kırılımda atlas, kart/grid, sosyal bağlantı, geçmiş, roadmap ve galeri grid çocuklarına `min-width:0`/`max-width:100%` uygulandı; uzun metinlerin kutuyu genişletmesi engellendi.
 - Yalnızca CSS ve SITE_MEMORY.md değişti. Commitler [skip ci]; GitHub Actions/Cloudflare Pages deploy başlatılmadı. Tarayıcı screenshot/gerçek cihaz QA aracı bu oturumda mevcut değil; canlı görünüm teyidi yapılmadı.
+
+
+## 2026-12-14 — Ulukayın fotoğrafındaki yapay ışık çizgilerinin kaldırılması
+- Kullanıcı geri bildirimiyle atlas fotoğrafına bindirilen dokuz SVG ışık yolu incelendi. Yolların hepsinin gövdenin aynı merkez noktasından başlayıp görselin altına uzanması, fotoğraftaki gerçek köklerle örtüşmeyen yapay bir aşağı akış etkisi oluşturuyordu.
+- SVG kök overlay'i, nabız/parlama CSS animasyonları ve bölge seçimine bağlı ışık sınıfı kaldırıldı. Ulukayın fotoğrafı artık yapay ışık çizgileri olmadan gösteriliyor.
+- Dokuz bölgenin seçim düğmeleri, aktif durumları ve açıklama paneli korundu. Kaynak değişiklikleri [skip ci] ile kaydedilecek; manuel workflow/deploy başlatılmayacak. Tarayıcı ekran görüntüsü aracı bu oturumda bulunmadığından görsel QA yapılmış sayılmıyor.
