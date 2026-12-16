@@ -167,3 +167,10 @@ Never add a PLAY button, browser game launcher or browser gameplay flow.
 - Kullanıcı geri bildirimiyle atlas fotoğrafına bindirilen dokuz SVG ışık yolu incelendi. Yolların hepsinin gövdenin aynı merkez noktasından başlayıp görselin altına uzanması, fotoğraftaki gerçek köklerle örtüşmeyen yapay bir aşağı akış etkisi oluşturuyordu.
 - SVG kök overlay'i, nabız/parlama CSS animasyonları ve bölge seçimine bağlı ışık sınıfı kaldırıldı. Ulukayın fotoğrafı artık yapay ışık çizgileri olmadan gösteriliyor.
 - Dokuz bölgenin seçim düğmeleri, aktif durumları ve açıklama paneli korundu. Kaynak değişiklikleri [skip ci] ile kaydedilecek; manuel workflow/deploy başlatılmayacak. Tarayıcı ekran görüntüsü aracı bu oturumda bulunmadığından görsel QA yapılmış sayılmıyor.
+
+## 2026-12-16 — Ochre Foundry sosyal bağlantılarına YouTube eklendi
+- Kullanıcının verdiği resmî YouTube adresi `https://www.youtube.com/@ochrefoundryy`, mevcut topluluk bölümündeki Ochre Foundry sosyal bağlantıları arasına eklendi.
+- YouTube bağlantısı mevcut Simple Icons görsel dili, erişilebilir aria-label, yeni sekme ve `noopener noreferrer` güvenlik davranışıyla diğer sosyal kartlarla aynı biçimde sunuluyor.
+- Aynı YouTube bağlantısı footer sosyal bağlantılarına da eklendi. Instagram, TikTok (`@soire_e0`), X ve Threads bağlantıları değiştirilmedi.
+- Discord profilindeki Website alanı için doğrudan sosyal bağlantı bölümüne giden adres: `https://kokvara-oath.pages.dev/#community`. Böylece profil açıklamasına uzun URL listesi yazmak gerekmiyor.
+- Site kaynakları tek bir `[skip ci]` commit'iyle güncellendi. GitHub Actions workflow'u veya manuel deploy başlatılmadı; Cloudflare Pages canlı yayını ve gerçek cihaz ekran görüntüsü bu değişiklikte ayrıca doğrulanmadı.
