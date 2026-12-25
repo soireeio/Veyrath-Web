@@ -2,7 +2,17 @@
   "use strict";
   const SUPABASE_URL = "https://uwzkkwzchgqrbhpgaott.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gwy2ro-7kdZH39egqA3EWg_oaW20wh8";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const IS_DESKTOP_APP = Boolean(window.__TAURI_INTERNALS__);
+  const DESKTOP_AUTH_REDIRECT = "com.ochrefoundry.platform://auth/callback";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: {
+      flowType: IS_DESKTOP_APP ? "pkce" : "implicit",
+      detectSessionInUrl: !IS_DESKTOP_APP,
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  });
+  const processedAuthCodes = new Set();
   const $ = (selector) => document.querySelector(selector);
   let locale = "tr";
   let currentUser = null;
@@ -41,6 +51,77 @@
   }
 
   function status(message) { $("#connection-status").textContent = message || ""; }
+  
+  async function completeDesktopAuthUrl(rawUrl) {
+    if (!IS_DESKTOP_APP || typeof rawUrl !== "string") return;
+    let callback;
+    try {
+      callback = new URL(rawUrl);
+    } catch (_) {
+      return;
+    }
+    if (callback.protocol !== "com.ochrefoundry.platform:"
+      || callback.hostname !== "auth"
+      || callback.pathname !== "/callback") return;
+
+    const providerError = callback.searchParams.get("error");
+    if (providerError) {
+      $("#platform-auth-status").textContent = tr(
+        "Giriş bağlantısı geçersiz veya süresi dolmuş. Yeni bir bağlantı iste.",
+        "The sign-in link is invalid or expired. Request a new link."
+      );
+      return;
+    }
+
+    const code = callback.searchParams.get("code");
+    if (!code || processedAuthCodes.has(code)) return;
+    processedAuthCodes.add(code);
+    $("#platform-auth-submit").disabled = true;
+    $("#platform-auth-status").textContent = tr(
+      "Ochre ID oturumu doğrulanıyor…",
+      "Verifying your Ochre ID session…"
+    );
+
+    const { error } = await client.auth.exchangeCodeForSession(code);
+    $("#platform-auth-submit").disabled = false;
+    if (error) {
+      $("#platform-auth-status").textContent = tr(
+        "Giriş doğrulanamadı. Bağlantı tek kullanımlıktır; yeni bir giriş bağlantısı iste.",
+        "Sign-in could not be verified. The link is single-use; request a new sign-in link."
+      );
+      return;
+    }
+    $("#platform-auth-status").textContent = tr(
+      "Ochre ID bağlantısı tamamlandı.",
+      "Ochre ID connection completed."
+    );
+  }
+
+  async function initializeDesktopDeepLinks() {
+    if (!IS_DESKTOP_APP) return;
+    const deepLink = window.__TAURI__?.deepLink;
+    if (!deepLink?.getCurrent || !deepLink?.onOpenUrl) {
+      $("#platform-auth-status").textContent = tr(
+        "Masaüstü giriş bağlantısı başlatılamadı. Uygulamayı yeniden başlat.",
+        "Desktop sign-in callback could not start. Restart the application."
+      );
+      return;
+    }
+    try {
+      const initialUrls = await deepLink.getCurrent();
+      if (initialUrls) {
+        for (const url of initialUrls) await completeDesktopAuthUrl(url);
+      }
+      await deepLink.onOpenUrl(async (urls) => {
+        for (const url of urls) await completeDesktopAuthUrl(url);
+      });
+    } catch (_) {
+      $("#platform-auth-status").textContent = tr(
+        "Masaüstü giriş bağlantısı kaydedilemedi.",
+        "Could not register the desktop sign-in callback."
+      );
+    }
+  }
 
   function makeThumb(title) {
     const thumb = document.createElement("div");
@@ -169,7 +250,10 @@
     const email=$("#platform-email").value.trim();
     $("#platform-auth-submit").disabled=true;
     $("#platform-auth-status").textContent=tr("Giriş bağlantısı gönderiliyor…","Sending sign-in link…");
-    const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:new URL("/account/",window.location.origin).toString()}});
+    const emailRedirectTo = IS_DESKTOP_APP
+      ? DESKTOP_AUTH_REDIRECT
+      : new URL("/account/", window.location.origin).toString();
+    const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo}});
     $("#platform-auth-submit").disabled=false;
     $("#platform-auth-status").textContent=error?tr("Bağlantı gönderilemedi. Lütfen tekrar dene.","Could not send the link. Please try again."):tr("Giriş bağlantısı gönderildi. E-postanı doğruladıktan sonra platformu yeniden aç.","Sign-in link sent. Reopen the platform after confirming your email.");
   });
@@ -191,4 +275,5 @@
     if(session?.user)window.setTimeout(()=>loadPlatform(session.user),0);
     else{$("#auth-gate").hidden=false;currentUser=null;}
   });
+  initializeDesktopDeepLinks();
 })();
