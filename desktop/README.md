@@ -57,11 +57,17 @@ npm run build
 
 Tauri first generates Windows and PNG app icons from the repository's Ochre Foundry mark, then writes installer outputs under `src-tauri/target/release/bundle/`.
 
+## Automated Windows installer pipeline
+
+A pinned GitHub Actions workflow is configured at `.github/workflows/ochre-platform-windows.yml`. It builds on Windows and attaches MSI/NSIS installers to a **draft prerelease** (`ochre-platform-v0.1.0`); it does not publish a public release. It runs on relevant pushes to `ochre-platform-desktop` and supports manual `workflow_dispatch` from GitHub Actions.
+
+The GitHub connector available in this session can inspect runs and retry failed jobs, but does not expose the workflow-dispatch operation. The workflow file was committed; an Actions run has not yet been confirmed. Do not treat the installer as built until the run completes successfully and the draft release contains both installers.
+
 ## Not production-ready yet
 
 The following work is intentionally not represented as complete:
 
-1. **Supabase allowlist:** the exact custom redirect URL above still needs to be added in the project's Auth URL Configuration. The available project connector does not expose this Auth settings operation, so no dashboard setting was changed.
+1. **Supabase allowlist:** the project owner has now added the exact custom redirect URL above. The actual desktop sign-in callback still requires runtime verification.
 2. **Authentication verification:** no real email was sent and no Windows deep-link round trip was executed; PKCE source integration is not runtime-tested.
 3. **Hosted portal:** the `ochre-foundry` Pages project and its production URL must be configured before public distribution.
 4. **Game distribution:** verified purchases, downloadable game builds, installation, updates, and launch management are not enabled yet.
