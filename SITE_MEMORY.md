@@ -213,3 +213,9 @@ Updated: 2026-12-26
 - The workflow started automatically from the workflow-file push. GitHub Actions run `51859781774` (`https://github.com/soireeio/Veyrath-Web/actions/runs/51859781774`) is currently in progress. Checkout and Node setup succeeded; Rust stable installation is in progress. **No installer has been built yet and no draft release has been confirmed.**
 - Workflow commit: `8b0a0c6c77cf2ae70fcaba265ff611e2efece029`. README/workflow documentation commit: `f9e005a781127d0c05cf817d1e7754fa497351fd`.
 - Next action: monitor run `51859781774`, inspect build logs, and confirm both MSI and NSIS assets on the draft prerelease before claiming completion.
+
+## 2026-12-26 — Windows installer compile failure correction
+- First Windows build run `51859781774` reached Rust compilation and failed because `tauri::generate_context!()` expands code that requires the `serde_json` crate, which was not declared in `desktop/src-tauri/Cargo.toml`.
+- Added `serde_json = "1"` to the Tauri desktop dependencies. Renamed the Tauri setup closure parameter from `app` to `_app` while preserving the Windows debug deep-link registration, removing the release-build unused-variable warning without changing behavior.
+- Fix commits: `7a55d9cdc4198b3a4ca0918bbc4cde3c4106f39c` (Cargo dependency) and `a12f9bdf11f79889e6ad42a495bd6ef67aacf4a8` (warning cleanup).
+- Both changes match the Windows workflow's `desktop/**` push filter and therefore trigger follow-up Windows build runs. Compilation after the fix is **not yet verified**; do not claim the MSI/NSIS installers exist until a follow-up run completes successfully and the draft release contains both assets.
