@@ -3,35 +3,37 @@ Updated: 2026-12-25
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
-- Intended central portal: https://ochrefoundry.pages.dev/ (new Cloudflare Pages project not yet provisioned or verified).
+- Intended central portal: https://ochrefoundry.pages.dev/ (Cloudflare Pages project provisioning and live verification remain pending).
 - Existing live KOKVARA OATH site https://kokvara-oath.pages.dev/ must remain intact until migration is verified.
 - Source repository is historically named `soireeio/Veyrath-Web`; repository name is legacy metadata only.
-- Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the new Pages project is configured and approved.
+- Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the separate Pages project is configured and approved.
 
-## Product architecture
-- Central studio homepage with studio, games, player services, account, news, downloads, founder and support sections.
+## Product architecture and truth
+- Central studio homepage focuses on the studio, its worlds, the Kokvara Oath showcase, development journal/social channels, founder and contact.
+- Homepage no longer displays Ochre Player Services / Ochre ID, account registration, or an official downloads center.
+- Kokvara Oath is clearly marked **In Development**; visitors are directed to the game page and development/social channels.
 - Existing KOKVARA OATH page/assets are preserved at `/games/kokvara-oath/`.
-- Ochre ID: planned shared identity/account system; not live.
-- Ochre Play planned features: profile, achievements, play time, stats, friends, leaderboards, level unlocks, points and badges; not live.
-- Ochre Cloud planned features: separate per-game cloud saves and cross-device sync; not live.
 - Never claim unimplemented authentication, friends, rankings, achievements, saves or account features are operational.
-
-## Founder / SEO
-- Public founder: **Ufuk Yusuf Bükük**, title **Founder & Game Director**.
-- Founder section uses Person and Organization JSON-LD and canonical URLs.
-- Official profiles: Instagram https://www.instagram.com/ochrefoundry/ ; YouTube https://www.youtube.com/@ochrefoundryy ; X https://x.com/OchreFoundryDev ; Threads https://www.threads.com/@ochrefoundry ; TikTok https://www.tiktok.com/@soire_e0.
-- Structured data improves identity consistency but does not guarantee Google ranking or a knowledge panel.
+- Do not invent contact email addresses, release dates, downloads, partnerships or operational services. The contact CTA points to the verified Ochre Foundry Instagram account.
 
 ## Design / technical
-- Professional cinematic studio style: charcoal/near-black, restrained copper/amber, ivory typography.
-- Turkish/English toggle, responsive mobile navigation, keyboard focus, 44px minimum controls, reduced-motion support.
-- Static HTML/CSS/JS, Cloudflare Pages compatible, no paid APIs or tracking scripts.
-- No invented games, dates, releases, partnerships or downloads. No fake account forms or claims of operational services.
+- Premium cinematic studio identity: deep charcoal/black, restrained copper/amber (#B86B35 / #D98A4E), parchment-toned typography, subtle grain, radial light, hover depth and scroll reveal.
+- Homepage is bilingual. Every visible content string with TR/EN variants switches through the EN/TR control.
+- At viewport widths <=767px, navigation collapses to studio mark, language control and a fullscreen dark hamburger menu.
+- Kokvara Oath is the central full-width cinematic showcase, with existing image assets in 16:9 gallery frames. Gallery assets are existing repository files, not vector placeholders.
+- Static HTML/CSS/JS, Cloudflare Pages compatible, no paid APIs or tracking scripts. Reduced-motion and keyboard focus states are supported.
+- Homepage JSON-LD graph declares Organization, Person (Ufuk Yusuf Bükük) and VideoGame (Kokvara Oath); metadata includes canonical, Open Graph, Twitter card, description, author and robots.
+- Structured data improves identity consistency but does not guarantee Google ranking or a knowledge panel.
+
+## Founder / official profiles
+- Public founder: **Ufuk Yusuf Bükük**, title **Founder & Game Director**.
+- Official profiles: Instagram https://www.instagram.com/ochrefoundry/ ; YouTube https://www.youtube.com/@ochrefoundryy ; X https://x.com/OchreFoundryDev ; Threads https://www.threads.com/@ochrefoundry ; TikTok https://www.tiktok.com/@soire_e0.
 
 ## Hosting safeguards
 - Cloudflare Pages project target name is `ochre-foundry` (`wrangler.toml`); Pages output directory remains `./site`.
 - Existing production deployment is the KOKVARA OATH site. Do not push this portal to production main before a separate `ochre-foundry` Pages project exists.
 - This branch is a prepared migration candidate; production deploy and live visual QA are not verified.
+- Do not start Actions workflows or deployment without explicit user instruction.
 
 ## Change log
-- 2026-12-25: Built the bilingual Ochre Foundry central portal, founder identity/schema, player-service vision, and dedicated KOKVARA OATH route preserving the existing page. Added SEO canonical metadata, sitemap and robots. No Actions workflow or production deployment started. New Pages project and live visual QA remain pending.
+- 2026-12-25: Rebuilt `site/index.html` as a premium bilingual studio portal. Removed player services/account/download center; replaced defensive copy with concise development messaging; localized eyebrow labels; added mobile fullscreen navigation, copper/amber lighting, grain, reveal motion, cinematic full-width Kokvara Oath showcase, existing 16:9 image gallery, and Organization/Person/VideoGame JSON-LD. Contact CTA uses verified Instagram profile. No Actions workflow or production deployment started. Live visual QA remains pending.
