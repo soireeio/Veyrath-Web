@@ -71,8 +71,8 @@ jobs:
             if ($iconPath) { $exeCandidates += $iconPath }
           }
           $exeCandidates += Join-Path $env:ProgramFiles "Ochre Platform\ochre-platform.exe"
-          if (\${env:ProgramFiles(x86)}) {
-            $exeCandidates += Join-Path \${env:ProgramFiles(x86)} "Ochre Platform\ochre-platform.exe"
+          if (${env:ProgramFiles(x86)}) {
+            $exeCandidates += Join-Path ${env:ProgramFiles(x86)} "Ochre Platform\ochre-platform.exe"
           }
           $exePath = $exeCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
           if (!$exePath) { throw "MSI installed, but its registered executable path could not be resolved. Diagnostic log: $msiLog" }
