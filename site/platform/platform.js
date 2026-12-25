@@ -108,13 +108,14 @@
       return;
     }
     try {
+      // Subscribe first so a link arriving during startup cannot be missed.
+      await deepLink.onOpenUrl(async (urls) => {
+        for (const url of urls) await completeDesktopAuthUrl(url);
+      });
       const initialUrls = await deepLink.getCurrent();
       if (initialUrls) {
         for (const url of initialUrls) await completeDesktopAuthUrl(url);
       }
-      await deepLink.onOpenUrl(async (urls) => {
-        for (const url of urls) await completeDesktopAuthUrl(url);
-      });
     } catch (_) {
       $("#platform-auth-status").textContent = tr(
         "Masaüstü giriş bağlantısı kaydedilemedi.",
