@@ -248,3 +248,8 @@ body{background:#090a09;color:#eeeae2}
  .achievement-status{font-size:.44rem}
  .activity-row{gap:4px 8px}
 }
+
+/* Four compact account-wide player metrics */
+.player-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.player-stats small{font-size:.55rem;letter-spacing:.06em;color:#c58a55}
+@media(max-width:560px){.player-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.player-stats>div:nth-child(3){border-left:0;padding-left:0}.player-stats>div:nth-child(4){border-left:1px solid #e9dfcf28;padding-left:10px}}
