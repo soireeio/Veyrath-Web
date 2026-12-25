@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://kokvara-oath.pages.dev/sitemap.xml
+Sitemap: https://ochrefoundry.pages.dev/sitemap.xml
