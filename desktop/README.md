@@ -23,7 +23,7 @@ Before desktop email sign-in can complete, add this exact entry under **Supabase
 com.ochrefoundry.platform://auth/callback
 ```
 
-Do not replace the existing website redirect entries. Keep the current web redirect URLs so the PWA and account portal continue to work.
+Do not replace the existing website redirect entries. Keep the current web redirect URLs so the PWA and account portal continue to work. If the Supabase email template was customized to hard-code `{{ .SiteURL }}`, update its post-confirmation destination to use `{{ .RedirectTo }}`; the default confirmation URL template can remain unchanged.
 
 This repository integration sends the desktop redirect URL and exchanges the returned, one-time PKCE authorization code inside the app. The code is not stored or logged by the app.
 
