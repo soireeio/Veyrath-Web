@@ -102,3 +102,5 @@ Updated: 2026-12-25
 - Founder profile rebuilt as a responsive studio-branded page with animated emblem/orbits, color-coded value cards, social links, and existing Person/Organization structured data.
 - Kokvara Oath page receives the shared interaction layer while retaining its separate steppe/bronze art direction and existing game-specific CSS.
 - No production deployment, Actions run, or live screenshot verification was started. Changes remain isolated to ochre-foundry-portal.
+
+- Follow-up interaction pass: founder profile now has a working TR/EN toggle; ecosystem rail routes signed-out visitors to the Ochre ID sign-in panel and signed-in visitors to their selected Passport/Play/Cloud/License section.
