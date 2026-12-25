@@ -203,3 +203,13 @@ Updated: 2026-12-26
 - **Not runtime-verified:** no Supabase email was sent; no real PKCE callback was completed; no Windows deep-link invocation or single-instance round trip was executed; no Rust/Tauri compile was run.
 - **Installer remains pending:** no Windows runner was used and no MSI/NSIS installer was produced. No GitHub Actions workflow was started or run, no Pages deployment was made, and no release was created. Respect the user's explicit pipeline trigger phrase `PİPELİNE BAŞLAT` before starting a build workflow.
 - Relevant desktop/auth source commits: `2a6e8c2c`, `0481c1ba`, `c8261553`, `43528aa6`, `69eea341`, `f936f37d`, `d32a6330`, `c8fc97af`, `476c2ee7`, `3292fe55`, `a6d975de`.
+
+
+## 2026-12-26 — Windows installer pipeline configured
+- User confirmed the Supabase redirect allowlist entry `com.ochrefoundry.platform://auth/callback` has been added to Authentication URL Configuration.
+- Added `.github/workflows/ochre-platform-windows.yml` on `ochre-platform-desktop`. The workflow builds on `windows-latest`, installs Node/Rust, generates the Ochre app icons, and invokes Tauri to build MSI and NSIS installers.
+- External GitHub Actions are pinned to full commit SHAs: checkout v4.2.2, setup-node v4.4.0, dtolnay/rust-toolchain stable snapshot, and tauri-action v0.6.1.
+- The workflow is configured for relevant pushes to the desktop branch and manual `workflow_dispatch`. Successful builds attach installers to a **draft prerelease** `ochre-platform-v0.1.0`; no workflow artifacts are used.
+- The GitHub connector available in this session exposes workflow inspection and rerun operations but no workflow-dispatch operation. The workflow file commit did not produce a visible Actions run when checked (`fetch_commit_workflow_runs` returned an empty list). Therefore **the pipeline has been configured but has NOT been confirmed started; no installer has been built and no draft release exists yet**.
+- Workflow commit: `8b0a0c6c77cf2ae70fcaba265ff611e2efece029`. README/workflow documentation commit: `f9e005a781127d0c05cf817d1e7754fa497351fd`.
+- Next action: start the configured workflow from GitHub Actions → Ochre Platform — Windows Installer → Run workflow, or use an available workflow-dispatch API integration. After it runs, inspect build logs and confirm both MSI and NSIS assets on the draft prerelease before claiming completion.
