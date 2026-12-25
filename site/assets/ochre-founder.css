@@ -45,3 +45,8 @@ body{margin:0;min-width:320px;color:#eee8df;background:radial-gradient(ellipse a
 @media(max-width:850px){.founder-hero{grid-template-columns:1fr;gap:10px;padding-top:75px}.founder-orbit{grid-row:1;width:min(60vw,300px);margin-bottom:10px}.founder-values{grid-template-columns:1fr;padding-bottom:70px}.founder-values article{min-height:0}.founder-social{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.founder-header,.founder-footer,.founder-main{width:calc(100% - 32px)}.founder-header{height:70px}.founder-brand{font-size:.66rem}.founder-brand img{width:32px;height:32px}.founder-hero{min-height:0;padding:50px 0 55px}.founder-orbit{width:min(72vw,250px)}.founder-copy h1{font-size:clamp(3.25rem,14vw,5rem)}.founder-description{font-size:1rem}.founder-actions{flex-direction:column}.founder-button{justify-content:space-between}.founder-footer{flex-wrap:wrap;padding:18px 0}.founder-footer span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){.founder-topline,.founder-orbit{animation:none}.founder-values article,.founder-social{opacity:1;transform:none}}
+
+.founder-head-actions{display:flex;align-items:center;gap:18px}
+.founder-language{min-width:44px;min-height:44px;border:1px solid #62c7b766;background:#0f1a1b;color:#b8e5dc;font-size:.66rem;letter-spacing:.13em;cursor:pointer}
+.founder-language:hover{border-color:#62c7b7;background:#62c7b71a}
+@media(max-width:560px){.founder-head-actions{gap:10px}.founder-language{min-width:40px;min-height:40px}}
