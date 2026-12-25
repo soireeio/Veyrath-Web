@@ -6,7 +6,8 @@
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
-    "build": "tauri build"
+    "build": "tauri icon ../site/assets/ochre-mark.svg && tauri build",
+    "icons": "tauri icon ../site/assets/ochre-mark.svg"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"
