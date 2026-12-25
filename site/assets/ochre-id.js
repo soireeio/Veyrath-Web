@@ -225,7 +225,7 @@
     const password = $("#game-password").value;
     const confirmation = $("#game-password-confirm").value;
     if (password.length < 12 || password.length > 72) {
-      setStatus("#password-status", "Oyun parolası 12–72 karakter olmalı.", "Game password must be 12–72 characters.");
+      setStatus("#password-status", "Ochre ID parolası 12–72 karakter olmalı.", "Ochre ID password must be 12–72 characters.");
       return;
     }
     if (password !== confirmation) {
@@ -239,11 +239,11 @@
     }
     const { error } = await client.auth.updateUser({ password });
     if (error) {
-      setStatus("#password-status", "Oyun parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The game password could not be set. Please try again later.");
+      setStatus("#password-status", "Ochre ID parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The Ochre ID password could not be set. Please try again later.");
       return;
     }
     $("#game-password-form").reset();
-    setStatus("#password-status", "Oyun parolan ayarlandı. Kokvara Oath'ta aynı e-posta ve bu parolayla giriş yapabilirsin.", "Your game password is set. Sign in to Kokvara Oath with the same email and this password.");
+    setStatus("#password-status", "Ochre ID parolan ayarlandı. Kokvara Oath bu ortak giriş sistemine bağlanan ilk oyun olacak.", "Your Ochre ID password is set. Kokvara Oath will be the first game connected to this shared sign-in system.");
   });
 
   $("#sign-out").addEventListener("click", async () => {
