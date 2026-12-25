@@ -1,11 +1,6 @@
 name: Ochre Platform — Windows Runtime Smoke Test (MSI + NSIS)
 
 on:
-  push:
-    branches:
-      - ochre-platform-desktop
-    paths:
-      - ".github/workflows/ochre-platform-runtime-smoke.yml"
   workflow_dispatch:
 
 permissions:
