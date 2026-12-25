@@ -103,7 +103,9 @@
     <p data-tr="Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez." data-en="One Ochre ID lets you use the same player identity across different games. Each game's save data is isolated; one game cannot access another game's data.">Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez.</p>
   </aside>
 </main>
-
+<script>
+(()=>{const passport=document.querySelector('#passport-panel');document.querySelectorAll('.ecosystem-chip').forEach(link=>link.addEventListener('click',event=>{if(passport.hidden){event.preventDefault();document.querySelector('#auth-panel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.querySelector('#email')?.focus({preventScroll:true});}}));})();
+</script>
 <footer class="account-footer"><a href="/">OCHRE FOUNDRY</a><span>© <span id="year"></span> · PLAYER SERVICES</span><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></footer>
 </body>
 </html>
