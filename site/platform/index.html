@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0d">
+<meta name="description" content="Ochre Foundry Platform — oyun kütüphanen, mağazan ve Ochre ID hesabın tek yerde.">
+<meta name="robots" content="noindex,nofollow">
+<title>Ochre Foundry Platform</title>
+<link rel="icon" href="/assets/ochre-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/platform/manifest.webmanifest">
+<link rel="stylesheet" href="/platform/platform.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" defer></script>
+<script src="/platform/platform.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="Ochre Foundry ana sayfa">
+      <img src="/assets/ochre-mark.svg" alt="" width="40" height="40">
+      <span><strong>OCHRE FOUNDRY</strong><small>PLATFORM</small></span>
+    </a>
+    <div class="sidebar-label" data-tr="OYUNCU MERKEZİ" data-en="PLAYER HUB">OYUNCU MERKEZİ</div>
+    <nav class="side-nav" aria-label="Platform">
+      <a class="active" href="#home" data-view="home"><span>⌂</span><b data-tr="Ana sayfa" data-en="Home">Ana sayfa</b></a>
+      <a href="#store" data-view="store"><span>▤</span><b data-tr="Mağaza" data-en="Store">Mağaza</b></a>
+      <a href="#library" data-view="library"><span>▣</span><b data-tr="Kütüphane" data-en="Library">Kütüphane</b></a>
+      <a href="/account/#friends-section"><span>♧</span><b data-tr="Arkadaşlar" data-en="Friends">Arkadaşlar</b></a>
+      <a href="/account/"><span>◉</span><b data-tr="Ochre ID" data-en="Ochre ID">Ochre ID</b></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="install-button" id="install-app" type="button" hidden><span>↓</span><span data-tr="Uygulamayı yükle" data-en="Install app">Uygulamayı yükle</span></button>
+      <div class="platform-note"><span class="status-dot"></span><span data-tr="Hesap ve mağaza bağlantısı" data-en="Account and store connection">Hesap ve mağaza bağlantısı</span></div>
+      <a class="back-link" href="/">← <span data-tr="Stüdyo sitesi" data-en="Studio website">Stüdyo sitesi</span></a>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <div class="crumb"><span>OCHRE</span><i>/</i><strong id="current-section">ANA SAYFA</strong></div>
+      <div class="top-actions">
+        <button class="language" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+        <a class="profile-link" href="/account/"><span class="profile-dot" id="profile-initial">O</span><span id="profile-name">Ochre ID</span></a>
+      </div>
+    </header>
+
+    <section class="view active" id="view-home" data-view-panel="home">
+      <div class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow" data-tr="OCHRE FOUNDRY / OYUNCU PLATFORMU" data-en="OCHRE FOUNDRY / PLAYER PLATFORM">OCHRE FOUNDRY / OYUNCU PLATFORMU</p>
+          <h1 data-tr="Oyun dünyaların<br><em>tek merkezde.</em>" data-en="Your game worlds,<br><em>one home.</em>">Oyun dünyaların<br><em>tek merkezde.</em></h1>
+          <p data-tr="Ochre ID hesabın, oyun kütüphanen ve stüdyo dünyaları. Tek bir oyuncu merkezi; PC ve Android ekranlarına uyumlu." data-en="Your Ochre ID, game library and studio worlds. One player hub, designed for PC and Android.">Ochre ID hesabın, oyun kütüphanen ve stüdyo dünyaları. Tek bir oyuncu merkezi; PC ve Android ekranlarına uyumlu.</p>
+          <div class="welcome-actions"><a class="button primary" href="#library" data-view="library" data-tr="Kütüphanemi aç" data-en="Open my library">Kütüphanemi aç</a><a class="text-link" href="#store" data-view="store" data-tr="Mağazayı keşfet ↗" data-en="Explore the store ↗">Mağazayı keşfet ↗</a></div>
+        </div>
+        <div class="welcome-mark" aria-hidden="true"><img src="/assets/ochre-mark.svg" alt=""></div>
+      </div>
+
+      <div class="section-head"><div><span class="eyebrow" data-tr="OYUNCU PROFİLİ" data-en="PLAYER PROFILE">OYUNCU PROFİLİ</span><h2 data-tr="Pasaportun." data-en="Your passport.">Pasaportun.</h2></div><a href="/account/" class="text-link" data-tr="Profili yönet ↗" data-en="Manage profile ↗">Profili yönet ↗</a></div>
+      <div class="profile-strip">
+        <div class="large-avatar" id="home-avatar">O</div>
+        <div class="profile-main"><strong id="home-player-name">Ochre ID</strong><span id="home-player-id">OCH-──────────</span></div>
+        <div class="profile-metric"><strong id="home-level">Lv. 1</strong><span data-tr="SEVİYE" data-en="LEVEL">SEVİYE</span></div>
+        <div class="profile-metric"><strong id="home-xp">0</strong><span>XP</span></div>
+      </div>
+
+      <div class="section-head"><div><span class="eyebrow" data-tr="OYUNLAR" data-en="GAMES">OYUNLAR</span><h2 data-tr="Kaldığın dünyalar." data-en="Worlds to return to.">Kaldığın dünyalar.</h2></div><a href="#library" class="text-link" data-view="library" data-tr="Tüm kütüphane ↗" data-en="Full library ↗">Tüm kütüphane ↗</a></div>
+      <div class="featured-grid" id="home-games"><p class="loading">Oyun kataloğu yükleniyor…</p></div>
+      <p class="connection-status" id="connection-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="view" id="view-store" data-view-panel="store">
+      <div class="page-heading"><span class="eyebrow" data-tr="OCHRE STORE" data-en="OCHRE STORE">OCHRE STORE</span><h1 data-tr="Yeni dünyalara<br><em>adım at.</em>" data-en="Step into<br><em>new worlds.</em>">Yeni dünyalara<br><em>adım at.</em></h1><p data-tr="Ochre Foundry oyunlarını keşfet. Satın alma ve platform lisansı doğrulaması etkinleştirildiğinde işlemlerin burada görünecek." data-en="Discover Ochre Foundry games. Purchases will appear here when checkout and platform-license verification are enabled.">Ochre Foundry oyunlarını keşfet. Satın alma ve platform lisansı doğrulaması etkinleştirildiğinde işlemlerin burada görünecek.</p></div>
+      <div class="catalog-list" id="store-games"><p class="loading">Mağaza yükleniyor…</p></div>
+      <div class="policy-note"><span>01 / PLATFORM LİSANSI</span><p data-tr="Bir oyunu satın aldığında lisans, satın aldığın platformda geçerli olur. Steam ve Google Play satın alımları varsayılan olarak birbirine aktarılmaz. Ochre ID ücretsizdir." data-en="A game purchase grants access on the platform where it was bought. Steam and Google Play purchases do not automatically transfer between platforms. Ochre ID is free.">Bir oyunu satın aldığında lisans, satın aldığın platformda geçerli olur. Steam ve Google Play satın alımları varsayılan olarak birbirine aktarılmaz. Ochre ID ücretsizdir.</p></div>
+    </section>
+
+    <section class="view" id="view-library" data-view-panel="library">
+      <div class="page-heading compact"><span class="eyebrow" data-tr="OCHRE PLAY" data-en="OCHRE PLAY">OCHRE PLAY</span><h1 data-tr="Oyun <em>kütüphanen.</em>" data-en="Your game <em>library.</em>">Oyun <em>kütüphanen.</em></h1><p data-tr="Platform lisansına bağlı oyunların ve erişim durumun." data-en="Your games and access, organised by platform license.">Platform lisansına bağlı oyunların ve erişim durumun.</p></div>
+      <div class="library-tabs"><span data-tr="TÜM OYUNLAR" data-en="ALL GAMES">TÜM OYUNLAR</span><span id="library-count">0 OYUN</span></div>
+      <div class="library-list" id="library-games"><p class="loading">Kütüphane yükleniyor…</p></div>
+      <div class="empty-library" id="empty-library" hidden><span>▣</span><h2 data-tr="Kütüphanen henüz boş." data-en="Your library is empty.">Kütüphanen henüz boş.</h2><p data-tr="Satın aldığın ve platformu doğrulanmış oyunlar burada listelenir." data-en="Games with verified platform purchases will appear here.">Satın aldığın ve platformu doğrulanmış oyunlar burada listelenir.</p><a class="button" href="#store" data-view="store" data-tr="Mağazaya git" data-en="Visit store">Mağazaya git</a></div>
+    </section>
+
+    <footer class="app-footer"><span>© <span id="year"></span> OCHRE FOUNDRY</span><span data-tr="OYUNCU PLATFORMU · ÖN İZLEME" data-en="PLAYER PLATFORM · PREVIEW">OYUNCU PLATFORMU · ÖN İZLEME</span><a href="/account/">OCHRE ID ↗</a></footer>
+  </main>
+</div>
+
+<div class="auth-gate" id="auth-gate" hidden>
+  <div class="auth-panel"><img src="/assets/ochre-mark.svg" alt="" width="54" height="54"><span class="eyebrow">OCHRE ID</span><h1 data-tr="Oyuncu merkezine<br><em>bağlan.</em>" data-en="Connect to your<br><em>player hub.</em>">Oyuncu merkezine<br><em>bağlan.</em></h1><p data-tr="Kütüphaneni, profilini ve platform lisanslarını görmek için ücretsiz Ochre ID hesabınla giriş yap." data-en="Sign in with your free Ochre ID to view your library, profile and platform licenses.">Kütüphaneni, profilini ve platform lisanslarını görmek için ücretsiz Ochre ID hesabınla giriş yap.</p><form id="platform-auth-form"><label for="platform-email" data-tr="E-posta adresi" data-en="Email address">E-posta adresi</label><input id="platform-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"><button class="button primary" id="platform-auth-submit" type="submit" data-tr="Giriş bağlantısı gönder" data-en="Send sign-in link">Giriş bağlantısı gönder</button></form><p class="auth-status" id="platform-auth-status" role="status" aria-live="polite"></p><a class="text-link" href="/account/" data-tr="Ochre ID hesabını yönet ↗" data-en="Manage Ochre ID ↗">Ochre ID hesabını yönet ↗</a></div>
+</div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/platform/sw.js").catch(()=>{}));}</script>
+</body>
+</html>
