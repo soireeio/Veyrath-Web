@@ -45,20 +45,118 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $msi = Join-Path $env:GITHUB_WORKSPACE "desktop\src-tauri\target\release\bundle\msi\Ochre Platform_0.1.0_x64_en-US.msi"
-          $install = Start-Process msiexec.exe -ArgumentList @("/i", $msi, "/qn", "/norestart") -Wait -PassThru
-          if ($install.ExitCode -notin @(0, 3010)) { throw "MSI installation failed with exit code $($install.ExitCode)." }
+          $msiLog = Join-Path $env:RUNNER_TEMP "ochre-platform-msi-install.log"
+          $install = Start-Process msiexec.exe -ArgumentList @("/i", $msi, "/qn", "/norestart", "/L*v", $msiLog) -PassThru
+          if (!(Wait-Process -Id $install.Id -Timeout 180 -ErrorAction SilentlyContinue)) {
+            Stop-Process -Id $install.Id -Force -ErrorAction SilentlyContinue
+            throw "MSI installation exceeded the 180-second limit. Diagnostic log: $msiLog"
+          }
+          $install.Refresh()
+          if ($install.ExitCode -notin @(0, 3010)) { throw "MSI installation failed with exit code $($install.ExitCode). Diagnostic log: $msiLog" }
 
-          $roots = @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)})
-          $exe = $null
-          foreach ($root in $roots) {
-            if ($root -and (Test-Path $root)) {
-              $exe = Get-ChildItem -LiteralPath $root -Filter "ochre-platform.exe" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-              if ($exe) { break }
+          # Resolve the installed executable from Windows Installer's uninstall
+          # metadata. Never recursively scan Program Files or the user profile.
+          $uninstallRoots = @(
+            "Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+            "Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+            "Registry::HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+          )
+          $installed = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue |
+            Get-ItemProperty -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -like "*Ochre Platform*" } |
+            Select-Object -First 1
+
+          $exeCandidates = @()
+          if ($installed.InstallLocation) {
+            $exeCandidates += Join-Path $installed.InstallLocation "ochre-platform.exe"
+          }
+          if ($installed.DisplayIcon) {
+            $iconPath = ([string]$installed.DisplayIcon -replace ',\\s*\\d+\\s*
+          $deadline = (Get-Date).AddSeconds(60)
+          do {
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited) { throw "Ochre Platform exited during MSI launch." }
+          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
+          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after MSI installation." }
+          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected MSI window title: $($app.MainWindowTitle)" }
+          Write-Host "PASS: MSI installed and Ochre Platform opened its main window."
+          Stop-Process -Id $app.Id -Force
+
+          $protocolKeys = @(
+            "Registry::HKEY_CURRENT_USER\Software\Classes\com.ochrefoundry.platform",
+            "Registry::HKEY_LOCAL_MACHINE\Software\Classes\com.ochrefoundry.platform"
+          )
+          if (!( $protocolKeys | Where-Object { Test-Path $_ } )) { throw "The Ochre ID custom URL protocol was not registered by the MSI installer." }
+          Start-Process "com.ochrefoundry.platform://auth/callback?error=access_denied"
+          Start-Sleep -Seconds 8
+          $forwarded = Get-Process -Name "ochre-platform" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$forwarded) { throw "The custom URL protocol did not start or forward to Ochre Platform." }
+          Write-Host "PASS: custom auth callback URL protocol is registered and dispatches to the app."
+          Stop-Process -Name "ochre-platform" -Force -ErrorAction SilentlyContinue
+
+          $uninstallRoots = @(
+            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
+            "Registry::HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+          )
+          $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue | Get-ItemProperty | Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } | Select-Object -First 1
+          if ($uninstall) {
+            $productCode = [regex]::Match($uninstall.UninstallString, "\{[0-9A-Fa-f-]{36}\}").Value
+            if ($productCode) {
+              $remove = Start-Process msiexec.exe -ArgumentList @("/x", $productCode, "/qn", "/norestart") -Wait -PassThru
+              if ($remove.ExitCode -notin @(0, 1605, 3010)) { throw "MSI uninstall failed with exit code $($remove.ExitCode)." }
             }
           }
-          if (!$exe) { throw "MSI installed, but ochre-platform.exe was not found in standard application locations." }
+          Write-Host "MSI uninstall phase completed."
 
-          $app = Start-Process -FilePath $exe.FullName -PassThru
+      - name: Install and launch NSIS build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installer = Join-Path $env:GITHUB_WORKSPACE "desktop\src-tauri\target\release\bundle\nsis\Ochre Platform_0.1.0_x64-setup.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP "ochre-nsis-install"
+          $arguments = "/S /D=$installDir"
+          $setup = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "NSIS installation failed with exit code $($setup.ExitCode)." }
+
+          $exePath = Join-Path $installDir "ochre-platform.exe"
+          if (!(Test-Path -LiteralPath $exePath -PathType Leaf)) { throw "NSIS installed, but ochre-platform.exe was not found at the configured install path." }
+          $app = Start-Process -FilePath $exePath -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          do {
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited) { throw "Ochre Platform exited during NSIS launch." }
+          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
+          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after NSIS installation." }
+          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected NSIS window title: $($app.MainWindowTitle)" }
+          Write-Host "PASS: NSIS installed and Ochre Platform opened its main window."
+          Stop-Process -Id $app.Id -Force
+
+          $uninstaller = Join-Path $installDir "uninstall.exe"
+          if (Test-Path $uninstaller) {
+            $remove = Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait -PassThru
+            if ($remove.ExitCode -ne 0) { throw "NSIS uninstall failed with exit code $($remove.ExitCode)." }
+          }
+          Write-Host "PASS: NSIS uninstall phase completed."
+
+      - name: Report authentication test boundary
+        shell: pwsh
+        run: |
+          Write-Host "LIMITATION: installer, app-window and custom-URI protocol checks do not prove a real Ochre ID login."
+          Write-Host "A real PKCE login requires a controlled test mailbox to receive and open a single-use Supabase magic link."
+, '').Trim('"')
+            if ($iconPath) { $exeCandidates += $iconPath }
+          }
+          $exeCandidates += Join-Path $env:ProgramFiles "Ochre Platform\\ochre-platform.exe"
+          if (${env:ProgramFiles(x86)}) {
+            $exeCandidates += Join-Path ${env:ProgramFiles(x86)} "Ochre Platform\\ochre-platform.exe"
+          }
+          $exePath = $exeCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
+          if (!$exePath) { throw "MSI installed, but its registered executable path could not be resolved. Diagnostic log: $msiLog" }
+
+          $app = Start-Process -FilePath $exePath -PassThru
           $deadline = (Get-Date).AddSeconds(60)
           do {
             Start-Sleep -Seconds 2
