@@ -151,3 +151,6 @@ Updated: 2026-12-25
 - Doğrulama: Supabase migration kayıtları, tablolar, RLS politikaları, achievement seed verileri, session RPC, seviye formülü ve security advisor kontrol edildi. Godot pytest, GDScript parser/runtime, web tarayıcı ekran görüntüsü ve canlı hesap testi çalıştırılmadı. Deployment ve Actions başlatılmadı.
 - İlgili game repo commitleri: 99b9a105, 4b424a77, 293f3c33, 6b5211e0, 66fd6af0, d5738b50, 0afa6a51, 293a754d. İlgili portal migration ve UI değişiklikleri bu dalda; son migration dosyası commit'i c7862e1.
 
+
+- Son güvenlik düzeltmesi: Supabase migration 20261225195500_revoke_rls_auto_enable_rpc_execution ile mevcut event-trigger fonksiyonunun RPC EXECUTE yetkisi kalıcı migration olarak da kaydedildi. Son security advisor kontrolünde yalnızca Supabase Auth leaked-password protection ayarının kapalı olduğu uyarısı kaldı.
+- Son kaynak doğrulaması: hesap HTML'inde 44 benzersiz ID, yinelenen ID yok; JavaScript'in kullandığı tüm ID seçicileri HTML'de mevcut; hesap CSS süslü parantez sayısı dengeli; beş migration dosyası dalda mevcut. Bunlar kaynak kontrolleridir, tarayıcı/gerçek hesap testi değildir.
