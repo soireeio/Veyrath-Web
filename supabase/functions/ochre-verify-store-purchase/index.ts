@@ -187,11 +187,11 @@ async function linkPlatformAccount(admin: ReturnType<typeof createClient>, userI
   if (existing?.user_id && existing.user_id !== userId) throw new Error("platform_account_already_linked");
 
   if (existing) {
-    const { error } = await admin.from("ochre_platform_accounts").update({
+    const { data: linked, error } = await admin.from("ochre_platform_accounts").update({
       user_id: userId,
       last_verified_at: new Date().toISOString(),
-    }).eq("id", existing.id);
-    if (error) throw new Error("platform_account_link_failed");
+    }).eq("id", existing.id).or("user_id.is.null,user_id.eq." + userId).select("id").maybeSingle();
+    if (error || !linked) throw new Error("platform_account_already_linked");
   } else {
     const { error } = await admin.from("ochre_platform_accounts").insert({
       user_id: userId,
