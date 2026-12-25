@@ -29,9 +29,11 @@ jobs:
           $ErrorActionPreference = "Stop"
           $downloadDir = Join-Path $env:RUNNER_TEMP "ochre-release"
           New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
-          gh release download ochre-platform-v0.1.0 --repo soireeio/Veyrath-Web --pattern "Ochre.Platform_0.1.0_x64_en-US.msi" --pattern "Ochre.Platform_0.1.0_x64-setup.exe" --dir $downloadDir
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = "application/octet-stream" }
           $msi = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64_en-US.msi"
           $nsis = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64-setup.exe"
+          Invoke-WebRequest -Uri "https://github.com/soireeio/Veyrath-Web/releases/download/untagged-d25de8015dbf148d0c36/Ochre.Platform_0.1.0_x64_en-US.msi" -Headers $headers -OutFile $msi
+          Invoke-WebRequest -Uri "https://github.com/soireeio/Veyrath-Web/releases/download/untagged-d25de8015dbf148d0c36/Ochre.Platform_0.1.0_x64-setup.exe" -Headers $headers -OutFile $nsis
           if (!(Test-Path $msi) -or !(Test-Path $nsis)) { throw "Both draft-release installers must be present." }
           Write-Host "Both installer assets downloaded from the existing draft release."
 
