@@ -227,3 +227,12 @@ Updated: 2026-12-26
 - The first runtime workflow iterations could not download the draft assets: the public release download path did not resolve and the workflow token was denied access to the release-asset API. The workflow was changed to build the same branch source on `windows-latest` and test those locally generated installers, avoiding release-asset permissions and preserving the draft release.
 - Current runtime test run: `51863608989`, head `ff95f88efc485c6da3ca9a30893d7edc7fc331c2`. At the time of this note, the workflow is still in the MSI/NSIS build step; installation and launch results are not yet known.
 - **Ochre ID authentication is not verified by the protocol smoke test.** A real PKCE sign-in requires a controlled test mailbox to receive and open a single-use Supabase magic link. No real email, session exchange, or authenticated account test is claimed.
+
+
+## 2026-12-26 — Windows runtime smoke test hang mitigation
+- User reported that run `51863608989` had remained on the MSI install/launch step for an extended period. The run had already completed the Windows MSI/NSIS package build successfully; the MSI install step was the active step. Full job logs were unavailable from the GitHub log endpoint at inspection time, so the exact process responsible for the delay is not proven.
+- Removed recursive executable discovery across LocalAppData and Program Files. MSI validation now resolves the installed executable only through Windows Installer uninstall metadata (`InstallLocation` / `DisplayIcon`) and bounded conventional install paths. NSIS validation now checks the exact configured install directory without recursive traversal.
+- Added verbose MSI installation logging under the runner temp directory and a 180-second install-process timeout with an explicit diagnostic-log failure message.
+- Changed the runtime smoke workflow to manual `workflow_dispatch` only. Editing the workflow no longer silently launches another Windows build; the user must explicitly say `PİPELİNE BAŞLAT`.
+- Fix commits: `379f0c04` (bounded MSI/NSIS executable resolution and MSI timeout/logging), `ca1bf931` (manual-only workflow trigger).
+- The already-running run `51863608989` belongs to the previous workflow revision and may continue until its existing job timeout; the available GitHub connector exposes no Actions-run cancellation operation. No replacement pipeline was started. The updated workflow itself has not yet been runtime-tested.
