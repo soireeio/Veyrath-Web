@@ -9,14 +9,29 @@ The web portal remains a separate product surface. This desktop project does not
 - Native Windows window and application identity: Ochre Platform.
 - Existing Ochre Platform interface reused from `site/platform/`.
 - Windows installer targets: MSI and NSIS.
-- Minimal Tauri permissions: core window/runtime defaults only.
+- Custom Windows URL scheme: `com.ochrefoundry.platform://auth/callback`.
+- Supabase magic-link sign-in uses PKCE on desktop; the web/PWA keeps its existing browser flow.
+- Single-instance deep-link forwarding for Windows.
+- Minimal Tauri permissions: core defaults and deep-link access only.
 - No paid SDKs, telemetry, or third-party tracking.
+
+## Required Supabase Auth setting
+
+Before desktop email sign-in can complete, add this exact entry under **Supabase Dashboard → Authentication → URL Configuration → Redirect URLs** for project `uwzkkwzchgqrbhpgaott`:
+
+```text
+com.ochrefoundry.platform://auth/callback
+```
+
+Do not replace the existing website redirect entries. Keep the current web redirect URLs so the PWA and account portal continue to work.
+
+This repository integration sends the desktop redirect URL and exchanges the returned, one-time PKCE authorization code inside the app. The code is not stored or logged by the app.
 
 ## Build prerequisites
 
 - Windows 10/11.
 - Node.js LTS and npm.
-- Rust stable toolchain.
+- Rust stable toolchain **1.94 or newer** (required by the current Tauri deep-link plugin).
 - Microsoft C++ Build Tools (MSVC).
 - Microsoft Edge WebView2 Runtime.
 
@@ -28,6 +43,8 @@ From this directory:
 npm install
 npm run dev
 ```
+
+On Windows development builds, the configured custom URL scheme is registered at startup for local testing.
 
 ## Windows installer
 
@@ -44,10 +61,11 @@ Tauri first generates Windows and PNG app icons from the repository's Ochre Foun
 
 The following work is intentionally not represented as complete:
 
-1. **Authentication callback:** the current web client redirects magic-link sign-in to the current origin. A native deep-link callback and the matching Supabase redirect allowlist entry must be implemented before desktop sign-in can be considered verified.
-2. **Hosted portal:** the `ochre-foundry-portal` Pages project and its production URL must be configured before public distribution.
-3. **Game distribution:** verified purchases, downloadable game builds, installation, updates, and launch management are not enabled yet.
-4. **Desktop updater:** signed update manifests and release signing are not configured.
-5. **Android native app:** this is a separate next phase; the existing PWA remains the current mobile surface.
+1. **Supabase allowlist:** the exact custom redirect URL above still needs to be added in the project's Auth URL Configuration. The available project connector does not expose this Auth settings operation, so no dashboard setting was changed.
+2. **Authentication verification:** no real email was sent and no Windows deep-link round trip was executed; PKCE source integration is not runtime-tested.
+3. **Hosted portal:** the `ochre-foundry` Pages project and its production URL must be configured before public distribution.
+4. **Game distribution:** verified purchases, downloadable game builds, installation, updates, and launch management are not enabled yet.
+5. **Desktop updater:** signed update manifests and release signing are not configured.
+6. **Installer build:** no Windows runner was used and no MSI/NSIS installer was produced.
 
 No GitHub Actions workflow, installer build, deployment, or release was started for this source change.
