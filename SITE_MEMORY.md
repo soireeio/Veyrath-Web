@@ -238,3 +238,5 @@ Updated: 2026-12-26
 - The already-running run `51863608989` belongs to the previous workflow revision and may continue until its existing job timeout; the available GitHub connector exposes no Actions-run cancellation operation. No replacement pipeline was started. The updated workflow itself has not yet been runtime-tested.
 
 - Follow-up source review caught and corrected a PowerShell escaping issue in the first workflow edit; the Program Files (x86) environment-variable expression now uses valid PowerShell syntax. The MSI timeout check also verifies whether the process is still present after the bounded wait. Follow-up commit: `10d51bee`.
+
+- Final source audit identified residual duplicated lines from an intermediate edit. The runtime workflow was therefore reconstructed as one complete, ordered YAML file. It now has one MSI test step, one NSIS test step, no recursive executable scans, bounded MSI install wait with verbose logging, and manual-only dispatch. This corrected full-file version supersedes the intermediate workflow edits. Commit: `5d0d6265`.
