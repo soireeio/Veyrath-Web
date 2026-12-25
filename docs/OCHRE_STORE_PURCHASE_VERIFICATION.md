@@ -22,6 +22,7 @@ Deploy only after all secrets and store product settings below are configured. K
 | --- | --- |
 | `STEAM_PUBLISHER_KEY` | Steamworks publisher Web API key. Never expose it to a browser or game client. |
 | `STEAM_APP_ID` | The released Kokvara Oath Steam AppID. No AppID is currently recorded in the repository. |
+| `STEAM_TICKET_IDENTITY` | Optional identity string; defaults to `ochre-foundry`. The Steam client must request its Web API ticket with this exact identity. |
 | `GOOGLE_PLAY_PACKAGE_NAME` | Android application package. Current Godot export preset says `com.veyrath.game`; confirm it remains the Play Console package before production. |
 | `GOOGLE_PLAY_PRODUCT_ID` | Exact one-time, non-consumable Play Console product ID for Kokvara Oath. |
 | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Service-account JSON with Android Publisher API access to the Play Console app. |
@@ -33,13 +34,13 @@ Secrets belong in Supabase Edge Function Secrets, not GitHub, HTML, Godot resour
 
 ## Steam flow
 
-1. The Steam client obtains a Web API session ticket for the Kokvara Oath AppID.
+1. The Steam client obtains a Web API session ticket for the Kokvara Oath AppID using identity `ochre-foundry` (or the exact configured `STEAM_TICKET_IDENTITY`).
 2. The signed-in Ochre ID client sends the ticket to this Edge Function with its Supabase access token.
 3. The Edge Function calls Steam `AuthenticateUserTicket` and then `ISteamUser/CheckAppOwnership` using the publisher key.
 4. Only a valid ticket plus permanent ownership of the configured AppID grants a Steam entitlement.
 5. A Steam account already linked to a different Ochre ID cannot be reassigned by this endpoint.
 
-The Godot Steam integration is not yet present. Do not accept a raw SteamID supplied by the client as proof of ownership.
+The Godot Steam integration is not yet present. Do not accept a raw SteamID supplied by the client as proof of ownership. The server calls `AuthenticateUserTicket` with the same identity string and then checks permanent AppID ownership; temporary access, Family Sharing, free weekends, and PC Café access do not satisfy the permanent-license rule.
 
 ## Google Play flow
 
@@ -47,7 +48,7 @@ The Godot Steam integration is not yet present. Do not accept a raw SteamID supp
 2. Before launching the purchase, the app sets `obfuscatedAccountId` to the lowercase SHA-256 hex digest of `ochre:<Supabase auth user UUID>`.
 3. The app sends the purchase token to the Edge Function with its authenticated Ochre ID session.
 4. The function uses the service account to call `purchases.productsv2.getproductpurchasev2`, checks the exact product ID, `PURCHASED` state, and matching obfuscated account ID.
-5. The function stores only a SHA-256 digest of the token, grants the Android entitlement, and acknowledges the non-consumable purchase.
+5. The function reads the purchase state from `purchaseStateContext.purchaseState`, stores only a SHA-256 digest of the token, grants the Android entitlement, and acknowledges the non-consumable purchase.
 
 The Godot Android BillingClient bridge, Play Console product, package verification, and service-account permission are not yet present. The endpoint intentionally rejects purchases without the expected account binding.
 
