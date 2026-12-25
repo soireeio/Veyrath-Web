@@ -38,7 +38,7 @@ npm install
 npm run build
 ```
 
-Tauri writes the Windows installer outputs under `src-tauri/target/release/bundle/`.
+Tauri first generates Windows and PNG app icons from the repository's Ochre Foundry mark, then writes installer outputs under `src-tauri/target/release/bundle/`.
 
 ## Not production-ready yet
 
