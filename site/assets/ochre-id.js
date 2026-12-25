@@ -173,6 +173,10 @@
     const profile = profileResult.data;
     $("#player-id").textContent = profile.player_id;
     $("#display-name").value = profile.display_name || "";
+    const passportName = profile.display_name || copy("Oyuncu", "Player");
+    $("#passport-player-name").textContent = passportName;
+    const initials = passportName.trim().split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
+    $("#passport-player-avatar").textContent = initials || "O";
 
     const [gamesResult, savesResult, entitlementsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
@@ -256,6 +260,10 @@
       setStatus("#profile-status", "Profil güncellenemedi. Lütfen tekrar dene.", "Profile could not be updated. Please try again.");
       return;
     }
+    const passportName = displayName || copy("Oyuncu", "Player");
+    $("#passport-player-name").textContent = passportName;
+    const initials = passportName.trim().split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
+    $("#passport-player-avatar").textContent = initials || "O";
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
   });
 
