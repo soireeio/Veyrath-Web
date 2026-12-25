@@ -242,7 +242,7 @@
     });
   }
 
-  function renderActivity(sessions, games) {
+  function renderActivity(sessions, games, stats = null) {
     const list = $("#activity-list");
     list.replaceChildren();
     $("#stat-games").textContent = String(stats?.games_played || 0);
