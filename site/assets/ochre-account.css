@@ -63,3 +63,60 @@ body{background:radial-gradient(ellipse at 8% 10%,#c8794328,transparent 28%),rad
 .account-footer{border-color:#c8794350}
 @media(max-width:850px){.ecosystem-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ecosystem-rail{grid-template-columns:1fr 1fr;gap:7px}.ecosystem-chip{min-height:86px;padding:11px 10px 11px 13px}.ecosystem-chip strong{font-size:.92rem}.ecosystem-chip small{font-size:.55rem}.ecosystem-chip:last-child{grid-column:1/-1}}
+/* Ochre ID — clean account workspace, no tile dashboard */
+body{background:#090a09;color:#eeeae2}
+.account-header{border-color:#e9dfcf28}
+.account-header .brand img{width:42px;height:42px;object-fit:contain}
+.account-header nav a{color:#c3beb4}
+.account-header nav a:hover{color:#d0a06e}
+.account-layout{width:min(1120px,calc(100% - 56px));grid-template-columns:minmax(0,1fr) minmax(360px,.78fr);gap:44px 76px;padding:96px 0 76px}
+.account-intro h1{color:#eeeae2;font-size:clamp(3.5rem,7vw,6.7rem)}
+.account-intro h1 em{color:#d0a06e;background:none;-webkit-text-fill-color:initial}
+.account-intro>p:not(.eyebrow){color:#aaa69d}
+.account-intro .eyebrow,.card-kicker,.section-heading>span{color:#c58a55}
+.service-line{color:#b7a18a}
+.ecosystem-rail{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:34px;padding-top:19px;border-top:1px solid #e9dfcf28}
+.ecosystem-chip{min-height:0;display:inline-flex;flex-direction:row;align-items:center;gap:7px;padding:7px 13px 7px 0;margin-right:13px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.ecosystem-chip:before,.ecosystem-chip:after{display:none}
+.ecosystem-chip:hover{transform:none;border:0;box-shadow:none}
+.ecosystem-chip span{font-size:.55rem;color:#8d877d}
+.ecosystem-chip strong{font: .75rem system-ui,sans-serif;color:#e5dfd5;letter-spacing:.02em}
+.ecosystem-chip small{display:none}
+.ecosystem-chip.identity,.ecosystem-chip.passport,.ecosystem-chip.play,.ecosystem-chip.cloud,.ecosystem-chip.store{--chip:#c58a55}
+.ecosystem-chip:not(:last-child):after{display:inline-block;position:static;content:"/";width:auto;height:auto;border:0;box-shadow:none;color:#61594f;font-size:.7rem}
+.account-card{padding:30px 0 30px 34px;border:0;border-left:1px solid #e9dfcf35;border-radius:0;background:none;box-shadow:none}
+.account-card:before{display:none}
+.account-card h2,.passport-card h2{color:#eeeae2}
+.card-copy,.privacy-note,.form-hint{color:#aaa69d}
+.account-card input,.profile-form input,.password-field input{background:#10110f;border:1px solid #e9dfcf35;color:#eeeae2}
+.account-card input:focus,.profile-form input:focus,.password-field input:focus{border-color:#c58a55}
+.button{border-radius:0;background:transparent;border:1px solid #c58a5570;color:#e9dfd5;box-shadow:none}
+.button:hover{background:#c58a5512;border-color:#d0a06e;transform:translateY(-1px)}
+.button.primary{background:#b77b49;border-color:#b77b49;color:#100e0b;box-shadow:none}
+.button.primary:hover{background:#d09a69;border-color:#d09a69}
+.passport-card{grid-column:1/-1;padding:45px 0 20px;border:0;border-top:1px solid #e9dfcf35;border-radius:0;background:none;box-shadow:none}
+.passport-card:before{display:none}
+.passport-top{padding-bottom:22px;border-bottom:1px solid #e9dfcf28}
+.passport-nav{display:flex;flex-wrap:wrap;gap:0;padding:0;margin:20px 0 28px;border:0;border-bottom:1px solid #e9dfcf28;background:none}
+.passport-nav a{min-height:44px;padding:0 18px 0 0;margin-right:22px;border:0;border-bottom:2px solid transparent;background:none;color:#aaa69d}
+.passport-nav a:hover,.passport-nav a:focus-visible{border-color:#c58a55;background:none;color:#eeeae2}
+.identity-panel{padding:20px 0;margin:10px 0 24px;border:0;border-bottom:1px solid #e9dfcf28;background:none}
+.identity-mark{width:50px;height:50px;border:0;background:none;color:transparent;font-size:0}
+.identity-mark:before{content:"";width:44px;height:44px;display:block;background:url("../assets/ochre-mark.svg") center/contain no-repeat}
+.identity-copy span{color:#9c958a}
+.identity-copy strong{color:#eeeae2}
+.profile-form{max-width:660px}
+.passport-section{padding:28px 0 8px;margin:0;border-top:1px solid #e9dfcf28}
+.section-heading h3{color:#eeeae2}
+.game-list,.save-list,.license-list{grid-template-columns:1fr;gap:0}
+.game-card,.save-card,.license-card,.empty-state{padding:17px 0;border:0;border-bottom:1px solid #e9dfcf28;border-radius:0;background:none;box-shadow:none}
+.game-card:hover,.save-card:hover,.license-card:hover{transform:none;border-color:#c58a5570;box-shadow:none}
+.game-card h4,.save-card h4,.license-card h4{color:#eeeae2}
+.game-card p,.save-card p,.license-card p,.loading-copy{color:#aaa69d}
+.game-state,.license-state.active{color:#c58a55}
+.account-footnote{max-width:850px;border-top:1px solid #e9dfcf28;color:#aaa69d}
+.account-footnote .footnote-mark{color:#c58a55}
+.account-footer{border-color:#e9dfcf28;color:#807b72}
+.account-footer a{color:#d0a06e}
+@media(max-width:850px){.account-layout{grid-template-columns:1fr;gap:26px;padding-top:56px}.account-intro{padding:0}.account-card{max-width:none;padding:28px 0;border-left:0;border-top:1px solid #e9dfcf35}.passport-card{grid-column:auto}}
+@media(max-width:560px){.account-layout{width:calc(100% - 32px);padding:42px 0 50px}.ecosystem-rail{gap:4px}.ecosystem-chip{margin-right:8px;padding-right:8px}.ecosystem-chip strong{font-size:.68rem}.account-card{padding-top:25px}.passport-card{padding-top:32px}.passport-nav a{margin-right:14px;padding-right:0;font-size:.57rem}.identity-panel{gap:12px}.identity-mark{width:42px;height:42px}.identity-mark:before{width:38px;height:38px}}
