@@ -50,8 +50,8 @@ jobs:
           $install.Refresh()
           if ($install.ExitCode -notin @(0, 3010)) { throw "MSI installation failed with exit code $($install.ExitCode). Diagnostic log: $msiLog" }
 
-          # Resolve the installed executable from Windows Installer's uninstall
-          # metadata. Never recursively scan Program Files or the user profile.
+          # Resolve the executable from installer metadata and bounded known paths.
+          # Do not recursively scan Program Files or the user profile.
           $uninstallRoots = @(
             "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
             "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
@@ -71,45 +71,12 @@ jobs:
             if ($iconPath) { $exeCandidates += $iconPath }
           }
           $exeCandidates += Join-Path $env:ProgramFiles "Ochre Platform\ochre-platform.exe"
-          if (${env:ProgramFiles(x86)}) {
-            $exeCandidates += Join-Path ${env:ProgramFiles(x86)} "Ochre Platform\ochre-platform.exe"
+          $programFilesX86 = [Environment]::GetEnvironmentVariable("ProgramFiles(x86)")
+          if ($programFilesX86) {
+            $exeCandidates += Join-Path $programFilesX86 "Ochre Platform\ochre-platform.exe"
           }
           $exePath = $exeCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
-          if (!$exePath) { throw "MSI installed, but its registered executable path could not be resolved. Diagnostic log: $msiLog" }
-
-          $app = Start-Process -FilePath $exePath -PassThru
-          $deadline = (Get-Date).AddSeconds(60)
-          do {
-            Start-Sleep -Seconds 2
-            $app.Refresh()
-            if ($app.HasExited) { throw "Ochre Platform exited during NSIS launch." }
-          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
-          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after NSIS installation." }
-          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected NSIS window title: $($app.MainWindowTitle)" }
-          Write-Host "PASS: NSIS installed and Ochre Platform opened its main window."
-          Stop-Process -Id $app.Id -Force
-
-          $uninstaller = Join-Path $installDir "uninstall.exe"
-          if (Test-Path $uninstaller) {
-            $remove = Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait -PassThru
-            if ($remove.ExitCode -ne 0) { throw "NSIS uninstall failed with exit code $($remove.ExitCode)." }
-          }
-          Write-Host "PASS: NSIS uninstall phase completed."
-
-      - name: Report authentication test boundary
-        shell: pwsh
-        run: |
-          Write-Host "LIMITATION: installer, app-window and custom-URI protocol checks do not prove a real Ochre ID login."
-          Write-Host "A real PKCE login requires a controlled test mailbox to receive and open a single-use Supabase magic link."
-, '').Trim('"')
-            if ($iconPath) { $exeCandidates += $iconPath }
-          }
-          $exeCandidates += Join-Path $env:ProgramFiles "Ochre Platform\\ochre-platform.exe"
-          if (${env:ProgramFiles(x86)}) {
-            $exeCandidates += Join-Path ${env:ProgramFiles(x86)} "Ochre Platform\\ochre-platform.exe"
-          }
-          $exePath = $exeCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
-          if (!$exePath) { throw "MSI installed, but its registered executable path could not be resolved. Diagnostic log: $msiLog" }
+          if (!$exePath) { throw "MSI installed, but the executable path could not be resolved. Diagnostic log: $msiLog" }
 
           $app = Start-Process -FilePath $exePath -PassThru
           $deadline = (Get-Date).AddSeconds(60)
@@ -135,13 +102,14 @@ jobs:
           Write-Host "PASS: custom auth callback URL protocol is registered and dispatches to the app."
           Stop-Process -Name "ochre-platform" -Force -ErrorAction SilentlyContinue
 
-          $uninstallRoots = @(
-            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
-            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
-            "Registry::HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
-          )
-          $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue | Get-ItemProperty | Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } | Select-Object -First 1
-          if ($uninstall) {
+          $uninstall = $installed
+          if (!$uninstall) {
+            $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue |
+              Get-ItemProperty -ErrorAction SilentlyContinue |
+              Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } |
+              Select-Object -First 1
+          }
+          if ($uninstall.UninstallString) {
             $productCode = [regex]::Match($uninstall.UninstallString, "\{[0-9A-Fa-f-]{36}\}").Value
             if ($productCode) {
               $remove = Start-Process msiexec.exe -ArgumentList @("/x", $productCode, "/qn", "/norestart") -Wait -PassThru
@@ -160,9 +128,9 @@ jobs:
           $setup = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "NSIS installation failed with exit code $($setup.ExitCode)." }
 
-          $exe = Get-ChildItem -LiteralPath $installDir -Filter "ochre-platform.exe" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (!$exe) { throw "NSIS installed, but ochre-platform.exe was not found." }
-          $app = Start-Process -FilePath $exe.FullName -PassThru
+          $exePath = Join-Path $installDir "ochre-platform.exe"
+          if (!(Test-Path -LiteralPath $exePath -PathType Leaf)) { throw "NSIS installed, but ochre-platform.exe was not found at the configured install path." }
+          $app = Start-Process -FilePath $exePath -PassThru
           $deadline = (Get-Date).AddSeconds(60)
           do {
             Start-Sleep -Seconds 2
