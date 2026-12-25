@@ -90,3 +90,5 @@ Updated: 2026-12-25
 - Improved hero typography and spacing, studio feature cards, cinematic showcase overlays, journal panels, founder panel, CTA contrast, and mobile-specific image positioning.
 - Kept the homepage bilingual, retained all verified social destinations and existing page sections, and preserved the separate /account/ route (not added to the homepage navigation).
 - No new art placeholders, external paid assets, tracking scripts, Actions runs, or production deployment were added. Live visual screenshot QA is still pending because the separate Ochre Foundry Pages deployment has not been verified.
+
+- Follow-up visual QA adjustment: the Kokvara Oath artwork and dark overlays extend to the full viewport width while the content remains on the centered max-width grid, avoiding side gutters around the cinematic showcase.
