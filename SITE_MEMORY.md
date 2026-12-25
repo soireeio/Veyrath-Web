@@ -181,3 +181,13 @@ Updated: 2026-12-25
 - Google Play'de uygulama içi dijital oyun satışı Play Billing politikasına tabi; istisna/alternatif program doğrulanmadan harici ödeme yönlendirmesi yapılmamalı. Kaynak: Google Play Payments policy ve Android Publisher API docs.
 - GitHub Actions, Pages deployment, Edge Function deployment, gerçek satın alma veya canlı test başlatılmadı. Kaynak kontrolü yapılacak; runtime doğrulaması yapılmadı.
 - Portal commits: `3c9a01bd`, `0cd9a594`, `af932066`, `59b3ddd2`, `fa5f629d`, `0fc7c5dd`. Game integration contract commit: `0ebdc440`.
+
+## 2026-12-26 — Ochre Platform Windows desktop foundation
+- Created isolated branch `ochre-platform-desktop` from `ochre-foundry-portal`; existing web portal and PWA sources were not replaced.
+- Added a Tauri 2 Windows desktop application scaffold under `desktop/`. The desktop window opens the existing bundled `site/platform/index.html`; the full `site/` directory is used as the frontend distribution so the platform's existing root-relative assets and account route remain available.
+- Added MSI and NSIS bundle targets, Windows app identity `com.ochrefoundry.platform`, Rust entry point, npm/Tauri scripts, and a minimal default capability containing only `core:default`.
+- Added `desktop/README.md` with prerequisites, build commands, and explicit production blockers.
+- Static source checks passed for package JSON, Tauri config JSON, capability JSON, expected platform route, Rust entry point, and the documented auth blocker.
+- **Not complete / not verified:** no Windows build or installer was produced; no Tauri/Rust runtime test was run; no Windows visual QA was performed. Supabase magic-link auth still redirects to the current origin and requires a native deep-link callback plus matching Supabase redirect allowlist before desktop sign-in can be verified. The Ochre Foundry Pages production host is not yet verified. Game purchase verification, downloads, install/update manager, game launch, and signed desktop auto-updater remain unimplemented.
+- No GitHub Actions workflow was started, no Actions run was triggered, and no deployment or release was created.
+- Work branch: `ochre-platform-desktop`. Initial desktop source commits: `40b80041`, `d3fd5001`, `61b960e1`, `a6dad72a`, `a051be03`, `f10ff872`, `b5228d51`.
