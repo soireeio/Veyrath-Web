@@ -1,4 +1,4 @@
-name: Ochre Platform — Windows Runtime Smoke Test
+name: Ochre Platform — Windows Runtime Smoke Test (MSI + NSIS)
 
 on:
   push:
