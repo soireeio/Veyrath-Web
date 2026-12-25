@@ -6,6 +6,6 @@
 .passport-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:25px 0 18px;padding:8px;border:1px solid var(--line);background:#080a0b}
 .passport-nav a{min-height:42px;padding:0 15px;display:inline-flex;align-items:center;text-decoration:none;color:#bdb3a7;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
 .passport-nav a:hover,.passport-nav a:focus-visible{color:#f1d3b4;border-color:#c28a5a55;background:#b86b3512}
-#identity-section,#profile-section,#games-section,#cloud-section{scroll-margin-top:24px}
+#identity-section,#profile-form,#games-section,#cloud-section{scroll-margin-top:24px}
 .passport-section{scroll-margin-top:24px}
 @media(max-width:560px){.passport-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.passport-nav a{justify-content:center;padding:0 7px;font-size:.57rem}}
