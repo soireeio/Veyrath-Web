@@ -154,3 +154,17 @@ Updated: 2026-12-25
 
 - Son güvenlik düzeltmesi: Supabase migration 20261225195500_revoke_rls_auto_enable_rpc_execution ile mevcut event-trigger fonksiyonunun RPC EXECUTE yetkisi kalıcı migration olarak da kaydedildi. Son security advisor kontrolünde yalnızca Supabase Auth leaked-password protection ayarının kapalı olduğu uyarısı kaldı.
 - Son kaynak doğrulaması: hesap HTML'inde 44 benzersiz ID, yinelenen ID yok; JavaScript'in kullandığı tüm ID seçicileri HTML'de mevcut; hesap CSS süslü parantez sayısı dengeli; beş migration dosyası dalda mevcut. Bunlar kaynak kontrolleridir, tarayıcı/gerçek hesap testi değildir.
+
+
+## 2026-12-25 — Ochre Foundry Platform PWA ilk sürüm
+- Yeni, ayrı `/platform/` alanı eklendi. PC ve Android tarayıcılarında kurulabilir PWA olarak tasarlandı; ana stüdyo sitesi ve mevcut `/account/` kimlik merkezi korunuyor.
+- Platform arayüzü: Ana sayfa, Ochre Store, oyun kütüphanesi, oyuncu profili/XP özeti, arkadaşlar ve Ochre ID bağlantıları. TR/EN arayüz geçişi, dar ekran menüsü ve uygulama yükleme istemi eklendi.
+- Supabase mevcut Ochre ID altyapısı kullanılıyor: `ochre_profiles`, `ochre_game_catalog`, `ochre_entitlements` ve `ochre_player_stats`. Yeni bir ücretli servis, ayrı üyelik veya yeni kullanıcı veritabanı eklenmedi.
+- PWA manifesti ve uygulama kabuğu için service worker önbelleği eklendi. Supabase Auth ve REST istekleri service worker önbelleğine alınmaz. PWA kurulumu, native Windows EXE veya Android APK değildir.
+- Mağaza şu an yalnızca katalog/ürün keşif yüzeyidir. Ödeme düğmeleri bilinçli olarak devre dışıdır; Steam satın alma doğrulaması, Google Play Billing/purchase-token doğrulaması, iade/iptal webhook'ları ve güvenli lisans ataması tamamlanmadan gerçek ödeme alınmaz. Platform lisansı satın alınan mağazaya bağlı kalır; cross-buy varsayılan değildir.
+- Kütüphanede yalnızca Supabase üzerinde doğrulanmış etkin platform lisansları listelenir. Oyun indirme/kurulum/güncelleme ve çalıştırma düğmeleri, dağıtılabilir oyun paketi ve launcher servisleri henüz bulunmadığı için devre dışıdır. Kokvara Oath katalog kaydı hâlâ geliştirme aşamasındadır.
+- Ochre ID girişinde mevcut Supabase Auth magic-link akışı kullanılır; platformdan gönderilen giriş bağlantısı izin listesinde mevcut olan `/account/` adresine döner. Aynı origin oturumu platformda yeniden açılır.
+- `site/account/index.html` üst navigasyonuna Platform bağlantısı eklendi.
+- Ek hata düzeltmesi: `site/assets/ochre-id.js` içindeki `renderActivity` fonksiyonuna eksik `stats` parametresi eklendi; oyuncu istatistikleri artık tanımlanmamış değişkene erişmeye çalışmaz.
+- Kaynak değişiklikleri `ochre-foundry-portal` dalında commit edildi. GitHub Actions, Pages deployment, canlı PWA kurulum testi, tarayıcı screenshot QA, gerçek ödeme veya oyun paketi indirme testi başlatılmadı.
+- Sonraki teknik aşama: platforma gerçek PC/Android dağıtım kanallarını bağlamak; Steamworks ve Google Play satın alma doğrulaması için gerekli ürün kimlikleri/mağaza hesapları ve sunucu tarafı doğrulama katmanını kurmak. Native launcher ancak paket kurulum/güncelleme/oyun çalıştırma protokolü netleştikten sonra ayrı istemci olarak ele alınmalı.
