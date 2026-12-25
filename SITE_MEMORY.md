@@ -29,7 +29,7 @@ Updated: 2026-12-25
 - No invented games, dates, releases, partnerships or downloads. No fake account forms or claims of operational services.
 
 ## Hosting safeguards
-- Pages output directory remains `./site`.
+- Cloudflare Pages project target name is `ochre-foundry` (`wrangler.toml`); Pages output directory remains `./site`.
 - Existing production deployment is the KOKVARA OATH site. Do not push this portal to production main before a separate `ochre-foundry` Pages project exists.
 - This branch is a prepared migration candidate; production deploy and live visual QA are not verified.
 
