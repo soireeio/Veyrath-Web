@@ -240,3 +240,9 @@ Updated: 2026-12-26
 - Follow-up source review caught and corrected a PowerShell escaping issue in the first workflow edit; the Program Files (x86) environment-variable expression now uses valid PowerShell syntax. The MSI timeout check also verifies whether the process is still present after the bounded wait. Follow-up commit: `10d51bee`.
 
 - Final source audit identified residual duplicated lines from an intermediate edit. The runtime workflow was therefore reconstructed as one complete, ordered YAML file. It now has one MSI test step, one NSIS test step, no recursive executable scans, bounded MSI install wait with verbose logging, and manual-only dispatch. This corrected full-file version supersedes the intermediate workflow edits. Commit: `5d0d6265`.
+
+
+## 2026-12-26 — Runtime smoke workflow push trigger restored
+- Restored automatic push triggering for `.github/workflows/ochre-platform-runtime-smoke.yml` on branch `ochre-platform-desktop`, limited to changes under `desktop/**` and changes to the workflow file itself. Kept `workflow_dispatch` enabled.
+- This makes the workflow-file commit itself eligible to start the Windows runtime smoke test and runs it again for relevant desktop source changes; unrelated site and memory-only commits do not trigger it.
+- Workflow trigger commit: `7f8d9714ca58482e9768479eb4cae6ef63f5a68b`. The Actions run was not yet visible in the immediate commit-run lookup; verify the run list before reporting that execution has started.
