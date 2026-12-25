@@ -117,3 +117,11 @@ Updated: 2026-12-25
 - Verification in this pass is source-level only; live browser screenshot QA and deployment remain pending. No Actions workflow was started.
 
 - Final refinement: added a single understated "Oyuncu hesabı / Player account" route to the studio navigation and footer so Ochre ID is discoverable without a dashboard tile. Added a mobile reduced-motion override to the homepage visual layer.
+
+
+## 2026-12-25 — Ochre Foundry amblem düzeltmesi
+- Kullanıcı, önceki SVG amblemin kesik/eksik olduğunu ve site paletiyle uyumsuz göründüğünü bildirdi.
+- Orijinal marka referansı `soireeio/Kokvara-Oath/assets/branding/image_4be26606.jpg` doğrudan incelendi. Önceki `ochre-mark.svg` çiziminin halka ve iç monogramı eksik temsil ettiği doğrulandı.
+- `site/assets/ochre-mark.svg` tam kare 1024×1024 görünüm kutusuyla yeniden oluşturuldu; tam halka ve iç monogram tek parça, kırık beyaz `#eeeae2` olarak tanımlandı. Arka plan şeffaf bırakıldı.
+- Site ana sayfası, hesap ve kurucu stillerinde kullanılan kırık beyaz marka tonu mevcut koyu kömür zeminle eşleştirildi; bakır/kehribar yalnızca vurgu rengi olarak korunuyor.
+- Kaynak kod güncellemesi yapıldı; canlı dağıtım ve tarayıcı ekran görüntüsü doğrulaması yapılmadı. Actions başlatılmadı.
