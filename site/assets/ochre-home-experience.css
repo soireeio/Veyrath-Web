@@ -1,0 +1,40 @@
+/* Ochre Foundry — full portal visual system */
+body{background:radial-gradient(ellipse at 8% 16%,#b86b3526,transparent 28%),radial-gradient(ellipse at 88% 22%,#397f8b20,transparent 25%),radial-gradient(ellipse at 78% 82%,#6d5a9a14,transparent 27%),linear-gradient(180deg,#090b0e,#0b1012 48%,#0b0c10)}
+header{box-shadow:0 12px 38px #0004}
+.brand-emblem{animation:portalDrift 7s ease-in-out infinite;filter:drop-shadow(0 0 18px #d98a4e55)}
+.hero:after{content:"";position:absolute;z-index:-1;inset:-18%;pointer-events:none;background:radial-gradient(ellipse at 72% 38%,#d98a4e1e,transparent 25%),radial-gradient(ellipse at 22% 78%,#4a9eaa1b,transparent 30%);animation:portalGlow 10s ease-in-out infinite}
+.hero-content{position:relative}
+.hero .eyebrow{color:#f0b66e}
+.hero h1 span{background:linear-gradient(100deg,#f1d5a8 4%,#e09a61 43%,#82c8bd 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-actions .button.primary{background:linear-gradient(115deg,#a65d34,#d58b50 52%,#6e9d91);border-color:#e4ad79;color:#fff8ef;box-shadow:0 12px 42px #a65d3435}
+.hero-actions .button:not(.primary){border-color:#6aa99e70;background:#101c1c;color:#d5eee8}
+.hero-actions .button:not(.primary):hover{background:#1b3431;border-color:#80cbbd}
+.eyebrow{color:#e8ad72}
+section#studio{background:linear-gradient(180deg,#10171a,#0d1115)}
+.studio-point:nth-child(1){--card-accent:#d9945e}
+.studio-point:nth-child(2){--card-accent:#7fc8bd}
+.studio-point:nth-child(3){--card-accent:#a995df}
+.studio-point{border-color:color-mix(in srgb,var(--card-accent) 36%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--card-accent) 10%,#151719),#0d1114 72%)}
+.studio-point:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,transparent,var(--card-accent),transparent);opacity:.8}
+.studio-point .point-no{color:var(--card-accent)}
+.studio-point:hover{border-color:var(--card-accent);box-shadow:0 20px 55px #0005,0 0 26px color-mix(in srgb,var(--card-accent) 13%,transparent)}
+.showcase{background:#080c10}
+.showcase-visual:after{border-color:#79b8aa66;box-shadow:inset 0 0 90px #4a8b8b12}
+.game-label{color:#c2eee3;border-color:#65b9a9;background:#10201edc}
+.game-title span{background:linear-gradient(100deg,#e8bd87,#e28d58 48%,#8bc9ba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.game-links .button.primary{background:linear-gradient(110deg,#8d4e2e,#ca7d45 60%,#537f78);border-color:#e5a76e}
+.game-links .button:not(.primary){border-color:#79b8aa80;background:#101a1d}
+.journal-feature{border-color:#c8794355;background:radial-gradient(ellipse at 92% 8%,#c8794330,transparent 42%),linear-gradient(145deg,#211b18,#10171a)}
+.journal-aside{border-color:#62c7b766;background:radial-gradient(ellipse at 90% 0%,#62c7b71c,transparent 45%),#101719}
+.journal-aside .eyebrow{color:#7ed0c1}
+.social-list a,.footer-social a{transition:color .2s,transform .2s}
+.social-list a:hover,.footer-social a:hover{color:#8bd5c8;transform:translateX(4px)}
+.founder-panel{border-color:#a995df55;background:radial-gradient(ellipse at 10% 50%,#a995df24,transparent 45%),linear-gradient(110deg,#191622,#0d1115)}
+.founder-seal{border-color:#b19ae8a0;background:radial-gradient(circle,#46375d,#15121d 70%)}
+.founder-seal img{filter:drop-shadow(0 0 22px #b19ae866)}
+.contact-row{border-color:#d9945e66}
+.contact-row .button.primary{background:linear-gradient(110deg,#99522f,#d18b4e);border-color:#e9b47c}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal:not(.is-visible){opacity:0;transform:translateY(28px)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:767px){.hero:after{inset:-5%;opacity:.65}.studio-point{padding-left:25px}.showcase-visual:after{border-color:#79b8aa55}.hero-actions .button,.game-links .button{min-height:52px}}
