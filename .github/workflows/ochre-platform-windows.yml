@@ -1,0 +1,60 @@
+name: Ochre Platform — Windows Installer
+
+on:
+  push:
+    branches:
+      - ochre-platform-desktop
+    paths:
+      - "desktop/**"
+      - "site/platform/**"
+      - "site/assets/ochre-mark.svg"
+      - ".github/workflows/ochre-platform-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ochre-platform-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-installer:
+    name: Build Windows MSI and NSIS installers
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Ochre application icons
+        working-directory: desktop
+        run: npm run icons
+
+      - name: Build and attach installers to a draft GitHub release
+        uses: tauri-apps/tauri-action@73fb865345c54760d875b94642314f8c0c894afa # v0.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          tagName: ochre-platform-v0.1.0
+          releaseName: Ochre Platform v0.1.0
+          releaseBody: |
+            Windows installer build for Ochre Platform.
+
+            This is an unsigned development release. Ochre ID sign-in, game distribution, and updater functionality still require separate runtime verification.
+          releaseDraft: true
+          prerelease: true
+          uploadUpdaterJson: false
