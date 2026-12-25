@@ -76,8 +76,8 @@ section{padding-block:clamp(82px,9vw,124px)}
 .studio-point p{max-width:330px;font-size:.9rem}
 .showcase{background:#080a0d}
 .showcase-visual{min-height:clamp(650px,78vw,820px);align-items:flex-end}
-.showcase-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:-2;opacity:.82;filter:saturate(.82) contrast(1.06)}
-.showcase-visual:before{inset:0;z-index:-1;background:linear-gradient(90deg,#07090df5 0%,#080a0ddd 37%,#080a0d75 67%,#080a0d28 100%),linear-gradient(0deg,#08090df2 0%,transparent 72%)}
+.showcase-art{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);width:100vw;height:100%;object-fit:cover;object-position:center 46%;z-index:-2;opacity:.82;filter:saturate(.82) contrast(1.06)}
+.showcase-visual:before{inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(90deg,#07090df5 0%,#080a0ddd 37%,#080a0d75 67%,#080a0d28 100%),linear-gradient(0deg,#08090df2 0%,transparent 72%)}
 .showcase-visual:after{inset:20px;z-index:0;border-color:#d98a4e45;background-image:linear-gradient(180deg,#0a0b0d12,transparent),url("/assets/ochre-mark.svg");background-position:center,92% 48%;background-size:cover,min(34vw,420px);opacity:.24}
 .showcase-content{position:relative;z-index:1;max-width:760px;padding:110px 0 100px}
 .game-label{backdrop-filter:blur(10px);background:#100d0bdc;border-color:#d98a4e88}
