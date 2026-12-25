@@ -5,7 +5,7 @@
   "description": "Ochre Foundry player platform",
   "lang": "tr",
   "start_url": "/platform/",
-  "scope": "/",
+  "scope": "/platform/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0c0d",
