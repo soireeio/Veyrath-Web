@@ -29,11 +29,11 @@ jobs:
           $ErrorActionPreference = "Stop"
           $downloadDir = Join-Path $env:RUNNER_TEMP "ochre-release"
           New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
-          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = "application/octet-stream" }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = "application/octet-stream"; "X-GitHub-Api-Version" = "2022-11-28" }
           $msi = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64_en-US.msi"
           $nsis = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64-setup.exe"
-          Invoke-WebRequest -Uri "https://github.com/soireeio/Veyrath-Web/releases/download/untagged-d25de8015dbf148d0c36/Ochre.Platform_0.1.0_x64_en-US.msi" -Headers $headers -OutFile $msi
-          Invoke-WebRequest -Uri "https://github.com/soireeio/Veyrath-Web/releases/download/untagged-d25de8015dbf148d0c36/Ochre.Platform_0.1.0_x64-setup.exe" -Headers $headers -OutFile $nsis
+          Invoke-WebRequest -Uri "https://api.github.com/repos/soireeio/Veyrath-Web/releases/assets/943211723" -Headers $headers -OutFile $msi
+          Invoke-WebRequest -Uri "https://api.github.com/repos/soireeio/Veyrath-Web/releases/assets/943212451" -Headers $headers -OutFile $nsis
           if (!(Test-Path $msi) -or !(Test-Path $nsis)) { throw "Both draft-release installers must be present." }
           Write-Host "Both installer assets downloaded from the existing draft release."
 
