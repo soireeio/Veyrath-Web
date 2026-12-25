@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title"><title id="title">Ochre Foundry</title><path d="M88 25.5A44 44 0 1 0 91 99" fill="none" stroke="#f0ede6" stroke-width="12" stroke-linecap="round"/><path d="M39 37h53L79 50H55L43 62v13h33L63 88H55v16H39V57l14-14H39z" fill="#f0ede6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Ochre Foundry</title>
+  <g fill="#eeeae2" fill-rule="evenodd">
+    <path d="M512 220a292 292 0 1 0 0 584 292 292 0 0 0 0-584Zm0 78a214 214 0 1 1 0 428 214 214 0 0 1 0-428Z"/>
+    <path d="M416 378h357l-76 76H493l-77 77V378Z"/>
+    <path d="M416 590h260l-77 78H493v53l-77 76V590Z"/>
+  </g>
+</svg>
