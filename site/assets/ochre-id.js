@@ -175,7 +175,7 @@
     $("#display-name").value = profile.display_name || "";
     const passportName = profile.display_name || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    const initials = passportName.trim().split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
+    const initials = passportName.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
     $("#passport-player-avatar").textContent = initials || "O";
 
     const [gamesResult, savesResult, entitlementsResult] = await Promise.all([
@@ -262,7 +262,7 @@
     }
     const passportName = displayName || copy("Oyuncu", "Player");
     $("#passport-player-name").textContent = passportName;
-    const initials = passportName.trim().split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
+    const initials = passportName.trim().split(/\s+/).slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US");
     $("#passport-player-avatar").textContent = initials || "O";
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
   });
