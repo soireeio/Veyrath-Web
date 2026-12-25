@@ -5,7 +5,7 @@ Bilingual Turkish/English studio portal. Cloudflare Pages static output: `site/`
 - Intended Pages project: `ochre-foundry` at https://ochrefoundry.pages.dev/.
 - The central homepage introduces the studio, its worlds, the Kokvara Oath showcase, development journal, founder and official social channels.
 - The existing KOKVARA OATH companion page is preserved at `/games/kokvara-oath/`.
-- The separate `/account/` route contains the Ochre ID magic-link interface and Ochre Passport profile/game overview. It is intentionally not linked from the homepage and is marked `noindex,nofollow`, following the owner's instruction not to advertise an empty player-service system on the studio homepage.
+- The separate `/account/` route contains the Ochre ID magic-link interface, Ochre Passport profile/game overview, and a password setup option for the existing Godot game login. It is intentionally not linked from the homepage and is marked `noindex,nofollow`.
 
 ## Player platform status
 
@@ -14,8 +14,8 @@ Bilingual Turkish/English studio portal. Cloudflare Pages static output: `site/`
 - `ochre_game_catalog`: studio game catalogue; Kokvara Oath is listed as `in_development`.
 - `ochre_cloud_saves`: per-user, per-game, per-slot JSONB save storage with RLS ownership policies, 1 MiB payload limit, revision tracking and restricted column privileges.
 - The browser client uses only the Supabase publishable key; no service-role or secret key is included.
-- Magic-link UI is connected to Supabase Auth, but production email/redirect behavior still requires the `https://ochrefoundry.pages.dev/account/` redirect URL to be allowed in Auth settings and must be tested.
-- The Godot shared SDK and Kokvara Oath in-game login/save synchronization are not integrated yet. Achievements, statistics, friends and leaderboards are not live and must not be advertised as available.
+- Magic-link UI and password setup are wired to Supabase Auth. Production email/redirect behavior still requires the `https://ochrefoundry.pages.dev/account/` redirect URL to be allowed in Auth settings and tested.
+- The Godot client still needs migration from its legacy per-game table to the shared Ochre Cloud RPC. Achievements, statistics, friends and leaderboards are not live and must not be advertised as available.
 
 ## Publishing safeguards
 

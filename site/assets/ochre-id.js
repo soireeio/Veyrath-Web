@@ -220,6 +220,32 @@
     setStatus("#profile-status", "Profilin güncellendi.", "Your profile has been updated.");
   });
 
+  $("#game-password-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = $("#game-password").value;
+    const confirmation = $("#game-password-confirm").value;
+    if (password.length < 12 || password.length > 72) {
+      setStatus("#password-status", "Oyun parolası 12–72 karakter olmalı.", "Game password must be 12–72 characters.");
+      return;
+    }
+    if (password !== confirmation) {
+      setStatus("#password-status", "Parolalar eşleşmiyor.", "The passwords do not match.");
+      return;
+    }
+    const { data: sessionData } = await client.auth.getSession();
+    if (!sessionData.session) {
+      setStatus("#password-status", "Önce Ochre ID hesabına giriş yap.", "Sign in to your Ochre ID account first.");
+      return;
+    }
+    const { error } = await client.auth.updateUser({ password });
+    if (error) {
+      setStatus("#password-status", "Oyun parolası ayarlanamadı. Lütfen daha sonra tekrar dene.", "The game password could not be set. Please try again later.");
+      return;
+    }
+    $("#game-password-form").reset();
+    setStatus("#password-status", "Oyun parolan ayarlandı. Kokvara Oath'ta aynı e-posta ve bu parolayla giriş yapabilirsin.", "Your game password is set. Sign in to Kokvara Oath with the same email and this password.");
+  });
+
   $("#sign-out").addEventListener("click", async () => {
     const { error } = await client.auth.signOut();
     if (error) {
