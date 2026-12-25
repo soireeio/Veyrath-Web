@@ -9,3 +9,14 @@
 #identity-section,#profile-form,#games-section,#cloud-section{scroll-margin-top:24px}
 .passport-section{scroll-margin-top:24px}
 @media(max-width:560px){.passport-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.passport-nav a{justify-content:center;padding:0 7px;font-size:.57rem}}
+
+/* Platform-scoped lifetime ownership */
+.license-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.license-card{border:1px solid var(--line);background:#0b0d0e;padding:18px}
+.license-card h4{font:1.1rem Georgia,serif;margin:0 0 8px}
+.license-card p{font-size:.75rem;color:var(--muted);line-height:1.7;margin:0}
+.license-state{display:inline-block;margin:12px 0 8px;font-size:.58rem;letter-spacing:.12em}
+.license-state.active{color:#d9b07e}
+.license-state.revoked{color:#d78a7f}
+#purchases-section{scroll-margin-top:24px}
+@media(max-width:560px){.license-list{grid-template-columns:1fr}}
