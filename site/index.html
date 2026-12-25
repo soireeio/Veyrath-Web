@@ -50,12 +50,89 @@ footer{padding:32px 0 24px;background:#070809}.footer-main{display:flex;justify-
 .hero{min-height:690px;min-height:calc(100svh - 70px)}.hero:before{background-position:58% center}.hero-content{padding:90px 0 105px}.hero-index{right:22px;bottom:25px}.wrap{width:calc(100% - 38px)}section{padding:78px 0}.studio-grid{grid-template-columns:1fr}.studio-point,.studio-point+.studio-point{padding:24px 0;border-left:0}.studio-point+.studio-point{border-top:1px solid var(--line)}.showcase-visual{min-height:670px}.showcase-visual:before{background-position:58% center}.showcase-content{padding:80px 0 70px}.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2}.journal-grid{grid-template-columns:1fr}.founder-panel{grid-template-columns:1fr;gap:25px;padding:25px}.founder-seal{min-height:150px}.founder-seal img{width:82px}.contact-row{padding:26px 0}}
 @media(max-width:420px){.wrap{width:calc(100% - 32px)}.hero-actions,.game-links{flex-direction:column;align-items:stretch}.button{width:100%}.gallery{grid-template-columns:1fr}.gallery figure:first-child{grid-column:auto}.game-meta{gap:10px}.section-intro{margin-bottom:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* 2026 studio visual refinement */
+.brand-emblem{width:42px;height:42px;display:block;flex:0 0 42px;filter:drop-shadow(0 0 14px #d98a4e22)}
+.brand{gap:13px}
+.brand-name{font-size:.92rem;letter-spacing:.2em}
+header{background:rgba(8,9,10,.9);border-bottom-color:#d5a36a30}
+nav a{font-size:.66rem;letter-spacing:.14em}
+.lang,.menu-toggle{border-color:#d5a36a40;background:#ffffff06}
+.hero{min-height:clamp(690px,calc(100svh - 82px),920px)}
+.hero-content{max-width:850px;padding-top:125px;padding-bottom:145px}
+.hero h1{font-size:clamp(4.2rem,9.8vw,9.2rem);line-height:.88;letter-spacing:-.055em}
+.hero-copy{max-width:610px;font-size:1.08rem;line-height:1.85}
+.hero-index{font-size:.68rem;font-style:normal;letter-spacing:.24em;border-top:1px solid #d98a4e55;padding-top:12px}
+.button{min-height:54px;padding-inline:25px;border-radius:2px}
+.button.primary{box-shadow:0 12px 32px #6f3e202e}
+section{padding-block:clamp(82px,9vw,124px)}
+.section-intro{margin-bottom:56px}
+.section-intro h2{max-width:760px;line-height:.99}
+.studio-grid{gap:14px;border:0}
+.studio-point,.studio-point+.studio-point{padding:30px 28px 32px;border:1px solid #d6b38a2b;background:linear-gradient(145deg,#171819e8,#0e1011e8);min-height:230px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,background .3s}
+.studio-point:after{content:"";position:absolute;width:170px;height:170px;right:-85px;bottom:-100px;border:1px solid #d98a4e22;border-radius:50%;box-shadow:0 0 0 18px #d98a4e08,0 0 0 38px #d98a4e05;pointer-events:none}
+.studio-point:hover{transform:translateY(-5px);border-color:#d98a4e75;background:linear-gradient(145deg,#201a16,#101112)}
+.studio-point h3{font-size:1.7rem}
+.studio-point p{max-width:330px;font-size:.9rem}
+.showcase{background:#080a0d}
+.showcase-visual{min-height:clamp(650px,78vw,820px);align-items:flex-end}
+.showcase-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:-2;opacity:.82;filter:saturate(.82) contrast(1.06)}
+.showcase-visual:before{inset:0;z-index:-1;background:linear-gradient(90deg,#07090df5 0%,#080a0ddd 37%,#080a0d75 67%,#080a0d28 100%),linear-gradient(0deg,#08090df2 0%,transparent 72%)}
+.showcase-visual:after{inset:20px;z-index:0;border-color:#d98a4e45;background-image:linear-gradient(180deg,#0a0b0d12,transparent),url("/assets/ochre-mark.svg");background-position:center,92% 48%;background-size:cover,min(34vw,420px);opacity:.24}
+.showcase-content{position:relative;z-index:1;max-width:760px;padding:110px 0 100px}
+.game-label{backdrop-filter:blur(10px);background:#100d0bdc;border-color:#d98a4e88}
+.game-title{font-size:clamp(4.2rem,10vw,9rem);text-shadow:0 8px 40px #0008}
+.game-description{max-width:660px;text-shadow:0 2px 14px #000}
+.game-meta{align-items:center;gap:14px}
+.journal-grid{gap:16px}
+.journal-feature,.journal-aside{border-color:#d6b38a36;box-shadow:0 22px 65px #0002}
+.journal-feature{min-height:330px;padding:clamp(26px,4vw,42px);background:radial-gradient(ellipse at 88% 0%,#b86b3529,transparent 48%),linear-gradient(145deg,#1a1917,#101213)}
+.journal-aside{padding:clamp(26px,4vw,38px)}
+.social-list a{min-height:42px;display:inline-flex;align-items:center}
+.founder-panel{gap:clamp(28px,5vw,64px);padding:clamp(26px,5vw,58px);border-color:#d6b38a3c;background:radial-gradient(ellipse at 12% 50%,#b86b3520,transparent 45%),linear-gradient(110deg,#191715,#0e1011 70%);box-shadow:0 24px 70px #0003}
+.founder-seal{min-height:270px;background:radial-gradient(circle,#51331f,#171412 68%);border-color:#c1844d70}
+.founder-seal img{width:clamp(100px,13vw,150px)}
+.contact-row{padding-block:44px;border-color:#d6b38a40}
+footer{border-top:1px solid #d6b38a20}
+.footer-main .brand-emblem{width:34px;height:34px;flex-basis:34px}
+@media(max-width:900px){
+ .showcase-visual{min-height:700px}
+ .showcase-visual:before{background:linear-gradient(90deg,#07090df2 0%,#080a0ddc 54%,#080a0d70 100%),linear-gradient(0deg,#08090df5 0%,transparent 75%)}
+ .showcase-content{padding:90px 0 82px}
+ .studio-point,.studio-point+.studio-point{min-height:0}
+}
+@media(max-width:767px){
+ .brand-emblem{width:36px;height:36px;flex-basis:36px}
+ .brand-name{font-size:.78rem;letter-spacing:.17em}
+ .hero{min-height:calc(100svh - 70px)}
+ .hero-content{padding:88px 0 110px}
+ .hero h1{font-size:clamp(3.65rem,12.5vw,6.4rem);line-height:.91}
+ .hero-copy{font-size:1rem}
+ .showcase-visual{min-height:690px}
+ .showcase-art{object-position:58% center;opacity:.62}
+ .showcase-visual:before{background:linear-gradient(90deg,#07090df2 0%,#080a0ddd 60%,#080a0d80 100%),linear-gradient(0deg,#08090df5 0%,transparent 82%)}
+ .showcase-visual:after{inset:10px;background-size:cover,210px}
+ .showcase-content{padding:76px 0 72px}
+ .game-title{font-size:clamp(3.6rem,13vw,6rem)}
+ .founder-seal{min-height:170px}
+ .journal-feature{min-height:300px}
+}
+@media(max-width:420px){
+ .hero h1{font-size:clamp(3.25rem,13vw,4.8rem)}
+ .game-title{font-size:clamp(3.15rem,13vw,4.8rem)}
+ .hero-index{right:16px;bottom:20px;font-size:.58rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .studio-point{transition:none}
+ .studio-point:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
 <div class="topline"></div><a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
 <header><div class="wrap head">
-<a class="brand" href="/" aria-label="Ochre Foundry ana sayfa"><span class="brand-mark"></span><span><span class="brand-name">OCHRE FOUNDRY</span><span class="brand-sub" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</span></span></a>
+<a class="brand" href="/" aria-label="Ochre Foundry ana sayfa"><img class="brand-emblem" src="/assets/ochre-mark.svg" alt="" aria-hidden="true"><span><span class="brand-name">OCHRE FOUNDRY</span><span class="brand-sub" data-tr="BAĞIMSIZ OYUN STÜDYOSU" data-en="INDEPENDENT GAME STUDIO">BAĞIMSIZ OYUN STÜDYOSU</span></span></a>
 <nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
 <a href="#studio" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="#worlds" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a><a href="#journal" data-tr="Geliştirme günlüğü" data-en="Dev journal">Geliştirme günlüğü</a><a href="#founder" data-tr="Kurucu" data-en="Founder">Kurucu</a><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
 </nav>
@@ -74,7 +151,7 @@ footer{padding:32px 0 24px;background:#070809}.footer-main{display:flex;justify-
 <article class="studio-point"><span class="point-no">02 / <span data-tr="ANLATI" data-en="NARRATIVE">ANLATI</span></span><h3 data-tr="Karşılığı olan seçimler" data-en="Choices with consequence">Karşılığı olan seçimler</h3><p data-tr="Karakterlerin, ilişkilerin ve oyuncu kararlarının anlam taşıdığı hikâyeler." data-en="Stories where characters, relationships, and player decisions carry weight.">Karakterlerin, ilişkilerin ve oyuncu kararlarının anlam taşıdığı hikâyeler.</p></article>
 <article class="studio-point"><span class="point-no">03 / <span data-tr="USTALIK" data-en="CRAFT">USTALIK</span></span><h3 data-tr="Detaylara bağlılık" data-en="Devotion to detail">Detaylara bağlılık</h3><p data-tr="Görsel tutarlılık, akıcı oynanış ve her platformda özenli deneyim." data-en="Visual cohesion, responsive gameplay, and a considered experience on every platform.">Görsel tutarlılık, akıcı oynanış ve her platformda özenli deneyim.</p></article></div>
 </div></section>
-<section class="showcase" id="worlds"><div class="wrap showcase-visual"><div class="showcase-content reveal">
+<section class="showcase" id="worlds"><div class="wrap showcase-visual"><img class="showcase-art" src="/assets/kokvara-hero-background.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="showcase-content reveal">
 <div class="eyebrow" data-tr="01 / Dünyalar" data-en="01 / Worlds">01 / Dünyalar</div>
 <div class="game-label" data-tr="Geliştirme aşamasında" data-en="In development">Geliştirme aşamasında</div>
 <h2 class="game-title">KOKVARA <span>OATH</span></h2>
@@ -97,7 +174,7 @@ footer{padding:32px 0 24px;background:#070809}.footer-main{display:flex;justify-
 <section id="founder"><div class="wrap"><div class="founder-panel reveal"><div class="founder-seal" aria-hidden="true"><img src="/assets/ochre-mark.svg" alt=""></div><div><div class="eyebrow" data-tr="Kurucu & Oyun Yönetmeni" data-en="Founder & Game Director">Kurucu & Oyun Yönetmeni</div><h2>Ufuk Yusuf Bükük</h2><div class="founder-role" data-tr="Ochre Foundry Kurucusu" data-en="Founder of Ochre Foundry">Ochre Foundry Kurucusu</div><p data-tr="Ochre Foundry'nin yaratıcı vizyonunu ve oyun geliştirme çalışmalarını yönlendirir. Kokvara Oath'ın dünyası, anlatısı ve oyuncu deneyiminin yaratıcı yönetimini üstlenir." data-en="Leads the creative vision and game development at Ochre Foundry, directing the world, narrative, and player experience of Kokvara Oath.">Ochre Foundry'nin yaratıcı vizyonunu ve oyun geliştirme çalışmalarını yönlendirir. Kokvara Oath'ın dünyası, anlatısı ve oyuncu deneyiminin yaratıcı yönetimini üstlenir.</p><a class="button" href="/founder/" data-tr="Kurucu profili ↗" data-en="Founder profile ↗">Kurucu profili ↗</a></div></div></div></section>
 <section id="contact"><div class="wrap"><div class="contact-row reveal"><div><div class="eyebrow" data-tr="İletişim" data-en="Contact">İletişim</div><h2 data-tr="Birlikte yeni dünyalara." data-en="Into new worlds, together.">Birlikte yeni dünyalara.</h2><p data-tr="Stüdyo ve proje gelişmelerini resmî kanallarımızdan takip et." data-en="Follow studio and project updates through our official channels.">Stüdyo ve proje gelişmelerini resmî kanallarımızdan takip et.</p></div><a class="button primary" href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer" data-tr="Sosyal kanallarımıza ulaş ↗" data-en="Reach our social channels ↗">Stüdyoyla iletişime geç ↗</a></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-main"><a class="brand" href="/"><span class="brand-mark"></span><span class="brand-name">OCHRE FOUNDRY</span></a><div class="footer-social"><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@ochrefoundryy" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/OchreFoundryDev" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.threads.com/@ochrefoundry" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://www.tiktok.com/@soire_e0" target="_blank" rel="noopener noreferrer">TikTok</a></div></div><div class="copyright">© <span id="year"></span> OCHRE FOUNDRY · <span data-tr="TÜM HAKLARI SAKLIDIR" data-en="ALL RIGHTS RESERVED">TÜM HAKLARI SAKLIDIR</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-main"><a class="brand" href="/"><img class="brand-emblem" src="/assets/ochre-mark.svg" alt="" aria-hidden="true"><span class="brand-name">OCHRE FOUNDRY</span></a><div class="footer-social"><a href="https://www.instagram.com/ochrefoundry/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@ochrefoundryy" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/OchreFoundryDev" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.threads.com/@ochrefoundry" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://www.tiktok.com/@soire_e0" target="_blank" rel="noopener noreferrer">TikTok</a></div></div><div class="copyright">© <span id="year"></span> OCHRE FOUNDRY · <span data-tr="TÜM HAKLARI SAKLIDIR" data-en="ALL RIGHTS RESERVED">TÜM HAKLARI SAKLIDIR</span></div></div></footer>
 <script>
 (()=> {
  const root=document.documentElement,langButton=document.querySelector(".lang"),nav=document.querySelector(".primary-nav"),menu=document.querySelector(".menu-toggle");
