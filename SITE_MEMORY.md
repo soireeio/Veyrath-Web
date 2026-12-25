@@ -82,3 +82,11 @@ Updated: 2026-12-25
 - Seeded the Kokvara Oath catalog record as in development with PC (Steam) and Android (Google Play) platform labels.
 - Ochre Passport now includes a Purchases section that displays only entitlements linked to the signed-in Ochre ID. It explicitly explains that store purchases remain tied to their store accounts until a verified account-link flow exists.
 - **Not complete:** Steam ownership verification, Google Play purchase-token verification, refund/revocation notifications, secure account linking, store product IDs, secret configuration, Godot client checks, and live purchase tests. No client-side purchase flag is trusted. No Actions or deployment was started.
+
+
+## 2026-12-25 — Ochre Foundry homepage visual refinement
+- Refined the main studio homepage on the isolated ochre-foundry-portal branch. The Kokvara Oath showcase now uses the existing repository artwork at /assets/kokvara-hero-background.png instead of relying on empty gradients alone.
+- Replaced the CSS-only diamond brand mark with the existing official Ochre emblem SVG in the header and footer.
+- Improved hero typography and spacing, studio feature cards, cinematic showcase overlays, journal panels, founder panel, CTA contrast, and mobile-specific image positioning.
+- Kept the homepage bilingual, retained all verified social destinations and existing page sections, and preserved the separate /account/ route (not added to the homepage navigation).
+- No new art placeholders, external paid assets, tracking scripts, Actions runs, or production deployment were added. Live visual screenshot QA is still pending because the separate Ochre Foundry Pages deployment has not been verified.
