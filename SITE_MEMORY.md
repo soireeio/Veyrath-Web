@@ -219,3 +219,11 @@ Updated: 2026-12-26
 - Added `serde_json = "1"` to the Tauri desktop dependencies. Renamed the Tauri setup closure parameter from `app` to `_app` while preserving the Windows debug deep-link registration, removing the release-build unused-variable warning without changing behavior.
 - Fix commits: `7a55d9cdc4198b3a4ca0918bbc4cde3c4106f39c` (Cargo dependency) and `a12f9bdf11f79889e6ad42a495bd6ef67aacf4a8` (warning cleanup).
 - Both changes match the Windows workflow's `desktop/**` push filter and therefore trigger follow-up Windows build runs. Compilation after the fix is **not yet verified**; do not claim the MSI/NSIS installers exist until a follow-up run completes successfully and the draft release contains both assets.
+
+
+## 2026-12-26 — Windows desktop runtime verification
+- Confirmed the Windows installer workflow run `51860367037` completed successfully on `windows-latest`; it produced MSI and NSIS installers and attached both to the draft prerelease `Ochre Platform v0.1.0`. The release remains a draft and unsigned.
+- Added `.github/workflows/ochre-platform-runtime-smoke.yml` to validate Windows installation, application-window startup, custom Ochre ID callback protocol registration/dispatch, and uninstall for both MSI and NSIS packages.
+- The first runtime workflow iterations could not download the draft assets: the public release download path did not resolve and the workflow token was denied access to the release-asset API. The workflow was changed to build the same branch source on `windows-latest` and test those locally generated installers, avoiding release-asset permissions and preserving the draft release.
+- Current runtime test run: `51863608989`, head `ff95f88efc485c6da3ca9a30893d7edc7fc331c2`. At the time of this note, the workflow is still in the MSI/NSIS build step; installation and launch results are not yet known.
+- **Ochre ID authentication is not verified by the protocol smoke test.** A real PKCE sign-in requires a controlled test mailbox to receive and open a single-use Supabase magic link. No real email, session exchange, or authenticated account test is claimed.
