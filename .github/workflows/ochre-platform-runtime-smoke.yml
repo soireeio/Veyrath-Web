@@ -1,0 +1,130 @@
+name: Ochre Platform — Windows Runtime Smoke Test
+
+on:
+  push:
+    branches:
+      - ochre-platform-desktop
+    paths:
+      - ".github/workflows/ochre-platform-runtime-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ochre-platform-runtime-smoke
+  cancel-in-progress: false
+
+jobs:
+  windows-runtime:
+    name: Install, launch and protocol smoke tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download the existing draft-release installers
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $downloadDir = Join-Path $env:RUNNER_TEMP "ochre-release"
+          New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
+          gh release download ochre-platform-v0.1.0 --repo soireeio/Veyrath-Web --pattern "Ochre.Platform_0.1.0_x64_en-US.msi" --pattern "Ochre.Platform_0.1.0_x64-setup.exe" --dir $downloadDir
+          $msi = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64_en-US.msi"
+          $nsis = Join-Path $downloadDir "Ochre.Platform_0.1.0_x64-setup.exe"
+          if (!(Test-Path $msi) -or !(Test-Path $nsis)) { throw "Both draft-release installers must be present." }
+          Write-Host "Both installer assets downloaded from the existing draft release."
+
+      - name: Install and launch MSI build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $msi = Join-Path $env:RUNNER_TEMP "ochre-release\Ochre.Platform_0.1.0_x64_en-US.msi"
+          $install = Start-Process msiexec.exe -ArgumentList @("/i", $msi, "/qn", "/norestart") -Wait -PassThru
+          if ($install.ExitCode -notin @(0, 3010)) { throw "MSI installation failed with exit code $($install.ExitCode)." }
+
+          $roots = @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)})
+          $exe = $null
+          foreach ($root in $roots) {
+            if ($root -and (Test-Path $root)) {
+              $exe = Get-ChildItem -LiteralPath $root -Filter "ochre-platform.exe" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($exe) { break }
+            }
+          }
+          if (!$exe) { throw "MSI installed, but ochre-platform.exe was not found in standard application locations." }
+
+          $app = Start-Process -FilePath $exe.FullName -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          do {
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited) { throw "Ochre Platform exited during MSI launch." }
+          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
+          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after MSI installation." }
+          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected MSI window title: $($app.MainWindowTitle)" }
+          Write-Host "PASS: MSI installed and Ochre Platform opened its main window."
+          Stop-Process -Id $app.Id -Force
+
+          $protocolKeys = @(
+            "Registry::HKEY_CURRENT_USER\Software\Classes\com.ochrefoundry.platform",
+            "Registry::HKEY_LOCAL_MACHINE\Software\Classes\com.ochrefoundry.platform"
+          )
+          if (!( $protocolKeys | Where-Object { Test-Path $_ } )) { throw "The Ochre ID custom URL protocol was not registered by the MSI installer." }
+          Start-Process "com.ochrefoundry.platform://auth/callback?error=access_denied"
+          Start-Sleep -Seconds 8
+          $forwarded = Get-Process -Name "ochre-platform" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$forwarded) { throw "The custom URL protocol did not start or forward to Ochre Platform." }
+          Write-Host "PASS: custom auth callback URL protocol is registered and dispatches to the app."
+          Stop-Process -Name "ochre-platform" -Force -ErrorAction SilentlyContinue
+
+          $uninstallRoots = @(
+            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+            "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
+            "Registry::HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+          )
+          $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue | Get-ItemProperty | Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } | Select-Object -First 1
+          if ($uninstall) {
+            $productCode = [regex]::Match($uninstall.UninstallString, "\{[0-9A-Fa-f-]{36}\}").Value
+            if ($productCode) {
+              $remove = Start-Process msiexec.exe -ArgumentList @("/x", $productCode, "/qn", "/norestart") -Wait -PassThru
+              if ($remove.ExitCode -notin @(0, 1605, 3010)) { throw "MSI uninstall failed with exit code $($remove.ExitCode)." }
+            }
+          }
+          Write-Host "MSI uninstall phase completed."
+
+      - name: Install and launch NSIS build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installer = Join-Path $env:RUNNER_TEMP "ochre-release\Ochre.Platform_0.1.0_x64-setup.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP "ochre-nsis-install"
+          $arguments = "/S /D=$installDir"
+          $setup = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "NSIS installation failed with exit code $($setup.ExitCode)." }
+
+          $exe = Get-ChildItem -LiteralPath $installDir -Filter "ochre-platform.exe" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!$exe) { throw "NSIS installed, but ochre-platform.exe was not found." }
+          $app = Start-Process -FilePath $exe.FullName -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          do {
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited) { throw "Ochre Platform exited during NSIS launch." }
+          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
+          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after NSIS installation." }
+          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected NSIS window title: $($app.MainWindowTitle)" }
+          Write-Host "PASS: NSIS installed and Ochre Platform opened its main window."
+          Stop-Process -Id $app.Id -Force
+
+          $uninstaller = Join-Path $installDir "uninstall.exe"
+          if (Test-Path $uninstaller) {
+            $remove = Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait -PassThru
+            if ($remove.ExitCode -ne 0) { throw "NSIS uninstall failed with exit code $($remove.ExitCode)." }
+          }
+          Write-Host "PASS: NSIS uninstall phase completed."
+
+      - name: Report authentication test boundary
+        shell: pwsh
+        run: |
+          Write-Host "LIMITATION: installer, app-window and custom-URI protocol checks do not prove a real Ochre ID login."
+          Write-Host "A real PKCE login requires a controlled test mailbox to receive and open a single-use Supabase magic link."
