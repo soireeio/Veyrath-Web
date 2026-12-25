@@ -1,0 +1,21 @@
+{
+  "id": "/platform/",
+  "name": "Ochre Foundry Platform",
+  "short_name": "Ochre",
+  "description": "Ochre Foundry player platform",
+  "lang": "tr",
+  "start_url": "/platform/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0c0d",
+  "theme_color": "#0b0c0d",
+  "icons": [
+    {
+      "src": "/assets/ochre-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
