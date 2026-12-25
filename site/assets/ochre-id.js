@@ -105,6 +105,42 @@
     });
   }
 
+  function renderEntitlements(entitlements, games) {
+    const list = $("#licenses-list");
+    list.replaceChildren();
+    if (!entitlements.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = copy(
+        "Bu Ochre ID hesabına henüz bir platform lisansı bağlanmamış. Steam ve Google Play satın alımları ilgili mağaza hesabında doğrulanır; hesap bağlantısı tamamlandığında burada görünür.",
+        "No platform license is linked to this Ochre ID yet. Steam and Google Play purchases are verified against their store accounts and will appear here after account linking."
+      );
+      list.append(empty);
+      return;
+    }
+
+    entitlements.forEach((entitlement) => {
+      const game = games.find((entry) => entry.game_id === entitlement.game_id);
+      const card = document.createElement("article");
+      card.className = "license-card";
+      const title = document.createElement("h4");
+      title.textContent = game ? game.title : entitlement.game_id;
+      const platform = document.createElement("p");
+      platform.textContent = entitlement.platform === "steam" ? "PC · Steam" : "Android · Google Play";
+      const state = document.createElement("span");
+      state.className = entitlement.status === "active" ? "license-state active" : "license-state revoked";
+      state.textContent = entitlement.status === "active"
+        ? copy("ÖMÜR BOYU LİSANS", "LIFETIME LICENSE")
+        : copy("GERİ ALINMIŞ", "REVOKED");
+      const term = document.createElement("p");
+      term.textContent = entitlement.expires_at
+        ? copy("Bitiş: ", "Expires: ") + new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", { dateStyle: "medium" }).format(new Date(entitlement.expires_at))
+        : copy("Tek seferlik satın alma · Süresiz erişim", "One-time purchase · Lifetime access");
+      card.append(title, platform, state, term);
+      list.append(card);
+    });
+  }
+
   async function loadPassport(user) {
     if (!user || activeUserId === user.id) return;
     activeUserId = user.id;
@@ -138,13 +174,15 @@
     $("#player-id").textContent = profile.player_id;
     $("#display-name").value = profile.display_name || "";
 
-    const [gamesResult, savesResult] = await Promise.all([
+    const [gamesResult, savesResult, entitlementsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
       client.from("ochre_cloud_saves").select("game_id,slot_key,revision,updated_at")
-        .eq("user_id", user.id).order("updated_at", { ascending: false })
+        .eq("user_id", user.id).order("updated_at", { ascending: false }),
+      client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at")
+        .eq("user_id", user.id).order("granted_at", { ascending: false })
     ]);
 
-    if (gamesResult.error || savesResult.error) {
+    if (gamesResult.error || savesResult.error || entitlementsResult.error) {
       setStatus("#dashboard-status",
         "Oyun veya bulut kayıt bilgileri alınamadı. Lütfen daha sonra tekrar dene.",
         "Could not load game or cloud-save information. Please try again later.");
@@ -153,6 +191,7 @@
 
     renderGames(gamesResult.data || [], savesResult.data || []);
     renderSaves(savesResult.data || [], gamesResult.data || []);
+    renderEntitlements(entitlementsResult.data || [], gamesResult.data || []);
     setStatus("#dashboard-status", "Ochre Passport hesabına bağlı.", "Ochre Passport is connected to your account.");
   }
 
