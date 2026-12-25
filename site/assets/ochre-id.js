@@ -213,10 +213,12 @@
       $("#stat-achievements").textContent = "0";
       return;
     }
-    const unlocked = new Set(unlocks.map((item) => item.game_id + ":" + item.achievement_key));
-    $("#stat-achievements").textContent = String(unlocks.length);
+    const unlocked = new Map(unlocks.map((item) => [item.game_id + ":" + item.achievement_key, item]));
+    const verifiedCount = unlocks.filter((item) => item.verification_status === "server_verified").length;
+    $("#stat-achievements").textContent = String(verifiedCount);
     catalogue.forEach((achievement) => {
-      const isUnlocked = unlocked.has(achievement.game_id + ":" + achievement.achievement_key);
+      const unlock = unlocked.get(achievement.game_id + ":" + achievement.achievement_key);
+      const isUnlocked = Boolean(unlock);
       const game = games.find((entry) => entry.game_id === achievement.game_id);
       const row = document.createElement("article");
       row.className = "achievement-row" + (isUnlocked ? " unlocked" : " locked");
@@ -234,7 +236,7 @@
       text.append(title, description, gameName);
       const status = document.createElement("span");
       status.className = "achievement-status";
-      status.textContent = isUnlocked ? copy("AÇILDI", "UNLOCKED") : copy("KİLİTLİ", "LOCKED");
+      status.textContent = !unlock ? copy("KİLİTLİ", "LOCKED") : unlock.verification_status === "server_verified" ? copy("DOĞRULANDI", "VERIFIED") : copy("BİLDİRİLDİ", "REPORTED");
       row.append(badge, text, status);
       list.append(row);
     });
