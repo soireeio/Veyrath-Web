@@ -73,3 +73,12 @@ Updated: 2026-12-25
 - Corrected password semantics: Supabase Auth password is the shared **Ochre ID account password**, not a Kokvara-only or per-game password. Kokvara Oath is the first planned game client for this shared sign-in. The UI and status messages now use this accurate terminology.
 - No unsupported functionality was added: game catalog continues to show development status; cloud saves remain explicitly pending until the database RPC and Godot client are verified.
 - No production deployment or GitHub Actions workflow was started. Changes are isolated to `ochre-foundry-portal`.
+
+
+## 2026-12-25 — Purchase entitlement foundation
+- Approved business model: Kokvara Oath is a one-time purchase with lifetime access on the platform where it was purchased. Ochre ID remains free. No default cross-buy between Steam and Google Play.
+- Applied Supabase migrations ochre_purchase_entitlements and ochre_purchase_catalog_and_policy to project uwzkkwzchgqrbhpgaott.
+- Added ochre_platform_accounts for server-verified Steam / Google Play account links, ochre_purchase_transactions for verified store transactions, and ochre_entitlements for platform-scoped lifetime ownership (expires_at IS NULL). RLS is enabled. Client roles cannot write transaction or entitlement rows; purchase transactions have an explicit deny policy. Authenticated users can read only their own linked accounts and entitlements.
+- Seeded the Kokvara Oath catalog record as in development with PC (Steam) and Android (Google Play) platform labels.
+- Ochre Passport now includes a Purchases section that displays only entitlements linked to the signed-in Ochre ID. It explicitly explains that store purchases remain tied to their store accounts until a verified account-link flow exists.
+- **Not complete:** Steam ownership verification, Google Play purchase-token verification, refund/revocation notifications, secure account linking, store product IDs, secret configuration, Godot client checks, and live purchase tests. No client-side purchase flag is trusted. No Actions or deployment was started.
