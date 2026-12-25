@@ -247,6 +247,8 @@
     list.replaceChildren();
     $("#stat-games").textContent = String(stats?.games_played || 0);
     $("#stat-playtime").textContent = formatDuration(stats?.total_playtime_seconds || 0);
+    $("#stat-level").textContent = "Lv. " + String(stats?.reported_level || 1);
+    $("#stat-xp").textContent = String(stats?.reported_xp || 0) + " XP";
     if (!sessions.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
@@ -306,7 +308,7 @@
       client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
       client.from("ochre_achievements").select("game_id,achievement_key,title,description,points,is_secret,is_active").eq("is_active", true).order("game_id"),
       client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
-      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked").eq("user_id", user.id).maybeSingle()
+      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked,reported_xp,reported_level").eq("user_id", user.id).maybeSingle()
     ]);
     if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult].some((result) => result.error)) {
       setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
