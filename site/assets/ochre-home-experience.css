@@ -1,40 +1,78 @@
-/* Ochre Foundry — full portal visual system */
-body{background:radial-gradient(ellipse at 8% 16%,#b86b3526,transparent 28%),radial-gradient(ellipse at 88% 22%,#397f8b20,transparent 25%),radial-gradient(ellipse at 78% 82%,#6d5a9a14,transparent 27%),linear-gradient(180deg,#090b0e,#0b1012 48%,#0b0c10)}
-header{box-shadow:0 12px 38px #0004}
-.brand-emblem{animation:portalDrift 7s ease-in-out infinite;filter:drop-shadow(0 0 18px #d98a4e55)}
-.hero:after{content:"";position:absolute;z-index:-1;inset:-18%;pointer-events:none;background:radial-gradient(ellipse at 72% 38%,#d98a4e1e,transparent 25%),radial-gradient(ellipse at 22% 78%,#4a9eaa1b,transparent 30%);animation:portalGlow 10s ease-in-out infinite}
-.hero-content{position:relative}
-.hero .eyebrow{color:#f0b66e}
-.hero h1 span{background:linear-gradient(100deg,#f1d5a8 4%,#e09a61 43%,#82c8bd 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-actions .button.primary{background:linear-gradient(115deg,#a65d34,#d58b50 52%,#6e9d91);border-color:#e4ad79;color:#fff8ef;box-shadow:0 12px 42px #a65d3435}
-.hero-actions .button:not(.primary){border-color:#6aa99e70;background:#101c1c;color:#d5eee8}
-.hero-actions .button:not(.primary):hover{background:#1b3431;border-color:#80cbbd}
-.eyebrow{color:#e8ad72}
-section#studio{background:linear-gradient(180deg,#10171a,#0d1115)}
-.studio-point:nth-child(1){--card-accent:#d9945e}
-.studio-point:nth-child(2){--card-accent:#7fc8bd}
-.studio-point:nth-child(3){--card-accent:#a995df}
-.studio-point{border-color:color-mix(in srgb,var(--card-accent) 36%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--card-accent) 10%,#151719),#0d1114 72%)}
-.studio-point:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,transparent,var(--card-accent),transparent);opacity:.8}
-.studio-point .point-no{color:var(--card-accent)}
-.studio-point:hover{border-color:var(--card-accent);box-shadow:0 20px 55px #0005,0 0 26px color-mix(in srgb,var(--card-accent) 13%,transparent)}
-.showcase{background:#080c10}
-.showcase-visual:after{border-color:#79b8aa66;box-shadow:inset 0 0 90px #4a8b8b12}
-.game-label{color:#c2eee3;border-color:#65b9a9;background:#10201edc}
-.game-title span{background:linear-gradient(100deg,#e8bd87,#e28d58 48%,#8bc9ba);-webkit-background-clip:text;background-clip:text;color:transparent}
-.game-links .button.primary{background:linear-gradient(110deg,#8d4e2e,#ca7d45 60%,#537f78);border-color:#e5a76e}
-.game-links .button:not(.primary){border-color:#79b8aa80;background:#101a1d}
-.journal-feature{border-color:#c8794355;background:radial-gradient(ellipse at 92% 8%,#c8794330,transparent 42%),linear-gradient(145deg,#211b18,#10171a)}
-.journal-aside{border-color:#62c7b766;background:radial-gradient(ellipse at 90% 0%,#62c7b71c,transparent 45%),#101719}
-.journal-aside .eyebrow{color:#7ed0c1}
-.social-list a,.footer-social a{transition:color .2s,transform .2s}
-.social-list a:hover,.footer-social a:hover{color:#8bd5c8;transform:translateX(4px)}
-.founder-panel{border-color:#a995df55;background:radial-gradient(ellipse at 10% 50%,#a995df24,transparent 45%),linear-gradient(110deg,#191622,#0d1115)}
-.founder-seal{border-color:#b19ae8a0;background:radial-gradient(circle,#46375d,#15121d 70%)}
-.founder-seal img{filter:drop-shadow(0 0 22px #b19ae866)}
-.contact-row{border-color:#d9945e66}
-.contact-row .button.primary{background:linear-gradient(110deg,#99522f,#d18b4e);border-color:#e9b47c}
-.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal:not(.is-visible){opacity:0;transform:translateY(28px)}
-.reveal.is-visible{opacity:1;transform:translateY(0)}
-@media(max-width:767px){.hero:after{inset:-5%;opacity:.65}.studio-point{padding-left:25px}.showcase-visual:after{border-color:#79b8aa55}.hero-actions .button,.game-links .button{min-height:52px}}
+/* Ochre Foundry — restrained editorial art direction */
+:root{--ochre-bg:#090a09;--ochre-panel:#10110f;--ochre-paper:#eeeae2;--ochre-muted:#aaa69d;--ochre-line:#e9dfcf28;--ochre-accent:#c58a55}
+body{background:#090a09;color:var(--ochre-paper)}
+header{background:rgba(8,9,8,.94);border-bottom:1px solid var(--ochre-line);box-shadow:none;backdrop-filter:blur(14px)}
+.brand-emblem{width:40px;height:40px;object-fit:contain;filter:none;animation:none}
+.brand{gap:12px}
+.brand-name{font-size:.9rem;letter-spacing:.22em;color:#f0ede6}
+.brand-sub{color:#9d978c;letter-spacing:.2em}
+.primary-nav a{color:#c3beb4}
+.primary-nav a:hover{color:var(--ochre-accent)}
+.lang,.menu-toggle{border:1px solid #e9dfcf36;background:transparent;color:#eeeae2}
+.hero{min-height:clamp(610px,82svh,850px);background:#090a09}
+.hero:before{inset:0;background:radial-gradient(ellipse at 74% 45%,#a66d3c22,transparent 34%),linear-gradient(110deg,#090a09 0%,#0d0d0b 56%,#090a09 100%);filter:none}
+.hero:after{inset:0;background:radial-gradient(ellipse at 82% 50%,#c58a5512,transparent 32%);opacity:1;mix-blend-mode:normal}
+.hero-content{max-width:850px;padding:120px 0 130px}
+.hero .eyebrow,.eyebrow{color:#c58a55}
+.hero h1{font-size:clamp(4rem,9.5vw,8.8rem);letter-spacing:-.06em}
+.hero h1 span,.game-title span{color:#d0a06e;background:none;-webkit-text-fill-color:initial}
+.hero-copy{color:#c3beb4;max-width:590px}
+.button{min-height:52px;border-radius:0;border:1px solid #c58a5580;background:transparent;color:#eeeae2;box-shadow:none;padding-inline:23px;letter-spacing:.12em}
+.button:hover{transform:translateY(-2px);background:#c58a5510;border-color:#d3a578;box-shadow:none}
+.button.primary{background:#b77b49;border-color:#b77b49;color:#100e0b;box-shadow:none}
+.button.primary:hover{background:#d09a69;border-color:#d09a69}
+section{border-color:var(--ochre-line)}
+#studio{background:transparent}
+.studio-grid{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ochre-line);border-bottom:1px solid var(--ochre-line);gap:0}
+.studio-point,.studio-point:nth-child(n){position:relative;padding:28px 32px 30px 0;border:0;border-radius:0;background:none;box-shadow:none}
+.studio-point+.studio-point{padding-left:32px;border-left:1px solid var(--ochre-line)}
+.studio-point:before{display:none}
+.studio-point .point-no{color:#c58a55}
+.studio-point h3{font:1.5rem Georgia,serif;color:#eeeae2}
+.studio-point p{color:#aaa69d}
+.showcase{background:#090a09;border:0}
+.showcase-visual{min-height:clamp(570px,68vw,760px);align-items:flex-end}
+.showcase-art{object-position:center 46%;opacity:.94;filter:saturate(.72) contrast(1.08)}
+.showcase-visual:before{background:linear-gradient(90deg,#080907f5 0%,#090a09d9 31%,#090a0980 58%,#090a0920 100%),linear-gradient(0deg,#080907f0 0%,transparent 68%)}
+.showcase-visual:after{inset:0;border:0;background:linear-gradient(90deg,#c58a550b,transparent 40%);opacity:1}
+.showcase-content{padding:100px 0 82px}
+.game-label{display:block;width:max-content;padding:0;border:0;background:none;color:#d0a06e;letter-spacing:.22em}
+.game-label:before{display:none}
+.game-title{font-size:clamp(3.8rem,9vw,7.8rem);color:#f0ede6}
+.game-description{color:#d1ccc3}
+.game-meta{color:#c0b7aa}
+.gallery{gap:3px;margin-top:3px}
+.gallery figure{border:0;background:#111}
+.gallery figure:after{border:0}
+.gallery img{filter:saturate(.72) brightness(.88)}
+.gallery figure:hover img{filter:saturate(.95) brightness(1)}
+#journal{background:#0b0c0a}
+.journal-grid{grid-template-columns:1.35fr .65fr;gap:0;border-top:1px solid var(--ochre-line);border-bottom:1px solid var(--ochre-line)}
+.journal-feature,.journal-aside{min-height:260px;padding:34px 36px;border:0;border-radius:0;background:none;box-shadow:none}
+.journal-feature{padding-left:0}
+.journal-aside{border-left:1px solid var(--ochre-line);padding-right:0}
+.journal-feature h3,.journal-aside h3{font:clamp(1.65rem,3vw,2.2rem)/1.2 Georgia,serif;color:#eeeae2}
+.journal-feature p{color:#aaa69d}
+.social-list{gap:16px}
+.social-list a{padding:4px 0;border:0;border-bottom:1px solid #c58a5555;border-radius:0;background:none;color:#d8c7b2}
+.social-list a:hover{border-color:#e0ae7b;background:none;color:#f2e8dc;transform:none}
+#founder{background:#090a09}
+.founder-panel{grid-template-columns:.5fr 1.5fr;gap:58px;padding:48px 0;border:0;border-top:1px solid var(--ochre-line);border-bottom:1px solid var(--ochre-line);border-radius:0;background:none;box-shadow:none}
+.founder-seal{min-height:220px;border:0;background:none;display:flex;align-items:center;justify-content:flex-start}
+.founder-seal img{width:clamp(110px,15vw,170px);filter:none}
+.founder-role{color:#c58a55}
+.founder-panel h2{color:#eeeae2}
+.founder-panel p{color:#aaa69d}
+#contact{padding-top:70px;padding-bottom:70px}
+.contact-row{padding:32px 0;border-top:1px solid var(--ochre-line);border-bottom:1px solid var(--ochre-line)}
+.contact-row h2{color:#eeeae2}
+footer{background:#070807;border-top:1px solid var(--ochre-line)}
+.footer-main{align-items:center}
+.footer-social{gap:20px}
+.footer-social a{color:#aaa69d}
+.footer-social a:hover{color:#e0ae7b;transform:none}
+.copyright{border-color:var(--ochre-line);color:#77736b}
+.reveal{transition:opacity .65s ease,transform .65s ease}
+@media(max-width:900px){.primary-nav{gap:14px}.primary-nav a{font-size:.59rem;letter-spacing:.1em}.studio-point,.studio-point:nth-child(n){padding-right:20px}.studio-point+.studio-point{padding-left:20px}.founder-panel{gap:30px}}
+@media(max-width:767px){.hero{min-height:690px}.hero-content{padding:100px 0 125px}.studio-grid{grid-template-columns:1fr;border-bottom:0}.studio-point,.studio-point:nth-child(n){padding:23px 0;border-bottom:1px solid var(--ochre-line)}.studio-point+.studio-point{padding-left:0;border-left:0}.showcase-visual{min-height:610px}.showcase-art{object-position:59% center}.showcase-visual:before{background:linear-gradient(90deg,#080907eF 0%,#090a09a8 62%,#090a0950 100%),linear-gradient(0deg,#080907f0 0%,transparent 70%)}.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:1/-1}.journal-grid{grid-template-columns:1fr}.journal-feature,.journal-aside{padding:26px 0}.journal-aside{border-left:0;border-top:1px solid var(--ochre-line)}.founder-panel{grid-template-columns:1fr;gap:18px;padding:32px 0}.founder-seal{min-height:100px}.founder-seal img{width:86px}.contact-row{align-items:flex-start}.footer-main{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.brand-emblem{width:34px;height:34px}.brand-name{font-size:.78rem}.hero h1{font-size:clamp(3.35rem,15vw,5rem)}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.showcase-content{padding-bottom:64px}.game-links{flex-direction:column}.game-links .button{width:100%}}
