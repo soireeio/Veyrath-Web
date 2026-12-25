@@ -65,3 +65,11 @@ Updated: 2026-12-25
 - Godot istemci entegrasyonu kaynak commit'i: `soireeio/Kokvara-Oath` main `4add7d1c23dcc4b218cff86dd02e974740a781a9`. Aktif istemci artık eski Veyrath tablo/RPC adlarını kullanmıyor; JSONB yükleme ve oyun/slot kapsamı eklendi. Gerçek bulut bağlantısı RPC migration uygulanana kadar BEKLİYOR.
 
 - Geçiş güvenliği: game repo commit 9ec76dd9d7e6a33150b1a79a5d75c463bc1807f8 ile yeni ortak cloud storage yolu doğrulanana kadar kapalı tutuldu; mevcut eski bulut kayıt senkronizasyonu korundu.
+
+
+## 2026-12-25 — Ochre ID portal UX clarification
+- Account area remains separate at `/account/`; the studio homepage navigation is unchanged.
+- Added in-account navigation for Overview, Profile, Games, and Cloud Saves so the signed-in passport reads as a player account hub rather than a single long form.
+- Corrected password semantics: Supabase Auth password is the shared **Ochre ID account password**, not a Kokvara-only or per-game password. Kokvara Oath is the first planned game client for this shared sign-in. The UI and status messages now use this accurate terminology.
+- No unsupported functionality was added: game catalog continues to show development status; cloud saves remain explicitly pending until the database RPC and Godot client are verified.
+- No production deployment or GitHub Actions workflow was started. Changes are isolated to `ochre-foundry-portal`.
