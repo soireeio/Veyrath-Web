@@ -125,3 +125,14 @@ Updated: 2026-12-25
 - `site/assets/ochre-mark.svg` tam kare 1024×1024 görünüm kutusuyla yeniden oluşturuldu; tam halka ve iç monogram tek parça, kırık beyaz `#eeeae2` olarak tanımlandı. Arka plan şeffaf bırakıldı.
 - Site ana sayfası, hesap ve kurucu stillerinde kullanılan kırık beyaz marka tonu mevcut koyu kömür zeminle eşleştirildi; bakır/kehribar yalnızca vurgu rengi olarak korunuyor.
 - Kaynak kod güncellemesi yapıldı; canlı dağıtım ve tarayıcı ekran görüntüsü doğrulaması yapılmadı. Actions başlatılmadı.
+
+
+
+## 2026-12-25 — Ochre Passport hesap merkezi UX yenilemesi
+- Kullanıcı hesabının Supercell benzeri, oyun odaklı ve premium bir oyuncu merkezi gibi görünmesi istendi; marka kimliği kopyalanmadan oyuncu profili hiyerarşisi güçlendirildi.
+- `site/account/index.html`: Passport kimlik alanı gerçek oyuncu profili başlığına dönüştürüldü; dinamik avatar baş harfleri, görünen ad, OCHRE oyuncu ID'si, e-posta ve hesap durumu alanları eklendi.
+- `site/assets/ochre-id.js`: Supabase `ochre_profiles.display_name` verisi profil başlığına aktarılıyor; ad kaydedildiğinde avatar baş harfleri ve görünen ad anında güncelleniyor. Auth, profil kaydetme, parola, katalog, lisans ve kayıt işlevleri korundu.
+- `site/assets/ochre-account.css`: koyu kömür/kırık beyaz/bakır renk sistemi içinde daha güçlü tipografi, daha belirgin Passport profil alanı, dairesel oyuncu avatarı, sade navigasyon ve mobil uyumlu hesap düzeni eklendi.
+- **Oyuncu seviyesi bilinçli olarak gösterilmedi:** Godot tarafında `experience` XP değişkeni var ancak doğrulanmış bir seviye/XP eşik sistemi, hesap profiline senkronizasyonu ve oyun HUD'ında kalıcı oyuncu adı/seviye bandı henüz yok. XP şu an yerel oyun ilerlemesinde; ortak Ochre Cloud yazımı da RPC doğrulaması beklediği için hesaplar arası ilerleme kaynağı olarak kullanılamaz.
+- **Godot içi Google Play Games benzeri overlay bu görevde uygulanmadı.** Mevcut hesap paneli e-posta/parola girişi ve bulut kayıt işlemlerini sunuyor; oyuncu adı/seviye HUD bileşeni bulunmuyor.
+- Kaynak kod kontrolleri yapıldı; canlı tarayıcı screenshot QA, Auth akış testi ve deployment yapılmadı. GitHub Actions başlatılmadı.
