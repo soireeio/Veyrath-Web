@@ -115,3 +115,5 @@ Updated: 2026-12-25
 - Kokvara Oath studio backlink now includes the official Ochre Foundry mark; removed the generic geometric placeholder from the game wordmark header.
 - Reference review: Larian Studios' official homepage uses a prominent game feature, direct game navigation, and editorial sections for games, studio, and careers; Remedy's official homepage leads with its creative mission and a concise games/news hierarchy. Adapted these principles without copying their layouts or brand assets.
 - Verification in this pass is source-level only; live browser screenshot QA and deployment remain pending. No Actions workflow was started.
+
+- Final refinement: added a single understated "Oyuncu hesabı / Player account" route to the studio navigation and footer so Ochre ID is discoverable without a dashboard tile. Added a mobile reduced-motion override to the homepage visual layer.
