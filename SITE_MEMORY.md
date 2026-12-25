@@ -57,4 +57,4 @@ Updated: 2026-12-25
 
 - Ek güvenlik sertleştirmesi: authenticated rolünün cloud-save `user_id`, `id`, `revision`, `created_at` ve `updated_at` alanlarını değiştirmesi engellendi; yalnızca oyun/slot/sürüm ve kayıt payload alanları yazılabilir. SQL doğrulaması `user_id` ve `revision` update yetkilerini false, `save_data` update yetkisini true döndürdü.
 - İkinci Supabase migration: `ochre_cloud_save_column_privileges` başarıyla uygulandı ve migration listesinde doğrulandı.
-- GitHub commit: `e7e2e5307cf0d22f53953ac954680d72b7d7e1d7` — Ochre ID ve oyuncu bulut altyapısı. İkinci migration ve bellek kaydı ayrı bir takip commit'iyle eklenecek.
+- GitHub commit: `e7e2e5307cf0d22f53953ac954680d72b7d7e1d7` — Ochre ID ve oyuncu bulut altyapısı. Takip commit'i `bca56cfc67ed15ab97d6c5c37c3a4783e4aac716` — cloud-save kolon yetkileri sertleştirmesi ve bellek kaydı.
