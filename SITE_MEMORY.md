@@ -92,3 +92,13 @@ Updated: 2026-12-25
 - No new art placeholders, external paid assets, tracking scripts, Actions runs, or production deployment were added. Live visual screenshot QA is still pending because the separate Ochre Foundry Pages deployment has not been verified.
 
 - Follow-up visual QA adjustment: the Kokvara Oath artwork and dark overlays extend to the full viewport width while the content remains on the centered max-width grid, avoiding side gutters around the cinematic showcase.
+
+
+## 2026-12-25 — Full Ochre Foundry portal visual redesign
+- Redesigned the portal visual language across the studio homepage, Ochre ID / Passport account portal, Kokvara Oath page integration layer, and founder profile.
+- Added shared motion/interaction tokens and a multicolor but restrained palette: copper/amber for studio identity, teal for cloud/service status, violet for Passport identity, green for game library, and gold for platform purchase entitlements.
+- Homepage now has stronger gradient lighting, animated brand emblem, accent-colored studio cards, richer CTA buttons, and refined reveal transitions. Existing bilingual content, navigation, artwork, metadata, and the isolated /account route remain intact.
+- Account portal now has a five-part ecosystem navigation rail (Ochre ID, Passport, Play, Cloud, Store License) linked to the existing sections. Each system surface has a distinct accent color. Existing auth, Supabase client logic, entitlement display, and honest pending states are preserved.
+- Founder profile rebuilt as a responsive studio-branded page with animated emblem/orbits, color-coded value cards, social links, and existing Person/Organization structured data.
+- Kokvara Oath page receives the shared interaction layer while retaining its separate steppe/bronze art direction and existing game-specific CSS.
+- No production deployment, Actions run, or live screenshot verification was started. Changes remain isolated to ochre-foundry-portal.
