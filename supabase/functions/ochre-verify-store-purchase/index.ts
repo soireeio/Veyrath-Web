@@ -303,11 +303,11 @@ Deno.serve(async (request: Request) => {
       if (!/^(?:[a-fA-F0-9]{64,8192})$/.test(ticket)) return response(400, { error: "invalid_steam_ticket" }, origin);
       const result = await verifySteam(ticket);
       const platformAccountId = result.steamId;
-      await linkPlatformAccount(admin, userData.user.id, "steam", platformAccountId);
       if (!result.owns) {
         await revokeEntitlement(admin, "steam", platformAccountId, gameId);
         return response(403, { error: "steam_ownership_not_found", platform: "steam" }, origin);
       }
+      await linkPlatformAccount(admin, userData.user.id, "steam", platformAccountId);
       const appId = result.appId;
       const externalId = "steam:" + appId + ":" + result.steamId;
       await grantEntitlement(admin, {
