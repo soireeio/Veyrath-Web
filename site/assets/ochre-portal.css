@@ -1,0 +1,17 @@
+:root{--portal-copper:#c87943;--portal-amber:#f0b66e;--portal-teal:#62c7b7;--portal-blue:#83a9ed;--portal-violet:#b19ae8;--portal-rose:#dc8d91;--portal-ink:#090b0e}
+::selection{background:#d88b55;color:#111}
+a,button{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--portal-amber,#f0b66e);outline-offset:4px}
+a{transition:color .22s ease}
+.button,.btn,button.button{position:relative;isolation:isolate;overflow:hidden;transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease}
+.button:after,.btn:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff20 48%,transparent 74%);transform:translateX(-130%);transition:transform .55s ease}
+.button:hover:after,.btn:hover:after{transform:translateX(130%)}
+.button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0005}
+input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--portal-teal)!important;box-shadow:0 0 0 3px #62c7b71c}
+.card,.panel,.studio-point,.journal-feature,.journal-aside,.account-card,.passport-card,.game-card,.save-card,.license-card{transition:border-color .28s,transform .28s,box-shadow .28s}
+@keyframes portalGlow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes portalDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
+@keyframes portalShimmer{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes portalRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
