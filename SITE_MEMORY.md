@@ -104,3 +104,14 @@ Updated: 2026-12-25
 - No production deployment, Actions run, or live screenshot verification was started. Changes remain isolated to ochre-foundry-portal.
 
 - Follow-up interaction pass: founder profile now has a working TR/EN toggle; ecosystem rail routes signed-out visitors to the Ochre ID sign-in panel and signed-in visitors to their selected Passport/Play/Cloud/License section.
+
+
+## 2026-12-25 — Professional visual correction / editorial art direction
+- Replaced the generic circle-cross placeholder with a clean, light-on-transparent Ochre Foundry monogram based on the studio's supplied official branding artwork in Kokvara Oath assets.
+- Removed the previous multicolor system: Ochre Foundry now uses a restrained charcoal / warm ivory / ochre palette with copper as the only accent. Teal, violet, and green are no longer used as decorative page colors.
+- Homepage changed from colored boxed components to editorial layout: open typographic hero, unboxed three-column studio principles, full-bleed Kokvara Oath artwork, divider-led journal, and an unboxed founder feature. Existing game art remains the visual focal point.
+- Ochre ID / Passport changed from tile navigation and colored dashboard cards to plain service links, a single focused sign-in surface, quiet section navigation, and line-based library/license/save rows. Existing Supabase/auth and entitlement code retained.
+- Founder profile now uses the same restrained palette, a clear logo placement, typographic hierarchy, and open columns instead of colored cards/orbit decoration.
+- Kokvara Oath studio backlink now includes the official Ochre Foundry mark; removed the generic geometric placeholder from the game wordmark header.
+- Reference review: Larian Studios' official homepage uses a prominent game feature, direct game navigation, and editorial sections for games, studio, and careers; Remedy's official homepage leads with its creative mission and a concise games/news hierarchy. Adapted these principles without copying their layouts or brand assets.
+- Verification in this pass is source-level only; live browser screenshot QA and deployment remain pending. No Actions workflow was started.
