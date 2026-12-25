@@ -20,3 +20,46 @@
 .license-state.revoked{color:#d78a7f}
 #purchases-section{scroll-margin-top:24px}
 @media(max-width:560px){.license-list{grid-template-columns:1fr}}
+
+/* Ochre ecosystem — color-coded service surfaces */
+body{background:radial-gradient(ellipse at 8% 10%,#c8794328,transparent 28%),radial-gradient(ellipse at 92% 22%,#62c7b71c,transparent 28%),radial-gradient(ellipse at 68% 86%,#a995df17,transparent 30%),linear-gradient(180deg,#0a0c10,#0c1115 70%,#0b0d12)}
+.account-header{border-color:#c8794350}
+.account-header nav a:hover{color:#7ed0c1}
+.account-intro h1 em{background:linear-gradient(100deg,#f0b66e,#dc8c58 50%,#79cabb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.account-intro .eyebrow{color:#7ed0c1}
+.service-line{color:#d9b27e}
+.ecosystem-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:30px}
+.ecosystem-chip{--chip:#d9945e;position:relative;min-height:94px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:13px 15px 13px 18px;overflow:hidden;text-decoration:none;border:1px solid color-mix(in srgb,var(--chip) 48%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--chip) 13%,#101316),#0d1115 78%);transition:transform .24s,border-color .24s,box-shadow .24s}
+.ecosystem-chip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--chip)}
+.ecosystem-chip:after{content:"";position:absolute;width:95px;height:95px;right:-44px;bottom:-52px;border:1px solid color-mix(in srgb,var(--chip) 38%,transparent);border-radius:50%;box-shadow:0 0 0 12px color-mix(in srgb,var(--chip) 7%,transparent),0 0 0 25px color-mix(in srgb,var(--chip) 4%,transparent)}
+.ecosystem-chip:hover{transform:translateY(-3px);border-color:var(--chip);box-shadow:0 12px 28px #0005}
+.ecosystem-chip span{font-size:.54rem;letter-spacing:.18em;color:var(--chip)}
+.ecosystem-chip strong{font:1.02rem Georgia,serif;color:#f1e8dc}
+.ecosystem-chip small{font-size:.62rem;color:#aaaeb0}
+.ecosystem-chip.identity{--chip:#d9945e}.ecosystem-chip.passport{--chip:#b19ae8}.ecosystem-chip.play{--chip:#83c6a0}.ecosystem-chip.cloud{--chip:#62c7b7}.ecosystem-chip.store{--chip:#e8b66f}
+.account-card{--system:#62c7b7;border-color:#62c7b766;background:radial-gradient(ellipse at 100% 0%,#62c7b71c,transparent 44%),linear-gradient(145deg,#151d1e,#0d1115 72%)}
+.account-card:before{background:linear-gradient(90deg,#62c7b7,#83a9ed,transparent)}
+.passport-card{border-color:#b19ae866;background:radial-gradient(ellipse at 95% 0%,#a995df1b,transparent 36%),linear-gradient(145deg,#191622,#0e1117 72%)}
+.passport-card:before{background:linear-gradient(90deg,#b19ae8,#d9945e,transparent)}
+.passport-nav{border-color:#a995df50;background:#0b0d13}
+.passport-nav a:hover,.passport-nav a:focus-visible{border-color:#b19ae8;background:#a995df18;color:#e7dcff}
+.identity-panel{border-color:#b19ae855;background:linear-gradient(110deg,#1d1830,#10141a)}
+.identity-mark{border-color:#b19ae8;color:#c8b6f2;background:#a995df12}
+.passport-section:nth-of-type(1){border-color:#b19ae844}
+.game-card{border-color:#83c6a055;background:linear-gradient(145deg,#14221c,#0c1111)}
+.game-card:hover{transform:translateY(-3px);border-color:#83c6a0;box-shadow:0 14px 32px #0005}
+.game-state{color:#9bdcb4}
+.license-card{border-color:#e8b66f66;background:linear-gradient(145deg,#292014,#111214)}
+.license-card:hover{transform:translateY(-3px);border-color:#f0c47f}
+.license-state.active{color:#f0c47f}
+.save-card{border-color:#62c7b766;background:linear-gradient(145deg,#112321,#0c1114)}
+.save-card:hover{transform:translateY(-3px);border-color:#7ed9c9}
+.account-footnote{border-color:#62c7b744}
+.account-footnote .footnote-mark{color:#7ed9c9}
+.button.primary{background:linear-gradient(110deg,#236e68,#367d86 58%,#536b9a);border-color:#82d5c8;color:#f5fffd;box-shadow:0 10px 28px #246e6830}
+.button.primary:hover{background:linear-gradient(110deg,#2b8279,#468f9c 58%,#657fb4)}
+.button:not(.primary){border-color:#a995df66;background:#191626;color:#e6dcff}
+.button:not(.primary):hover{border-color:#c4b1f2;background:#27203b}
+.account-footer{border-color:#c8794350}
+@media(max-width:850px){.ecosystem-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ecosystem-rail{grid-template-columns:1fr 1fr;gap:7px}.ecosystem-chip{min-height:86px;padding:11px 10px 11px 13px}.ecosystem-chip strong{font-size:.92rem}.ecosystem-chip small{font-size:.55rem}.ecosystem-chip:last-child{grid-column:1/-1}}
