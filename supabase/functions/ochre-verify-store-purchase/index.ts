@@ -20,7 +20,7 @@ function response(status: number, payload: Record<string, unknown>, origin: stri
     "X-Content-Type-Options": "nosniff",
   });
   if (origin && allowedOrigins.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
-  return new Response(JSON.stringify(payload), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(payload), { status, headers });
 }
 
 function base64Url(bytes: Uint8Array): string {
@@ -107,12 +107,10 @@ async function verifySteam(ticket: string) {
   const appId = Deno.env.get("STEAM_APP_ID");
   if (!publisherKey || !appId || !/^\d{1,10}$/.test(appId)) throw new Error("steam_provider_not_configured");
 
-  const authBody = new URLSearchParams({ key: publisherKey, appid: appId, ticket });
-  const authResponse = await fetch("https://partner.steam-api.com/ISteamUserAuth/AuthenticateUserTicket/v1/", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: authBody,
-  });
+  const identity = Deno.env.get("STEAM_TICKET_IDENTITY") || "ochre-foundry";
+  const authUrl = new URL("https://partner.steam-api.com/ISteamUserAuth/AuthenticateUserTicket/v1/");
+  authUrl.search = new URLSearchParams({ key: publisherKey, appid: appId, ticket, identity }).toString();
+  const authResponse = await fetch(authUrl);
   if (!authResponse.ok) throw new Error("steam_ticket_service_unavailable");
   const authJson = await authResponse.json();
   const params = authJson?.response?.params;
@@ -160,7 +158,7 @@ async function verifyGooglePlay(purchaseToken: string, expectedAccountId: string
   const purchase = await purchaseResponse.json();
   const lineItems = Array.isArray(purchase.productLineItem) ? purchase.productLineItem : [];
   const hasProduct = lineItems.some((line: Record<string, unknown>) => line.productId === productId);
-  const purchaseState = String(purchase.purchaseState || "");
+  const purchaseState = String(purchase.purchaseStateContext?.purchaseState || "");
   const accountId = String(purchase.obfuscatedExternalAccountId || "");
   if (!hasProduct) throw new Error("google_product_mismatch");
   if (accountId !== expectedAccountId) throw new Error("google_account_binding_mismatch");
@@ -331,8 +329,8 @@ Deno.serve(async (request: Request) => {
       const expectedAccountId = await sha256Hex("ochre:" + userData.user.id);
       const result = await verifyGooglePlay(purchaseToken, expectedAccountId);
       const platformAccountId = result.accountId;
-      if (result.purchaseState !== "PURCHASED" && result.purchaseState !== "PURCHASE_STATE_PURCHASED") {
-        if (result.purchaseState === "CANCELLED" || result.purchaseState === "PURCHASE_STATE_CANCELLED") {
+      if (result.purchaseState !== "PURCHASED") {
+        if (result.purchaseState === "CANCELLED") {
           await revokeEntitlement(admin, "google_play", platformAccountId, gameId);
         }
         return response(409, { error: "google_purchase_not_completed", purchase_state: result.purchaseState }, origin);
