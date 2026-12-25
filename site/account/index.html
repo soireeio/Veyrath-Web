@@ -62,7 +62,7 @@
       <div><div class="card-kicker">02 / OCHRE PASSPORT</div><h2 id="passport-title" data-tr="Oyuncu pasaportun." data-en="Your player passport.">Oyuncu pasaportun.</h2></div>
       <button class="button subtle" id="sign-out" type="button" data-tr="Çıkış yap" data-en="Sign out">Çıkış yap</button>
     </div>
-    <nav class="passport-nav" aria-label="Hesap bölümleri"><a href="#identity-section" data-tr="Genel bakış" data-en="Overview">Genel bakış</a><a href="#profile-form" data-tr="Profil" data-en="Profile">Profil</a><a href="#games-section" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a href="#purchases-section" data-tr="Satın alımlar" data-en="Purchases">Satın alımlar</a><a href="#cloud-section" data-tr="Bulut kayıtları" data-en="Cloud saves">Bulut kayıtları</a></nav>
+    <nav class="passport-nav" aria-label="Hesap bölümleri"><a href="#identity-section" data-tr="Genel bakış" data-en="Overview">Genel bakış</a><a href="#profile-form" data-tr="Profil" data-en="Profile">Profil</a><a href="#games-section" data-tr="Oyunlar" data-en="Games">Oyunlar</a><a href="#purchases-section" data-tr="Satın alımlar" data-en="Purchases">Satın alımlar</a><a href="#cloud-section" data-tr="Bulut kayıtları" data-en="Cloud saves">Bulut kayıtları</a><a href="#friends-section" data-tr="Arkadaşlar" data-en="Friends">Arkadaşlar</a><a href="#achievements-section" data-tr="Başarımlar" data-en="Achievements">Başarımlar</a><a href="#history-section" data-tr="Oyun geçmişi" data-en="Game history">Oyun geçmişi</a></nav>
     <div class="identity-panel" id="identity-section">
       <div class="player-avatar" id="passport-player-avatar" aria-hidden="true">O</div>
       <div class="identity-copy">
@@ -72,6 +72,12 @@
         <small id="account-email"></small>
       </div>
       <span class="profile-status" data-tr="HESAP AKTİF" data-en="ACCOUNT ACTIVE">HESAP AKTİF</span>
+    </div>
+
+    <div class="player-stats" aria-label="Oyuncu istatistikleri">
+      <div><strong id="stat-games">0</strong><span data-tr="OYUN" data-en="GAMES">OYUN</span></div>
+      <div><strong id="stat-achievements">0</strong><span data-tr="BAŞARIM" data-en="ACHIEVEMENTS">BAŞARIM</span></div>
+      <div><strong id="stat-playtime">0 sa</strong><span data-tr="OYUN SÜRESİ" data-en="PLAY TIME">OYUN SÜRESİ</span></div>
     </div>
     <form class="profile-form" id="profile-form">
       <label for="display-name" data-tr="Görünen ad" data-en="Display name">Görünen ad</label>
@@ -101,12 +107,33 @@
       <div class="section-heading"><span>06 / OCHRE CLOUD</span><h3 data-tr="Bulut kayıtların." data-en="Your cloud saves.">Bulut kayıtların.</h3></div>
       <div class="save-list" id="saves-list"><p class="loading-copy" data-tr="Kayıtlar yükleniyor…" data-en="Loading saves…">Kayıtlar yükleniyor…</p></div>
     </div>
+
+    <div class="passport-section" id="friends-section">
+      <div class="section-heading"><span>07 / OCHRE SOCIAL</span><h3 data-tr="Oyuncu arkadaşların." data-en="Your player friends.">Oyuncu arkadaşların.</h3></div>
+      <form class="friend-search-form" id="friend-search-form">
+        <label for="friend-player-id" data-tr="Oyuncu ID'si ile bul" data-en="Find by player ID">Oyuncu ID'si ile bul</label>
+        <div class="friend-search-row"><input id="friend-player-id" name="player-id" type="text" maxlength="14" placeholder="OCH-XXXXXXXXXX" autocomplete="off" required><button class="button" type="submit" data-tr="İstek gönder" data-en="Send request">İstek gönder</button></div>
+        <p class="form-hint" data-tr="Arkadaş eklemek için oyuncunun OCH- kimliğini kullan." data-en="Use the player's OCH- ID to send a friend request.">Arkadaş eklemek için oyuncunun OCH- kimliğini kullan.</p>
+        <p class="status-message" id="friend-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="friend-list" id="friends-list"><p class="loading-copy">Arkadaşlar yükleniyor…</p></div>
+    </div>
+    <div class="passport-section" id="achievements-section">
+      <div class="section-heading"><span>08 / OCHRE ACHIEVEMENTS</span><h3 data-tr="Başarımların." data-en="Your achievements.">Başarımların.</h3></div>
+      <div class="achievement-list" id="achievements-list"><p class="loading-copy">Başarımlar yükleniyor…</p></div>
+      <p class="form-hint" data-tr="İstemciden bildirilen başarımlar doğrulanmış rozet sayılmaz. Resmî doğrulama, oyun sunucusu entegrasyonu tamamlandığında etkinleşecek." data-en="Client-reported achievements are not verified badges. Official verification will be enabled after game-server integration.">İstemciden bildirilen başarımlar doğrulanmış rozet sayılmaz. Resmî doğrulama, oyun sunucusu entegrasyonu tamamlandığında etkinleşecek.</p>
+    </div>
+    <div class="passport-section" id="history-section">
+      <div class="section-heading"><span>09 / PLAYER HISTORY</span><h3 data-tr="Oyun geçmişin." data-en="Your game history.">Oyun geçmişin.</h3></div>
+      <div class="activity-list" id="activity-list"><p class="loading-copy">Oyun geçmişi yükleniyor…</p></div>
+      <p class="form-hint" data-tr="Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; mağaza veya platform tarafından doğrulanmış süre değildir." data-en="Play time and session records are reported by the game client; they are not verified by a store or platform.">Oyun süresi ve oturum kayıtları, oyun istemcisinin bildirdiği verilerdir; they are not verified by a store or platform.</p>
+    </div>
     <p class="status-message dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
   </section>
 
   <aside class="account-footnote">
     <span class="footnote-mark">✳</span>
-    <p data-tr="Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez." data-en="One Ochre ID lets you use the same player identity across different games. Each game's save data is isolated; one game cannot access another game's data.">Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez.</p>
+    <p data-tr="Tek bir Ochre ID, farklı Ochre oyunlarında ortak oyuncu kimliğini kullanmanı sağlar. Arkadaşlar, başarımlar ve oyun geçmişi hesapta toplanır. Oyun istemcisinden gelen veriler doğrulanana kadar ayrıca işaretlenir." data-en="One Ochre ID lets you use the same player identity across different games. Each game's save data is isolated; one game cannot access another game's data.">Tek bir Ochre ID, farklı oyunlarda aynı oyuncu kimliğini kullanmanı sağlar. Her oyunun kayıt verisi birbirinden ayrı tutulur; bir oyunun kaydı başka bir oyunun verisine erişemez.</p>
   </aside>
 </main>
 <script>
