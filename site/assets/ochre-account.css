@@ -198,3 +198,53 @@ body{background:#090a09;color:#eeeae2}
  .account-footer{width:calc(100% - 32px)}
 }
 @media(prefers-reduced-motion:reduce){.ecosystem-chip,.button{transition:none!important}}
+
+/* Ochre Player Network — social, achievements and activity */
+.player-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 26px;border-top:1px solid #e9dfcf28;border-bottom:1px solid #e9dfcf28}
+.player-stats>div{display:flex;flex-direction:column;gap:6px;padding:17px 16px 17px 0}
+.player-stats>div+div{padding-left:18px;border-left:1px solid #e9dfcf28}
+.player-stats strong{font:500 clamp(1.3rem,2.7vw,2rem)/1 Georgia,serif;color:#eeeae2}
+.player-stats span{font-size:.5rem;letter-spacing:.15em;color:#9c958a}
+.friend-search-form{max-width:660px;margin:10px 0 22px}
+.friend-search-form label{display:block;margin-bottom:9px;font-size:.62rem;letter-spacing:.15em;color:#c5b9a8;text-transform:uppercase}
+.friend-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.friend-search-row input{width:100%;min-height:50px;padding:0 14px;background:#10110f;border:1px solid #e9dfcf35;color:#eeeae2;font-size:.85rem;letter-spacing:.08em}
+.friend-search-row input:focus{outline:1px solid #c58a55;border-color:#c58a55}
+.friend-search-row .button{min-width:130px}
+.friend-list,.achievement-list,.activity-list{display:grid;grid-template-columns:1fr;gap:0}
+.friend-row,.achievement-row,.activity-row{display:flex;align-items:center;gap:16px;min-height:72px;padding:14px 0;border-bottom:1px solid #e9dfcf28}
+.friend-identity{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.friend-identity strong,.activity-row strong{font:500 1rem Georgia,serif;color:#eeeae2;overflow-wrap:anywhere}
+.friend-identity small,.activity-row small{font-size:.62rem;color:#9c958a;letter-spacing:.05em}
+.friend-state,.achievement-status{font-size:.5rem;letter-spacing:.12em;color:#c58a55;white-space:nowrap}
+.friend-actions{display:flex;align-items:center;gap:12px}
+.text-action{min-height:40px;padding:0 5px;border:0;border-bottom:1px solid #c58a5570;background:none;color:#d6b28e;font-size:.62rem;cursor:pointer}
+.text-action:hover{color:#fff0dc;border-color:#fff0dc}
+.text-action:disabled{opacity:.5;cursor:wait}
+.achievement-row{gap:15px}
+.achievement-symbol{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #c58a5545;color:#c58a55;font-size:1.2rem}
+.achievement-row.locked .achievement-symbol{border-color:#e9dfcf25;color:#706b63}
+.achievement-copy{flex:1;min-width:0}
+.achievement-copy strong{font:500 1rem Georgia,serif;color:#eeeae2}
+.achievement-copy p{margin:5px 0 3px;color:#aaa69d;font-size:.72rem;line-height:1.6}
+.achievement-copy small{font-size:.58rem;color:#8d877d;letter-spacing:.06em}
+.achievement-row.locked .achievement-copy strong{color:#aaa69d}
+.activity-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.activity-row strong{grid-column:1}
+.activity-row span{grid-column:1;color:#9c958a;font-size:.65rem}
+.activity-row small{grid-column:2;grid-row:1/3;align-self:center;color:#d2a06e}
+#friends-section,#achievements-section,#history-section{scroll-margin-top:24px}
+@media(max-width:560px){
+ .player-stats>div{padding:14px 8px 14px 0}
+ .player-stats>div+div{padding-left:10px}
+ .player-stats span{font-size:.43rem;letter-spacing:.1em}
+ .friend-search-row{grid-template-columns:1fr}
+ .friend-search-row .button{width:100%}
+ .friend-row{align-items:flex-start;flex-wrap:wrap;gap:8px 12px}
+ .friend-state{margin-left:auto}
+ .friend-actions{width:100%;justify-content:flex-end}
+ .achievement-row{gap:10px}
+ .achievement-symbol{flex-basis:32px;width:32px;height:32px}
+ .achievement-status{font-size:.44rem}
+ .activity-row{gap:4px 8px}
+}
