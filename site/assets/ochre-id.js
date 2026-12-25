@@ -243,10 +243,8 @@
   function renderActivity(sessions, games) {
     const list = $("#activity-list");
     list.replaceChildren();
-    const totalSeconds = sessions.reduce((sum, item) => sum + Number(item.duration_seconds || 0), 0);
-    const played = new Set(sessions.map((item) => item.game_id));
-    $("#stat-games").textContent = String(played.size);
-    $("#stat-playtime").textContent = formatDuration(totalSeconds);
+    $("#stat-games").textContent = String(stats?.games_played || 0);
+    $("#stat-playtime").textContent = formatDuration(stats?.total_playtime_seconds || 0);
     if (!sessions.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
@@ -298,16 +296,17 @@
     $("#passport-player-name").textContent = passportName;
     $("#passport-player-avatar").textContent = initialsFor(passportName) || "O";
 
-    const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult] = await Promise.all([
+    const [gamesResult, savesResult, entitlementsResult, friendsResult, sessionsResult, catalogueResult, unlocksResult, statsResult] = await Promise.all([
       client.from("ochre_game_catalog").select("game_id,title,status,platforms").order("title"),
       client.from("ochre_cloud_saves").select("game_id,slot_key,revision,updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
       client.from("ochre_entitlements").select("game_id,platform,status,granted_at,expires_at").eq("user_id", user.id).order("granted_at", { ascending: false }),
       client.from("ochre_friends").select("id,requester_id,addressee_id,status,created_at").or("requester_id.eq." + user.id + ",addressee_id.eq." + user.id).order("created_at", { ascending: false }),
-      client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(30),
+      client.from("ochre_game_sessions").select("game_id,platform,started_at,ended_at,duration_seconds").eq("user_id", user.id).order("started_at", { ascending: false }).limit(10),
       client.from("ochre_achievements").select("game_id,achievement_key,title,description,points,is_secret,is_active").eq("is_active", true).order("game_id"),
-      client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false })
+      client.from("ochre_user_achievements").select("game_id,achievement_key,verification_status,unlocked_at").eq("user_id", user.id).order("unlocked_at", { ascending: false }),
+      client.from("ochre_player_stats").select("games_played,total_playtime_seconds,session_count,last_played_at,achievements_unlocked").eq("user_id", user.id).maybeSingle()
     ]);
-    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult].some((result) => result.error)) {
+    if ([gamesResult,savesResult,entitlementsResult,friendsResult,sessionsResult,catalogueResult,unlocksResult,statsResult].some((result) => result.error)) {
       setStatus("#dashboard-status", "Oyuncu ağı verileri alınamadı. Veritabanı izinlerini kontrol etmek gerekiyor.", "Could not load player-network data. Database permissions need to be checked.");
       return;
     }
@@ -327,7 +326,7 @@
     renderEntitlements(entitlementsResult.data || [], games);
     renderFriends(friends, friendProfiles, user.id);
     renderAchievements(unlocksResult.data || [], catalogueResult.data || [], games);
-    renderActivity(sessionsResult.data || [], games);
+    renderActivity(sessionsResult.data || [], games, statsResult.data || null);
     setStatus("#dashboard-status", "Ochre ID oyuncu ağına bağlandı.", "Connected to the Ochre ID player network.");
   }
 
