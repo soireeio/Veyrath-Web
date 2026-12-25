@@ -236,3 +236,5 @@ Updated: 2026-12-26
 - Changed the runtime smoke workflow to manual `workflow_dispatch` only. Editing the workflow no longer silently launches another Windows build; the user must explicitly say `PİPELİNE BAŞLAT`.
 - Fix commits: `379f0c04` (bounded MSI/NSIS executable resolution and MSI timeout/logging), `ca1bf931` (manual-only workflow trigger).
 - The already-running run `51863608989` belongs to the previous workflow revision and may continue until its existing job timeout; the available GitHub connector exposes no Actions-run cancellation operation. No replacement pipeline was started. The updated workflow itself has not yet been runtime-tested.
+
+- Follow-up source review caught and corrected a PowerShell escaping issue in the first workflow edit; the Program Files (x86) environment-variable expression now uses valid PowerShell syntax. The MSI timeout check also verifies whether the process is still present after the bounded wait. Follow-up commit: `10d51bee`.
