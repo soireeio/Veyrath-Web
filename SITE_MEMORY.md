@@ -191,3 +191,11 @@ Updated: 2026-12-25
 - Commits: `4087f648` helper, `61fff9fb` tests, `71382ed0` Edge Function fix; documentation and memory commits follow.
 - Verification: focused Node tests passed (5/5). Supabase project `uwzkkwzchgqrbhpgaott` is ACTIVE_HEALTHY, but `list_edge_functions` returned an empty list. The purchase verification function is not deployed. Provider credentials / product identifiers remain unconfigured; no production purchase flow is claimed.
 - No GitHub Actions workflow, Pages deployment, Supabase Edge Function deployment, or live purchase test was started.
+
+
+## 2026-12-26 — Godot Ochre purchase client handoff
+- Kokvara Oath `main` now contains the first client-side entitlement integration: `scripts/ochre_purchase.gd`, `VeyrathPurchase` autoload, account-panel license status/refresh, and authenticated calls to this portal's `ochre-verify-store-purchase` endpoint.
+- The client reads only the signed-in user's active platform-scoped lifetime entitlement. The development build is not purchase-locked.
+- Native Steamworks ticket and Android Google Play BillingClient bridges are still absent; this client accepts real provider proofs but does not fabricate them.
+- Five source-contract tests were added to the game repository but have not been executed. No Godot parser/runtime, device, Steam, purchase, or live Edge Function test is claimed.
+- Game repo commits: `77ef94f0` service, `ba4706e3` account UI, `ded9c7e5` autoload, `64b6b157` project memory. Portal Edge Function remains undeployed; Supabase function listing was empty at the latest check.
