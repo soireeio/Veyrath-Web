@@ -31,6 +31,11 @@
       "msi",
       "nsis"
     ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      }
+    },
     "category": "Game",
     "shortDescription": "Ochre Foundry player platform",
     "longDescription": "The Ochre Foundry player hub for Ochre ID, game discovery and platform library.",
