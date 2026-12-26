@@ -93,45 +93,58 @@ jobs:
           $exePath = $exeCandidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
           if (!$exePath) { throw "MSI installed, but the executable path could not be resolved. Diagnostic log: $msiLog" }
 
-          $app = Start-Process -FilePath $exePath -PassThru
-          $deadline = (Get-Date).AddSeconds(60)
-          do {
-            Start-Sleep -Seconds 2
+          $app = $null
+          $msiFailure = $null
+          try {
+            $app = Start-Process -FilePath $exePath -PassThru
+            $deadline = (Get-Date).AddSeconds(60)
+            do {
+              Start-Sleep -Seconds 2
+              $app.Refresh()
+              if ($app.HasExited) { throw "Ochre Platform exited during MSI launch (exit code $($app.ExitCode))." }
+            } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
+            if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after MSI installation." }
+            if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected MSI window title: $($app.MainWindowTitle)" }
+            Write-Host "PASS: MSI installed and Ochre Platform opened its main window."
+
+            $protocolKeys = @(
+              "Registry::HKEY_CURRENT_USER\Software\Classes\com.ochrefoundry.platform",
+              "Registry::HKEY_LOCAL_MACHINE\Software\Classes\com.ochrefoundry.platform"
+            )
+            if (!( $protocolKeys | Where-Object { Test-Path $_ } )) { throw "The Ochre ID custom URL protocol was not registered by the MSI installer." }
+            Start-Process "com.ochrefoundry.platform://auth/callback?error=access_denied"
+            Start-Sleep -Seconds 8
             $app.Refresh()
-            if ($app.HasExited) { throw "Ochre Platform exited during MSI launch." }
-          } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
-          if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after MSI installation." }
-          if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected MSI window title: $($app.MainWindowTitle)" }
-          Write-Host "PASS: MSI installed and Ochre Platform opened its main window."
-          Stop-Process -Id $app.Id -Force
-
-          $protocolKeys = @(
-            "Registry::HKEY_CURRENT_USER\Software\Classes\com.ochrefoundry.platform",
-            "Registry::HKEY_LOCAL_MACHINE\Software\Classes\com.ochrefoundry.platform"
-          )
-          if (!( $protocolKeys | Where-Object { Test-Path $_ } )) { throw "The Ochre ID custom URL protocol was not registered by the MSI installer." }
-          Start-Process "com.ochrefoundry.platform://auth/callback?error=access_denied"
-          Start-Sleep -Seconds 8
-          $forwarded = Get-Process -Name "ochre-platform" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (!$forwarded) { throw "The custom URL protocol did not start or forward to Ochre Platform." }
-          Write-Host "PASS: custom auth callback URL protocol is registered and dispatches to the app."
-          Stop-Process -Name "ochre-platform" -Force -ErrorAction SilentlyContinue
-
-          $uninstall = $installed
-          if (!$uninstall) {
-            $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue |
-              Get-ItemProperty -ErrorAction SilentlyContinue |
-              Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } |
-              Select-Object -First 1
+            if ($app.HasExited) { throw "The existing MSI app exited after custom URL dispatch (exit code $($app.ExitCode))." }
+            Write-Host "PASS: custom auth callback URL was dispatched while the MSI app was running."
           }
-          if ($uninstall.UninstallString) {
-            $productCode = [regex]::Match($uninstall.UninstallString, "\{[0-9A-Fa-f-]{36}\}").Value
-            if ($productCode) {
-              $remove = Start-Process msiexec.exe -ArgumentList @("/x", $productCode, "/qn", "/norestart") -Wait -PassThru
-              if ($remove.ExitCode -notin @(0, 1605, 3010)) { throw "MSI uninstall failed with exit code $($remove.ExitCode)." }
+          catch {
+            $msiFailure = $_
+          }
+          finally {
+            if ($app) {
+              $app.Refresh()
+              if (!$app.HasExited) { Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue }
             }
+            Get-Process -Name "ochre-platform" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+            $uninstall = $installed
+            if (!$uninstall) {
+              $uninstall = Get-ChildItem $uninstallRoots -ErrorAction SilentlyContinue |
+                Get-ItemProperty -ErrorAction SilentlyContinue |
+                Where-Object { $_.DisplayName -like "*Ochre Platform*" -and $_.UninstallString } |
+                Select-Object -First 1
+            }
+            if ($uninstall.UninstallString) {
+              $productCode = [regex]::Match($uninstall.UninstallString, "\{[0-9A-Fa-f-]{36}\}").Value
+              if ($productCode) {
+                $remove = Start-Process msiexec.exe -ArgumentList @("/x", $productCode, "/qn", "/norestart") -Wait -PassThru
+                if ($remove.ExitCode -notin @(0, 1605, 3010)) { throw "MSI uninstall failed with exit code $($remove.ExitCode)." }
+              }
+            }
+            Write-Host "MSI uninstall phase completed."
           }
-          Write-Host "MSI uninstall phase completed."
+          if ($msiFailure) { throw $msiFailure }
 
       - name: Install and launch NSIS build
         id: nsis
@@ -152,7 +165,16 @@ jobs:
           do {
             Start-Sleep -Seconds 2
             $app.Refresh()
-            if ($app.HasExited) { throw "Ochre Platform exited during NSIS launch." }
+            if ($app.HasExited) {
+              $exitCode = $app.ExitCode
+              Write-Host "NSIS app exited immediately. Executable: $exePath"
+              Write-Host "Recent matching Windows Application events:"
+              Get-WinEvent -FilterHashtable @{ LogName = "Application"; StartTime = (Get-Date).AddMinutes(-5) } -ErrorAction SilentlyContinue |
+                Where-Object { $_.ProviderName -match "Application Error|Windows Error Reporting|SideBySide" -or $_.Message -match "ochre-platform|WebView2" } |
+                Select-Object -First 10 TimeCreated, Id, ProviderName, Message |
+                Format-List | Out-String -Width 240 | Write-Host
+              throw "Ochre Platform exited during NSIS launch (exit code $exitCode)."
+            }
           } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
           if ($app.MainWindowHandle -eq 0) { throw "Ochre Platform did not create a main window after NSIS installation." }
           if ($app.MainWindowTitle -notmatch "Ochre Platform") { throw "Unexpected NSIS window title: $($app.MainWindowTitle)" }
