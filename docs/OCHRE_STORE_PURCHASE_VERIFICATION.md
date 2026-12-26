@@ -47,8 +47,8 @@ The Godot Steam integration is not yet present. Do not accept a raw SteamID supp
 1. Android uses Google Play Billing for the one-time, non-consumable product.
 2. Before launching the purchase, the app sets `obfuscatedAccountId` to the lowercase SHA-256 hex digest of `ochre:<Supabase auth user UUID>`.
 3. The app sends the purchase token to the Edge Function with its authenticated Ochre ID session.
-4. The function uses the service account to call `purchases.productsv2.getproductpurchasev2`, checks the exact product ID, `PURCHASED` state, and matching obfuscated account ID.
-5. The function reads the purchase state from `purchaseStateContext.purchaseState`, stores only a SHA-256 digest of the token, grants the Android entitlement, and acknowledges the non-consumable purchase.
+4. The function uses the service account to call `purchases.productsv2.getproductpurchasev2`, checks the exact product ID, `PURCHASED` state, and the matching root-level `obfuscatedExternalAccountId`.
+5. The function reads `purchaseStateContext.purchaseState`, the root-level `obfuscatedExternalAccountId`, `orderId`, and the exact product ID from `productLineItem`; it stores only a SHA-256 digest of the token. It grants the Android entitlement idempotently and acknowledges the non-consumable purchase. If acknowledgement fails after the verified transaction and entitlement are written, it returns HTTP 502 with `google_purchase_acknowledgement_pending` and `retryable: true`; the client should retry the same request. A retry re-reads Google Play state and safely repeats the idempotent database upserts.
 
 The Godot Android BillingClient bridge, Play Console product, package verification, and service-account permission are not yet present. The endpoint intentionally rejects purchases without the expected account binding.
 
@@ -65,3 +65,10 @@ The Godot Android BillingClient bridge, Play Console product, package verificati
 ## Deployment readiness
 
 The function must be deployed with `verify_jwt: true`. The currently available Supabase integration can deploy Edge Functions but does not expose a secret-management action. Therefore this commit stages the server code and operational contract only; it does not deploy an unusable endpoint or claim that checkout is live.
+
+
+## Origin and acknowledgement behavior
+- Allowed browser origins are exactly `https://ochre-foundry.pages.dev` and `https://kokvara-oath.pages.dev`. The old misspelled `https://ochrefoundry.pages.dev` origin is rejected.
+- Origin-less authenticated native clients are supported; every request still requires a valid Supabase JWT.
+- A verified purchase is not returned as a completed success while Google Play acknowledgement remains pending. The function returns a retryable 502; the entitlement and transaction writes are idempotent so the same request can safely be retried.
+- Focused source tests: `node --test supabase/functions/ochre-verify-store-purchase/purchase-verification.test.mjs`.
