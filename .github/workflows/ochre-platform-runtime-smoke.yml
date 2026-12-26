@@ -42,6 +42,8 @@ jobs:
         run: npm run build
 
       - name: Install and launch MSI build
+        id: msi
+        continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -51,10 +53,16 @@ jobs:
           Wait-Process -Id $install.Id -Timeout 180 -ErrorAction SilentlyContinue
           if (Get-Process -Id $install.Id -ErrorAction SilentlyContinue) {
             Stop-Process -Id $install.Id -Force -ErrorAction SilentlyContinue
-            throw "MSI installation exceeded the 180-second limit. Diagnostic log: $msiLog"
+            Write-Host "MSI diagnostic log tail (last 160 lines):"
+            if (Test-Path -LiteralPath $msiLog) { Get-Content -LiteralPath $msiLog -Tail 160 | ForEach-Object { Write-Host $_ } }
+            throw "MSI installation exceeded the 180-second limit. Diagnostic log tail was printed above: $msiLog"
           }
           $install.Refresh()
-          if ($install.ExitCode -notin @(0, 3010)) { throw "MSI installation failed with exit code $($install.ExitCode). Diagnostic log: $msiLog" }
+          if ($install.ExitCode -notin @(0, 3010)) {
+            Write-Host "MSI diagnostic log tail (last 160 lines):"
+            if (Test-Path -LiteralPath $msiLog) { Get-Content -LiteralPath $msiLog -Tail 160 | ForEach-Object { Write-Host $_ } }
+            throw "MSI installation failed with exit code $($install.ExitCode)."
+          }
 
           # Resolve the executable from installer metadata and bounded known paths.
           # Do not recursively scan Program Files or the user profile.
@@ -125,6 +133,8 @@ jobs:
           Write-Host "MSI uninstall phase completed."
 
       - name: Install and launch NSIS build
+        id: nsis
+        continue-on-error: true
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -160,3 +170,15 @@ jobs:
         run: |
           Write-Host "LIMITATION: installer, app-window and custom-URI protocol checks do not prove a real Ochre ID login."
           Write-Host "A real PKCE login requires a controlled test mailbox to receive and open a single-use Supabase magic link."
+
+      - name: Summarize installer test results
+        if: always()
+        shell: pwsh
+        run: |
+          $msiOutcome = "${{ steps.msi.outcome }}"
+          $nsisOutcome = "${{ steps.nsis.outcome }}"
+          Write-Host "MSI smoke test: $msiOutcome"
+          Write-Host "NSIS smoke test: $nsisOutcome"
+          if ($msiOutcome -ne "success" -or $nsisOutcome -ne "success") {
+            throw "One or more installer smoke tests failed. See the individual test output above."
+          }
