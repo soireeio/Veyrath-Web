@@ -33,7 +33,7 @@ This repository integration sends the desktop redirect URL and exchanges the ret
 - Node.js LTS and npm.
 - Rust stable toolchain **1.94 or newer** (required by the current Tauri deep-link plugin).
 - Microsoft C++ Build Tools (MSVC).
-- Microsoft Edge WebView2 Runtime.
+- Microsoft Edge WebView2 Runtime (available as an OS component on supported Windows 10/11 versions).
 
 ## Development
 
@@ -55,7 +55,7 @@ npm install
 npm run build
 ```
 
-Tauri first generates Windows and PNG app icons from the repository's Ochre Foundry mark, then writes installer outputs under `src-tauri/target/release/bundle/`.
+Tauri first generates Windows and PNG app icons from the repository's Ochre Foundry mark, then writes installer outputs under `src-tauri/target/release/bundle/`. The MSI and NSIS packages skip the WebView2 bootstrapper custom action: this app targets Windows 10/11, where WebView2 is supplied by the supported operating system. This avoids running a redundant network/bootstrapper installer inside Windows Installer; machines missing the OS WebView2 runtime are outside the supported prerequisite baseline.
 
 ## Automated Windows installer pipeline
 
