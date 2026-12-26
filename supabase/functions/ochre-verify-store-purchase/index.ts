@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { isAllowedOrigin, isGooglePurchaseAcknowledged } from "./purchase-verification.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
@@ -7,11 +8,6 @@ const corsHeaders = {
   "Vary": "Origin",
 };
 
-const allowedOrigins = new Set([
-  "https://ochrefoundry.pages.dev",
-  "https://kokvara-oath.pages.dev",
-]);
-
 function response(status: number, payload: Record<string, unknown>, origin: string | null) {
   const headers = new Headers({
     ...corsHeaders,
@@ -19,7 +15,7 @@ function response(status: number, payload: Record<string, unknown>, origin: stri
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   });
-  if (origin && allowedOrigins.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
+  if (origin && isAllowedOrigin(origin)) headers.set("Access-Control-Allow-Origin", origin);
   return new Response(status === 204 ? null : JSON.stringify(payload), { status, headers });
 }
 
@@ -263,7 +259,7 @@ Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin");
   if (request.method === "OPTIONS") return response(204, {}, origin);
   if (request.method !== "POST") return response(405, { error: "method_not_allowed" }, origin);
-  if (origin && !allowedOrigins.has(origin)) return response(403, { error: "origin_not_allowed" }, origin);
+  if (!isAllowedOrigin(origin)) return response(403, { error: "origin_not_allowed" }, origin);
   if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return response(415, { error: "application_json_required" }, origin);
   }
@@ -350,7 +346,7 @@ Deno.serve(async (request: Request) => {
         metadata: { package_name: result.packageName, purchase_state: result.purchaseState, acknowledgement_state: result.acknowledgementState },
       });
 
-      let acknowledged = result.acknowledgementState === "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED";
+      let acknowledged = isGooglePurchaseAcknowledged(result.acknowledgementState);
       if (!acknowledged) {
         const ackUrl = new URL(
           "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" +
@@ -362,14 +358,20 @@ Deno.serve(async (request: Request) => {
           headers: { Authorization: "Bearer " + result.accessToken, "Content-Type": "application/json" },
           body: "{}",
         });
-        acknowledged = ackResponse.ok || ackResponse.status === 409;
+        acknowledged = ackResponse.ok;
+      }
+      if (!acknowledged) {
+        // The verified entitlement is already stored idempotently. Return a retryable
+        // failure instead of reporting a completed purchase while Google still
+        // considers the transaction unacknowledged. A client retry re-reads Play state.
+        return response(502, { error: "google_purchase_acknowledgement_pending", retryable: true }, origin);
       }
       return response(200, {
         ok: true,
         platform: "google_play",
         game_id: gameId,
         license: "lifetime",
-        acknowledged,
+        acknowledged: true,
       }, origin);
     }
 
