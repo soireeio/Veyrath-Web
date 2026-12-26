@@ -3,7 +3,7 @@ Updated: 2026-12-25
 
 ## Identity
 - Official studio brand: **Ochre Foundry**. Public copy must not use the legacy VeyRath/Veyrath identity.
-- Intended central portal: https://ochrefoundry.pages.dev/ (Cloudflare Pages project provisioning and live verification remain pending).
+- Official central portal: https://ochre-foundry.pages.dev/ (user-confirmed existing domain; do not create a second Pages project).
 - Existing live KOKVARA OATH site https://kokvara-oath.pages.dev/ must remain intact until migration is verified.
 - Source repository is historically named `soireeio/Veyrath-Web`; repository name is legacy metadata only.
 - Portal work is isolated on branch `ochre-foundry-portal`; do not merge to `main` until the separate Pages project is configured and approved.
@@ -31,8 +31,8 @@ Updated: 2026-12-25
 
 ## Hosting safeguards
 - Cloudflare Pages project target name is `ochre-foundry` (`wrangler.toml`); Pages output directory remains `./site`.
-- Existing production deployment is the KOKVARA OATH site. Do not push this portal to production main before a separate `ochre-foundry` Pages project exists.
-- This branch is a prepared migration candidate; production deploy and live visual QA are not verified.
+- The user confirmed the `ochre-foundry.pages.dev` Pages site already exists. Do not create another Pages project. Keep portal source changes isolated on `ochre-foundry-portal`; do not merge or deploy without explicit instruction and do not disturb `kokvara-oath.pages.dev`.
+- This branch is a prepared migration candidate; its latest source commits are not assumed to be live until deployment is independently verified.
 - Do not start Actions workflows or deployment without explicit user instruction.
 
 ## Change log
@@ -181,3 +181,13 @@ Updated: 2026-12-25
 - Google Play'de uygulama içi dijital oyun satışı Play Billing politikasına tabi; istisna/alternatif program doğrulanmadan harici ödeme yönlendirmesi yapılmamalı. Kaynak: Google Play Payments policy ve Android Publisher API docs.
 - GitHub Actions, Pages deployment, Edge Function deployment, gerçek satın alma veya canlı test başlatılmadı. Kaynak kontrolü yapılacak; runtime doğrulaması yapılmadı.
 - Portal commits: `3c9a01bd`, `0cd9a594`, `af932066`, `59b3ddd2`, `fa5f629d`, `0fc7c5dd`. Game integration contract commit: `0ebdc440`.
+
+
+## 2026-12-26 — Purchase verification hardening
+- Corrected the Edge Function CORS allowlist to the user-confirmed canonical portal origin `https://ochre-foundry.pages.dev`; retained `https://kokvara-oath.pages.dev` and removed the misspelled `https://ochrefoundry.pages.dev` origin.
+- Extracted origin and Google acknowledgement guards into `purchase-verification.mjs`; added focused Node tests in `purchase-verification.test.mjs`.
+- Fixed purchase acknowledgement reporting: after verified transaction/entitlement writes, an unsuccessful Google Play acknowledgement now returns HTTP 502 with `google_purchase_acknowledgement_pending` and `retryable: true`, rather than HTTP 200 with `acknowledged: false`. The writes remain idempotent, so the client can retry and the function re-reads provider state.
+- Updated architecture and verification contract to consistently document Google Play `productsv2.getproductpurchasev2`, root-level `obfuscatedExternalAccountId`, and retry behavior.
+- Commits: `4087f648` helper, `61fff9fb` tests, `71382ed0` Edge Function fix; documentation and memory commits follow.
+- Verification: focused Node tests passed (5/5). Supabase project `uwzkkwzchgqrbhpgaott` is ACTIVE_HEALTHY, but `list_edge_functions` returned an empty list. The purchase verification function is not deployed. Provider credentials / product identifiers remain unconfigured; no production purchase flow is claimed.
+- No GitHub Actions workflow, Pages deployment, Supabase Edge Function deployment, or live purchase test was started.
