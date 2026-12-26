@@ -182,3 +182,5 @@ jobs:
           if ($msiOutcome -ne "success" -or $nsisOutcome -ne "success") {
             throw "One or more installer smoke tests failed. See the individual test output above."
           }
+
+# Runtime validation: verify MSI WebView2 bootstrapper skip and independent NSIS smoke test.
