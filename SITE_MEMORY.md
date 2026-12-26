@@ -259,3 +259,10 @@ Updated: 2026-12-26
 - Fixed in `desktop/src-tauri/tauri.conf.json`, commit `bda4c968c3b109f1aef710f3c23522447733783a`: explicitly set `bundle.windows.webviewInstallMode.type = "skip"` so neither MSI nor NSIS invokes a second WebView2 installer. The WebView2 runtime remains a platform prerequisite and is documented as such.
 - Updated `desktop/README.md`, commit `393e47142f571efa84274c943149be7449c9a8c1`, to state the Windows 10/11 + WebView2 prerequisite and why the bundled bootstrapper is skipped.
 - This is a configuration-level root-cause fix, not yet a verified successful install: a new Windows runtime run is still required to prove MSI install/launch/uninstall and NSIS install/launch/uninstall. Do not claim runtime success before that run.
+
+
+## 2026-12-26 — MSI smoke-test argument quoting correction
+- Runtime smoke run `51868083568` built both installers successfully. NSIS installation, app-window launch and uninstall all passed. MSI timed out after 180 seconds; the final summary correctly failed the job. A real Ochre ID PKCE login remains outside this smoke test.
+- Inspection of the workflow command found a concrete test-script defect: the MSI file path contains spaces (`Ochre Platform_0.1.0_x64_en-US.msi`), but the PowerShell `Start-Process` call passed it as an unquoted element in an argument array. This can split the MSI path into multiple command-line arguments and invalidate the install invocation. The WebView2 bootstrapper skip was not sufficient to resolve the red run; do not describe it as the confirmed underlying MSI package defect.
+- Corrected the invocation to construct one explicitly quoted argument string for both the MSI path and verbose log path. Workflow commit: `3d93cf81d8307ff036571a89959f5ceb295c09c7`.
+- This correction has not been runtime-verified yet. The commit uses `[skip ci]`; wait for the user to explicitly say `PİPELİNE BAŞLAT` before starting another Actions run.
