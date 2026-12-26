@@ -49,7 +49,8 @@ jobs:
           $ErrorActionPreference = "Stop"
           $msi = Join-Path $env:GITHUB_WORKSPACE "desktop\src-tauri\target\release\bundle\msi\Ochre Platform_0.1.0_x64_en-US.msi"
           $msiLog = Join-Path $env:RUNNER_TEMP "ochre-platform-msi-install.log"
-          $install = Start-Process msiexec.exe -ArgumentList @("/i", $msi, "/qn", "/norestart", "/L*v", $msiLog) -PassThru
+          $msiArguments = "/i `"$msi`" /qn /norestart /L*v `"$msiLog`""
+          $install = Start-Process msiexec.exe -ArgumentList $msiArguments -PassThru
           Wait-Process -Id $install.Id -Timeout 180 -ErrorAction SilentlyContinue
           if (Get-Process -Id $install.Id -ErrorAction SilentlyContinue) {
             Stop-Process -Id $install.Id -Force -ErrorAction SilentlyContinue
