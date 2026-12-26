@@ -246,3 +246,9 @@ Updated: 2026-12-26
 - Restored automatic push triggering for `.github/workflows/ochre-platform-runtime-smoke.yml` on branch `ochre-platform-desktop`, limited to changes under `desktop/**` and changes to the workflow file itself. Kept `workflow_dispatch` enabled.
 - This makes the workflow-file commit itself eligible to start the Windows runtime smoke test and runs it again for relevant desktop source changes; unrelated site and memory-only commits do not trigger it.
 - Workflow trigger commit: `7f8d9714ca58482e9768479eb4cae6ef63f5a68b`. The Actions run was not yet visible in the immediate commit-run lookup; verify the run list before reporting that execution has started.
+
+
+## 2026-12-26 — Windows installer smoke-test diagnosis
+- Runtime smoke run `51866509359` (commit `7f8d9714ca58482e9768479eb4cae6ef63f5a68b`) built the Tauri app and produced both MSI (5.83 MiB) and NSIS (4.93 MiB) installers successfully. The MSI install process remained active beyond the 180-second guard; the MSI step failed and the NSIS step was skipped. The runner log did not include the contents of the temporary MSI verbose log, so the underlying Windows Installer failure/hang is **not yet diagnosed**.
+- Workflow fix commit `cf79c0b4793e12af394dfd885aa44a4a69e862ff`: MSI timeout/nonzero-exit paths now print the final 160 lines of the verbose MSI log to the Actions console. MSI and NSIS installer tests are marked independently recoverable so a failed MSI check no longer prevents NSIS from running; a final summary step fails the job if either installer test fails. This is diagnostic isolation, not a claim that MSI installation is fixed.
+- No pipeline was started by this change (`[skip ci]`). Next validation should inspect the printed MSI log tail and independently confirm the NSIS install/launch/uninstall path.
