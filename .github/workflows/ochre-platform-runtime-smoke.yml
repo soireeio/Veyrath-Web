@@ -185,3 +185,5 @@ jobs:
           }
 
 # Runtime validation: verify MSI WebView2 bootstrapper skip and independent NSIS smoke test.
+
+# Trigger runtime validation for the quoted MSI argument fix.
