@@ -36,12 +36,13 @@ Official references:
 ### Google Play (Android)
 1. The Android client completes the one-time product purchase with Google Play Billing.
 2. The client sends the purchase token and product ID to a trusted server endpoint.
-3. The server authenticates to Google Play Developer API using a server-held service account and calls purchases.products.get (or the current supported product-purchase endpoint).
-4. Grant only for the expected package, product, and purchased state. Record the token digest and transaction ID idempotently; acknowledge the purchase when required.
+3. The server authenticates to Google Play Developer API using a server-held service account and calls `purchases.productsv2.getproductpurchasev2` with the configured package name and purchase token.
+4. Grant only for the expected package, exact product ID, `PURCHASED` state, and matching root-level `obfuscatedExternalAccountId`. Record the token digest and transaction ID idempotently. Acknowledge the non-consumable purchase; if acknowledgement fails after the entitlement write, return a retryable error and let the same idempotent request retry acknowledgement.
 5. Process Real-time Developer Notifications and re-query Google before revoking/refunding an entitlement.
 
 Official references:
-- Google Play purchases.products.get: https://developers.google.com/android-publisher/api-ref/rest/v3/purchases/products/get
+- Google Play ProductPurchaseV2 resource: https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2
+- Google Play ProductPurchaseV2 lookup: https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2/getproductpurchasev2
 - Google Play purchase verification guidance: https://codelabs.developers.google.com/maximise-your-play-billing-integration
 
 ## Current implementation status
@@ -53,3 +54,10 @@ Official references:
 
 ## Release gate
 Do not mark paid access as production-ready until Steam and Google Play verification, idempotency, refund/revocation, account-link security, offline launch policy, PC/Android integration, and provider sandbox/live tests pass.
+
+
+## Verification endpoint runtime guardrails
+- Browser CORS allows the confirmed Ochre Foundry origin `https://ochre-foundry.pages.dev` and the existing Kokvara Oath origin `https://kokvara-oath.pages.dev`. The misspelled legacy hostname is not allowed.
+- Origin-less authenticated native clients remain supported; Supabase JWT validation is still mandatory.
+- Google Play acknowledgement failure is not reported as purchase success. The entitlement/transaction writes are idempotent, so a client can retry the verification request safely while Google Play acknowledgement is pending.
+- These source changes do not mean the function is deployed or provider secrets are configured.
