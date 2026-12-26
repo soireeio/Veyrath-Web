@@ -355,7 +355,7 @@
     if (error) {
       const detail = String(error.message || "");
       if (/redirect.*(not allowed|allowlist)|not authorized.*redirect/i.test(detail)) {
-        setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. https://ochrefoundry.pages.dev/account/ adresi izinli URL olarak eklenmeli.", "This address is not in the Supabase Auth redirect allowlist. Add https://ochrefoundry.pages.dev/account/ as an allowed URL.");
+        setStatus("#auth-status", "Bu adres Supabase Auth izinli yönlendirme listesinde değil. https://ochre-foundry.pages.dev/account/ adresi izinli URL olarak eklenmeli.", "This address is not in the Supabase Auth redirect allowlist. Add https://ochre-foundry.pages.dev/account/ as an allowed URL.");
       } else {
         setStatus("#auth-status", "Giriş bağlantısı gönderilemedi. Lütfen daha sonra tekrar dene.", "The sign-in link could not be sent. Please try again later.");
       }
